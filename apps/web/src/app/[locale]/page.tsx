@@ -4,6 +4,7 @@ import { Reveal } from "@/components/Reveal";
 import { Seal, Arrow } from "@/components/Seal";
 import { SectionHead, Container } from "@/components/Section";
 import { VerifyBox } from "@/components/VerifyBox";
+import { Faq } from "@/components/Faq";
 import { industries, principles, services, steps, fallbackArticles, type Article } from "@/lib/content";
 import { apiGet } from "@/lib/api";
 import { isLocale, t } from "@/lib/i18n";
@@ -190,6 +191,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </div>
         </Container>
       </section>
+
+      <Faq locale={locale} />
 
       {/* CTA */}
       <section className="pb-4">
