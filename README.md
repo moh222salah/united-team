@@ -1,0 +1,31 @@
+# United Team — UTIC
+
+Bilingual (AR/EN, RTL/LTR), light/dark corporate site + admin dashboard for **United Team for Inspection and Certification**.
+
+| Layer | Stack |
+|---|---|
+| Web | Next.js (App Router, TS, Tailwind v4), `proxy.ts` locale routing, BFF with HttpOnly cookie |
+| API | Laravel 13 REST + Sanctum tokens, PostgreSQL |
+| Infra | Docker Compose, GitHub Actions CI |
+
+## Run
+```bash
+cp .env.example .env
+docker compose up --build
+# web  → http://localhost:3000   api → http://localhost:8000/api/v1
+# admin → http://localhost:3000/ar/admin  (ADMIN_EMAIL / ADMIN_PASSWORD from .env)
+```
+Local dev without Docker: `cd apps/api && composer install && php artisan migrate --seed && php artisan serve`, then `cd apps/web && npm install && npm run dev`.
+
+## Pages
+Home · About (+6 sub-pages) · Services (6 lines, 25 sub-services) · Industries (5) · Accreditations · Insights · Contact · Request Quotation · Partner · Careers · Certificate Verification · Admin dashboard.
+
+## API (`/api/v1`)
+Public: `GET certificates/verify/{no}`, `GET articles[/{slug}]`, `POST forms/{quotation|contact|partner|career}` (honeypot + throttling).
+Admin (Bearer): `auth/login|me|logout`, `admin/stats`, `admin/submissions`, `admin/certificates`, `admin/articles`.
+
+## Before go-live (TODO)
+- Replace placeholder phone/email/address in `apps/web/src/lib/site.ts` (or `NEXT_PUBLIC_PHONE` / `NEXT_PUBLIC_EMAIL`).
+- Add real accreditation body/certificate details in `accreditations/page.tsx`.
+- Replace DEMO certificates in `DatabaseSeeder.php` with real data from the dashboard.
+- Run `npm install` once and commit `package-lock.json`; run `composer install` and commit `composer.lock`.
