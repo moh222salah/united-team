@@ -12,7 +12,7 @@ async function handle(req: NextRequest, ctx: { params: Promise<{ path: string[] 
   const isPrivate = PRIVATE.some((r) => r.test(target));
   if (!isPublic && !isPrivate) return NextResponse.json({ message: "Not found" }, { status: 404 });
 
-  const headers: Record<string, string> = { Accept: "application/json", "Content-Type": "application/json", "X-Forwarded-For": req.headers.get("x-forwarded-for") ?? "" };
+  const headers: Record<string, string> = { Accept: "application/json", "Content-Type": "application/json", "X-Forwarded-For": (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() };
   if (isPrivate) {
     const token = (await cookies()).get("utic_token")?.value;
     if (!token) return NextResponse.json({ message: "Unauthenticated" }, { status: 401 });

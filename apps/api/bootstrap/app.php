@@ -12,6 +12,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // The API sits behind the Next.js BFF, which forwards the real client IP; without this every visitor shares one rate-limit bucket.
+        $middleware->trustProxies(at: '*');
         $middleware->alias(['admin' => EnsureAdmin::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
