@@ -29,3 +29,6 @@ Admin (Bearer): `auth/login|me|logout`, `admin/stats`, `admin/submissions`, `adm
 - Add real accreditation body/certificate details in `accreditations/page.tsx`.
 - Replace DEMO certificates in `DatabaseSeeder.php` with real data from the dashboard.
 - Run `npm install` once and commit `package-lock.json`; run `composer install` and commit `composer.lock`.
+
+## Static version
+`index.html` + `assets/` at the repo root is a self-contained static edition of the site (AR/EN, day/night, all sections, no build). Open `index.html` through any static server. Contact details, social links and form/verification endpoints are set in `assets/js/config.js`.
