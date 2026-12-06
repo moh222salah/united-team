@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans_Arabic, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { Header } from "@/components/Header";
@@ -7,8 +7,20 @@ import { Footer } from "@/components/Footer";
 import { dirOf, isLocale, locales, t } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
-const main = IBM_Plex_Sans_Arabic({ subsets: ["arabic", "latin"], weight: ["300", "400", "500", "600", "700"], variable: "--font-main", display: "swap" });
-const code = JetBrains_Mono({ subsets: ["latin"], variable: "--font-code", display: "swap" });
+const main = localFont({
+  src: [
+    { path: "../../fonts/alexandria-arabic-wght-normal.woff2", weight: "100 900", style: "normal" },
+    { path: "../../fonts/alexandria-latin-wght-normal.woff2", weight: "100 900", style: "normal" },
+  ],
+  variable: "--font-main",
+  display: "swap",
+});
+const code = localFont({
+  src: "../../fonts/manrope-latin-wght-normal.woff2",
+  weight: "200 800",
+  variable: "--font-code",
+  display: "swap",
+});
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
