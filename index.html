@@ -1784,6 +1784,101 @@ html[dir=rtl] .footer li a:hover,html[dir=rtl] .footer-contact a:hover{transform
 @media(prefers-reduced-motion:reduce){
  .brand,.nav>a,.nav-group>summary,.header-control,.header-cta .btn,.footer li a,.footer-contact a{transition:none}
 }
+
+/* UTIC footer — refined responsive layout */
+.footer{
+  padding:68px 0 22px;
+  background:
+    radial-gradient(ellipse at 8% 5%,rgba(42,137,119,.22),transparent 34%),
+    radial-gradient(ellipse at 92% 88%,rgba(195,153,96,.11),transparent 30%),
+    linear-gradient(135deg,#071b20 0%,#0b3034 52%,#081f25 100%);
+  border-top:3px solid transparent;
+  border-image:linear-gradient(90deg,#b98c55,#83cbb1,#b98c55) 1;
+}
+.footer .wrap{position:relative}
+.footer-grid{
+  display:grid;
+  grid-template-columns:minmax(250px,1.45fr) repeat(3,minmax(145px,1fr));
+  align-items:start;
+  gap:clamp(24px,3.2vw,48px);
+  padding:0 0 42px;
+}
+.footer-grid>div{min-width:0}
+.footer-about{max-width:390px}
+.footer .brand{
+  width:max-content;max-width:100%;padding:9px 13px 9px 9px;
+  border:1px solid rgba(174,225,205,.2);border-radius:16px;
+  background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.035));
+  box-shadow:0 12px 28px -24px rgba(0,0,0,.8);
+}
+.footer .brand-symbol{width:45px;height:45px}
+.footer .brand-name strong{font-size:14px;letter-spacing:.13em}
+.footer .brand-name small{font-size:8px;letter-spacing:.08em}
+.footer-about p{
+  max-width:340px;margin:18px 0 0;color:#c0d2ca;
+  font-size:12px;line-height:1.95
+}
+.footer h4{
+  width:auto;margin:8px 0 21px;padding:0 0 13px;
+  color:#f0d5ad;font-size:13px;font-weight:800;letter-spacing:0;
+}
+.footer h4:after{
+  inset-inline-start:0;bottom:0;width:42px;height:3px;
+  background:linear-gradient(90deg,#d8ad73,#83d4b8);
+}
+.footer ul,.footer-contact{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
+.footer li a,.footer-contact a,.footer-contact span{
+  display:inline-flex;align-items:flex-start;gap:9px;
+  color:#c3d5cc;font-size:11px;line-height:1.75;
+  text-decoration:none;overflow-wrap:anywhere;
+  transition:color .2s,transform .2s;
+}
+.footer li a:before{
+  content:"";width:6px;height:6px;flex:none;margin-top:.62em;
+  border-radius:50%;background:#80cdb3;box-shadow:0 0 0 3px rgba(128,205,179,.10);
+}
+.footer-contact a[href^="mailto"]:before,.footer-contact a[href^="tel"]:before{
+  content:"";width:6px;height:6px;flex:none;margin-top:.62em;
+  border-radius:2px;background:#d8ad73;box-shadow:0 0 0 3px rgba(216,173,115,.12);
+}
+.footer li a:hover,.footer-contact a:hover{color:#fff;transform:translateX(3px)}
+html[dir="rtl"] .footer li a:hover,html[dir="rtl"] .footer-contact a:hover{transform:translateX(-3px)}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;gap:18px;
+  min-height:58px;padding-top:17px;
+  border-top:1px solid rgba(186,222,204,.2);
+  color:#a9c1b5;font-size:10px;line-height:1.7;
+}
+.footer-bottom>span:last-child{color:#d2e2d8;font-weight:700;letter-spacing:.015em}
+@media(max-width:1050px){
+  .footer-grid{grid-template-columns:minmax(220px,1.35fr) repeat(3,minmax(125px,1fr));gap:22px}
+}
+@media(max-width:850px){
+  .footer{padding:52px 0 18px}
+  .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 26px;padding-bottom:30px}
+  .footer-grid>div:first-child{grid-column:1/-1;max-width:620px}
+  .footer-grid>div:nth-child(2),.footer-grid>div:nth-child(3),.footer-grid>div:nth-child(4){grid-column:auto}
+  .footer h4{margin:0 0 16px;font-size:13px}
+  .footer li a,.footer-contact a,.footer-contact span{font-size:11px}
+  .footer-bottom{font-size:9px}
+}
+@media(max-width:480px){
+  .footer{padding:42px 0 15px}
+  .footer-grid{gap:26px 18px}
+  .footer .brand{gap:9px;padding:7px 10px 7px 7px}
+  .footer .brand-symbol{width:40px;height:40px}
+  .footer .brand-name strong{font-size:12px}
+  .footer .brand-name small{font-size:7px}
+  .footer-about p{margin-top:14px;font-size:11px;line-height:1.85}
+  .footer h4{font-size:12px;line-height:1.5;padding-bottom:10px;margin-bottom:14px}
+  .footer ul,.footer-contact{gap:10px}
+  .footer li a,.footer-contact a,.footer-contact span{font-size:10px;line-height:1.7;gap:7px}
+  .footer-bottom{align-items:flex-start;flex-direction:column;gap:7px;padding-top:14px;font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  .footer li a,.footer-contact a{transition:none}
+}
+
 </style>
 </head>
 <body>
