@@ -1604,6 +1604,55 @@ html[data-theme="dark"] .services .service-card h3{color:#e7f4ec}
 html[data-theme="dark"] .services .service-card p{color:#b6cbc0}
 </style>
 
+
+<style id="utic-interface-typography-proof-contrast">
+/* Refined type scale, icon rhythm and accessible proof-card contrast. */
+.section-head h2{max-width:900px;text-wrap:balance}
+.section-head p{max-width:720px;font-size:clamp(14px,1.05vw,16px);line-height:1.9}
+.eyebrow{font-size:11px;letter-spacing:.16em}
+.btn{font-size:12px;letter-spacing:.005em;min-height:48px}
+.btn .icon{width:17px;height:17px;flex:none}
+.nav>a,.nav-group>summary{font-size:11px}
+.service-card h3,.industry-card h3,.value-card h3,.knowledge-card h3{font-size:clamp(17px,1.35vw,20px);line-height:1.45}
+.service-card p,.industry-card p,.value-card p,.knowledge-card p{font-size:13px;line-height:1.85}
+.service-icon{width:52px;height:52px}
+.service-icon .icon{width:24px;height:24px}
+.proof-strip{background:#edf4ef;border-block:1px solid #cbdcd0}
+.proof-grid{gap:12px;padding-block:15px}
+.proof-cell{
+ min-width:0;min-height:112px;padding:20px 19px;gap:15px;
+ background:#fff;border:1px solid #c7d9ce!important;
+ border-radius:20px;box-shadow:0 12px 32px -26px rgba(20,76,60,.35);
+}
+.proof-cell .icon{
+ width:30px;height:30px;flex:0 0 30px;
+ padding:5px;border-radius:10px;background:#e1f1e7;color:#087b69!important;
+}
+.proof-cell strong{color:#173e37!important;font-size:clamp(12px,1vw,14px);font-weight:800;line-height:1.5}
+.proof-cell span{color:#526f63!important;font-size:clamp(10px,.82vw,12px);line-height:1.65;margin-top:5px}
+.proof-cell:first-child,.proof-cell{border-inline-start:1px solid #c7d9ce}
+html[lang=ar] .proof-cell{gap:13px}
+html[lang=ar] .proof-cell strong{font-size:13px;line-height:1.7}
+html[lang=ar] .proof-cell span{font-size:11px;line-height:1.8}
+html[data-theme="dark"] .proof-strip{background:#10282b;border-color:#2c4747}
+html[data-theme="dark"] .proof-cell{background:#193638;border-color:#355454!important}
+html[data-theme="dark"] .proof-cell strong{color:#e7f4ec!important}
+html[data-theme="dark"] .proof-cell span{color:#bdd0c7!important}
+html[data-theme="dark"] .proof-cell .icon{background:#244b46;color:#9be2ce!important}
+@media(max-width:1100px){
+ .proof-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+}
+@media(max-width:560px){
+ .section-head h2{font-size:clamp(29px,8vw,38px);line-height:1.25}
+ .section-head p{font-size:13px}
+ .proof-cell{min-height:104px;padding:15px 12px;gap:10px;border-radius:15px}
+ .proof-cell .icon{width:27px;height:27px;flex-basis:27px}
+ .proof-cell strong{font-size:11px}
+ .proof-cell span{font-size:9px}
+ .btn{font-size:11px}
+}
+</style>
+
 </head>
 <body>
 <a class="skip" href="#main" data-en="Skip to content" data-ar="تخطَّ إلى المحتوى">Skip to content</a>
@@ -1635,7 +1684,7 @@ html[data-theme="dark"] .services .service-card p{color:#b6cbc0}
 <div class="topbar">
  <div class="wrap topbar-inner">
   <div class="topbar-left"><span class="live-dot" data-en="Independent technical assurance" data-ar="ضمان فني مستقل">Independent technical assurance</span><span data-en="Saudi Arabia · Regional services" data-ar="المملكة العربية السعودية · خدمات إقليمية">Saudi Arabia · Regional services</span></div>
-  <div class="topbar-right"><a href="mailto:quality@utic-sa.com">quality@utic-sa.com</a><div class="top-actions"><button class="control" id="langToggle" type="button" aria-label="Switch language">عربي</button><button class="control theme-icon-only" id="themeToggle" type="button" aria-label="Switch theme" title="Switch theme"><svg class="icon"><use href="#i-moon"/></svg></button></div></div>
+  <div class="topbar-right"><a href="mailto:quality@utic-sa.com">quality@utic-sa.com</a><div class="top-actions"><button class="control" id="langToggle" type="button" aria-label="Switch language">عربي</button></div></div>
  </div>
 </div>
 
@@ -1858,7 +1907,7 @@ html[data-theme="dark"] .services .service-card p{color:#b6cbc0}
 (function(){
 "use strict";
 var doc=document.documentElement;
-var langBtn=document.getElementById("langToggle"),themeBtn=document.getElementById("themeToggle"),menuBtn=document.getElementById("menuToggle"),nav=document.getElementById("nav"),header=document.getElementById("header"),topBtn=document.getElementById("toTop");
+var langBtn=document.getElementById("langToggle"),menuBtn=document.getElementById("menuToggle"),nav=document.getElementById("nav"),header=document.getElementById("header"),topBtn=document.getElementById("toTop");
 var messages={
  en:{title:"UTIC | Engineered for Trust. Proven by Evidence.",description:"United Team for Inspection and Certification — independent inspection, product certification, testing, calibration and technical assurance services.",lang:"عربي",day:"Day",night:"Night",dayLabel:"Switch to day mode",nightLabel:"Switch to night mode",menuOpen:"Open navigation",menuClose:"Close navigation",prepared:"Your email draft is ready. Complete and send it from your email application.",verify:"Your certificate verification request is ready. Complete and send the email to UTIC."},
  ar:{title:"الفريق المتحد للتفتيش والتصديق | UTIC",description:"الفريق المتحد للتفتيش والتصديق: خدمات التفتيش المستقل وتصديق المنتجات والاختبارات والمعايرة والضمان الفني.",lang:"EN",day:"نهاري",night:"ليلي",dayLabel:"التبديل إلى الوضع النهاري",nightLabel:"التبديل إلى الوضع الليلي",menuOpen:"فتح القائمة",menuClose:"إغلاق القائمة",prepared:"تم تجهيز مسودة البريد. أكمل الرسالة وأرسلها من تطبيق البريد لديك.",verify:"تم تجهيز طلب التحقق من الشهادة. أكمل الرسالة وأرسلها إلى UTIC."}
@@ -1872,17 +1921,10 @@ function applyLang(lang){
  var description=document.querySelector('meta[name="description"]');if(description)description.content=messages[lang].description;
  var og=document.querySelector('meta[property="og:title"]');if(og)og.content=messages[lang].title;
  langBtn.textContent=messages[lang].lang;langBtn.setAttribute("aria-label",lang==="ar"?"Switch to English":"التبديل إلى العربية");
- updateTheme();menuBtn.setAttribute("aria-label",nav.classList.contains("open")?messages[lang].menuClose:messages[lang].menuOpen);
+ menuBtn.setAttribute("aria-label",nav.classList.contains("open")?messages[lang].menuClose:messages[lang].menuOpen);
  try{localStorage.setItem("utic-lang",lang)}catch(e){}
 }
-function updateTheme(){
- var lang=getLang(),dark=doc.dataset.theme==="dark";
- themeBtn.innerHTML=dark?'<svg class="icon"><use href="#i-sun"></use></svg>':'<svg class="icon"><use href="#i-moon"></use></svg>';
- themeBtn.setAttribute("aria-label",dark?messages[lang].dayLabel:messages[lang].nightLabel);themeBtn.setAttribute("aria-pressed",String(dark));
-}
-function applyTheme(t){doc.dataset.theme=t==="dark"?"dark":"light";try{localStorage.setItem("utic-theme",doc.dataset.theme)}catch(e){}updateTheme()}
 langBtn.addEventListener("click",function(){applyLang(getLang()==="ar"?"en":"ar")});
-themeBtn.addEventListener("click",function(){applyTheme(doc.dataset.theme==="dark"?"light":"dark")});
 menuBtn.addEventListener("click",function(){var open=nav.classList.toggle("open");menuBtn.setAttribute("aria-expanded",String(open));menuBtn.setAttribute("aria-label",messages[getLang()][open?"menuClose":"menuOpen"]);menuBtn.innerHTML=open?'<svg class="icon"><use href="#i-close"></use></svg>':'<svg class="icon"><use href="#i-menu"></use></svg>'});
 nav.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){nav.classList.remove("open");menuBtn.setAttribute("aria-expanded","false");menuBtn.innerHTML='<svg class="icon"><use href="#i-menu"></use></svg>'})});
 document.addEventListener("click",function(e){document.querySelectorAll(".nav-group[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})});
@@ -1947,7 +1989,7 @@ if(heroRoot){
  showHeroSlide(0);startHeroTimer();
 }
 
-applyLang(getLang());updateTheme();
+applyLang(getLang());
 })();
 </script>
 </body>
