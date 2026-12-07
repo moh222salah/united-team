@@ -1879,6 +1879,101 @@ html[dir="rtl"] .footer li a:hover,html[dir="rtl"] .footer-contact a:hover{trans
   .footer li a,.footer-contact a{transition:none}
 }
 
+
+/* Mobile footer composition: brand, clear link columns, full-width contact panel */
+@media(max-width:560px){
+  .footer{
+    padding:38px 0 16px!important;
+    background:
+      radial-gradient(ellipse at 50% 0%,rgba(48,139,119,.22),transparent 42%),
+      linear-gradient(160deg,#071b20 0%,#0b3034 58%,#071e23 100%);
+  }
+  .footer>.wrap{padding-inline:18px}
+  .footer-grid{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    gap:22px 14px!important;
+    padding:0 0 24px!important;
+  }
+  .footer-grid>div{min-width:0!important}
+  .footer-grid>.footer-about{
+    grid-column:1/-1!important;
+    max-width:none!important;
+    padding:0 0 19px;
+    border-bottom:1px solid rgba(174,225,205,.17);
+  }
+  .footer .brand{
+    display:inline-flex;
+    width:auto;max-width:100%;
+    padding:8px 12px 8px 8px;
+    border-radius:15px;
+    background:rgba(255,255,255,.075);
+  }
+  .footer .brand-symbol{width:42px;height:42px}
+  .footer .brand-name strong{font-size:13px;letter-spacing:.12em}
+  .footer .brand-name small{font-size:7px;letter-spacing:.06em}
+  .footer-about p{
+    max-width:440px;margin:12px 0 0;
+    color:#c5d7cf;font-size:11px;line-height:1.85;
+  }
+  .footer-grid>div:nth-child(2),
+  .footer-grid>div:nth-child(3){
+    grid-column:auto!important;
+    padding:0 2px;
+  }
+  .footer-grid>div:nth-child(4){
+    grid-column:1/-1!important;
+    padding:17px 16px 16px;
+    border:1px solid rgba(159,216,192,.17);
+    border-radius:18px;
+    background:linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
+  }
+  .footer h4{
+    width:auto;margin:0 0 13px!important;padding:0 0 10px!important;
+    color:#f0d5ad;font-size:12px!important;line-height:1.5;
+  }
+  .footer h4:after{width:34px;height:2px}
+  .footer ul,.footer-contact{gap:0!important}
+  .footer li{border-bottom:1px solid rgba(190,220,205,.09)}
+  .footer li:last-child{border-bottom:0}
+  .footer li a,.footer-contact a,.footer-contact span{
+    display:flex;align-items:flex-start;gap:7px;
+    width:100%;min-height:35px;padding:8px 0;
+    color:#d0ded7;font-size:10px!important;line-height:1.65!important;
+    overflow-wrap:anywhere;
+  }
+  .footer li a:before{width:5px;height:5px;margin-top:.55em}
+  .footer-contact{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    column-gap:14px;row-gap:2px;
+  }
+  .footer-contact a,.footer-contact span{
+    min-width:0;min-height:36px;
+  }
+  .footer-contact a[href^="mailto"]:before,
+  .footer-contact a[href^="tel"]:before{width:6px;height:6px;margin-top:.55em}
+  .footer-bottom{
+    display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:6px;
+    min-height:0;padding:15px 0 0;
+    text-align:center;font-size:9px!important;line-height:1.7;
+  }
+  .footer-bottom>span{max-width:100%}
+  .footer-bottom>span:last-child{font-size:9px}
+}
+@media(max-width:370px){
+  .footer>.wrap{padding-inline:14px}
+  .footer-grid{gap:19px 10px!important}
+  .footer-grid>div:nth-child(4){padding:14px 12px}
+  .footer h4{font-size:11px!important}
+  .footer li a,.footer-contact a,.footer-contact span{font-size:9px!important}
+  .footer-contact{column-gap:8px}
+  .footer .brand-symbol{width:38px;height:38px}
+  .footer .brand-name strong{font-size:12px}
+  .footer-about p{font-size:10px}
+}
+
 </style>
 </head>
 <body>
