@@ -1,449 +1,816 @@
 <!doctype html>
 <html lang="en" dir="ltr" data-theme="light">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>United Team for Inspection and Certification (UTIC) | Trusted Expertise. Certified Excellence.</title>
-<meta name="description" content="UTIC delivers inspection, product certification, ISO management system certification, calibration, testing, proficiency testing and training to the highest international standards.">
-<meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#0A2342">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="UTIC">
-<meta property="og:title" content="United Team for Inspection and Certification (UTIC)">
-<meta property="og:description" content="Precision in Quality, Confidence in Results. Conformity assessment and assurance services to the highest international standards.">
-<meta name="twitter:card" content="summary">
-<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/manrope-latin-wght-normal.woff2">
-<link rel="stylesheet" href="assets/css/styles.css">
-<script>
-/* Runs before first paint so the stored or system theme/language never flashes. */
-(function(){var d=document.documentElement,t=null,l=null;try{t=localStorage.getItem("utic-theme");l=localStorage.getItem("utic-lang")}catch(e){}
-if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
-if(l!=="ar"&&l!=="en")l=/^ar/i.test(navigator.language||"")?"ar":"en";
-d.dataset.theme=t;d.lang=l;d.dir=l==="ar"?"rtl":"ltr";d.classList.add("js")})();
-</script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"United Team for Inspection and Certification (UTIC)","alternateName":"UTIC","slogan":"Precision in Quality, Confidence in Results","areaServed":"SA","knowsAbout":["Inspection","Product certification","ISO management system certification","Calibration","Testing","Proficiency testing","Training"]}
-</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UTIC — Confidence, engineered.</title>
+  <meta name="description" content="United Team for Inspection and Certification (UTIC): independent inspection, product certification, calibration, testing and technical assurance services in Saudi Arabia and the region.">
+  <meta name="theme-color" content="#09262b">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="United Team for Inspection and Certification">
+  <meta property="og:title" content="UTIC — Confidence, engineered.">
+  <meta property="og:description" content="Independent inspection, certification and technical assurance.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1748347084012-075796185d56?auto=format&fit=crop&w=1600&q=85">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/manrope-latin-wght-normal.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/alexandria-arabic-wght-normal.woff2">
+  <style>
+    @font-face{font-family:Manrope;src:url("assets/fonts/manrope-latin-wght-normal.woff2") format("woff2");font-style:normal;font-weight:200 800;font-display:swap}
+    @font-face{font-family:Alexandria;src:url("assets/fonts/alexandria-arabic-wght-normal.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
+    :root{--page:#f3f4ef;--paper:#fbfcf8;--paper-2:#e9eee9;--ink:#142f34;--muted:#617477;--line:#d9e1dc;--brand:#0d7168;--brand-2:#0b534f;--mint:#bce8d9;--signal:#d99750;--deep:#08262b;--deep-2:#103a3d;--shadow:0 24px 70px -42px rgba(6,34,39,.35);--radius:26px;--ease:cubic-bezier(.2,.75,.25,1);--gutter:clamp(22px,5.2vw,88px);--max:1320px}
+    html[data-theme="dark"]{color-scheme:dark;--page:#091b1e;--paper:#10272a;--paper-2:#173337;--ink:#edf4ef;--muted:#a4b9b2;--line:#284347;--brand:#83d7c7;--brand-2:#b2eadc;--mint:#bce8d9;--signal:#f0b56e;--deep:#061719;--deep-2:#0b292d;--shadow:0 24px 70px -38px rgba(0,0,0,.72)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+    body{margin:0;background:var(--page);color:var(--ink);font-family:Manrope,Arial,sans-serif;line-height:1.65;overflow-x:hidden;transition:background .3s,color .3s}
+    html[lang="ar"] body,html[lang="ar"] button,html[lang="ar"] input,html[lang="ar"] textarea,html[lang="ar"] select{font-family:Alexandria,Arial,sans-serif;letter-spacing:0}
+    a{color:inherit;text-decoration:none}
+    button,input,textarea,select{font:inherit}
+    button{cursor:pointer}
+    img,svg{display:block;max-width:100%}
+    h1,h2,h3,h4,p{margin:0}
+    .icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+    .svg-defs{position:absolute;width:0;height:0;overflow:hidden}
+    .skip-link{position:fixed;z-index:1000;inset-block-start:12px;inset-inline-start:12px;padding:10px 16px;background:var(--signal);color:#162c2c;border-radius:8px;transform:translateY(-150%);transition:transform .2s}
+    .skip-link:focus{transform:translateY(0)}
+    .wrap{width:min(var(--max),100% - 2*var(--gutter));margin-inline:auto}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:800;letter-spacing:.19em;text-transform:uppercase;color:var(--brand)}
+    html[lang="ar"] .eyebrow{letter-spacing:0;font-size:12px}
+    .eyebrow:before{content:"";width:28px;height:1px;background:currentColor;opacity:.7}
+    .section{padding-block:clamp(76px,9vw,132px);position:relative}
+    .section-head{max-width:760px;margin-bottom:46px}
+    .section-head h2{font-size:clamp(34px,4.4vw,62px);line-height:1.12;letter-spacing:-.055em;font-weight:700;margin-top:18px}
+    html[lang="ar"] .section-head h2{letter-spacing:0;line-height:1.45}
+    .section-head p{max-width:650px;color:var(--muted);font-size:16px;margin-top:18px}
+    .section-head.center{text-align:center;margin-inline:auto}
+    .section-head.center .eyebrow{justify-content:center}
+    .section-head.center p{margin-inline:auto}
+    .topline{background:#071e22;color:#c8d8d1;font-size:11px;letter-spacing:.03em}
+    .topline-inner{min-height:38px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+    .topline-left,.topline-right{display:flex;align-items:center;gap:22px}
+    .topline a{color:#e7f0eb}
+    .topline .dot{width:5px;height:5px;border-radius:50%;background:var(--signal);display:inline-block;margin-inline-end:8px;vertical-align:middle}
+    .top-tools{display:flex;align-items:center;gap:8px}
+    .tool-btn{border:1px solid #ffffff26;background:transparent;color:#eff5f0;border-radius:999px;min-height:28px;padding:4px 10px;font-size:10px;font-weight:800;letter-spacing:.1em;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+    .tool-btn:hover{background:#ffffff14}
+    .tool-btn .icon{width:14px;height:14px}
+    .header{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(18px);border-bottom:1px solid color-mix(in srgb,var(--line) 75%,transparent);transition:box-shadow .25s,background .25s}
+    .header.scrolled{box-shadow:0 12px 32px -24px rgba(0,0,0,.35)}
+    .header-inner{height:86px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+    .brand{display:flex;align-items:center;gap:12px;min-width:230px}
+    .brand-mark{width:48px;height:48px;flex:none}
+    .brand-word{display:flex;flex-direction:column;line-height:1.08}
+    .brand-word strong{font-size:17px;letter-spacing:.17em;font-weight:850}
+    .brand-word small{font-size:8px;color:var(--muted);font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-top:6px}
+    html[lang="ar"] .brand-word strong{letter-spacing:0;font-size:15px}
+    html[lang="ar"] .brand-word small{letter-spacing:0;text-transform:none;font-size:9px}
+    .nav{display:flex;align-items:center;justify-content:center;gap:clamp(16px,2.2vw,32px);font-size:12px;font-weight:750;color:var(--muted)}
+    .nav a{position:relative;padding-block:12px;transition:color .2s}
+    .nav a:after{content:"";position:absolute;inset-inline-start:0;inset-block-end:5px;width:0;height:2px;background:var(--brand);transition:width .25s var(--ease)}
+    .nav a:hover{color:var(--ink)}
+    .nav a:hover:after{width:100%}
+    .header-cta{display:flex;align-items:center;gap:10px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:11px;padding:14px 20px;min-height:50px;border:1px solid transparent;border-radius:999px;font-size:12px;font-weight:800;transition:transform .25s var(--ease),background .25s,border-color .25s,color .25s;white-space:nowrap}
+    .btn:hover{transform:translateY(-3px)}
+    .btn .icon{width:16px;height:16px}
+    .btn-primary{background:var(--brand);color:#fff;box-shadow:0 12px 26px -18px var(--brand)}
+    html[data-theme="dark"] .btn-primary{color:#082426}
+    .btn-primary:hover{background:var(--brand-2)}
+    .btn-outline{border-color:var(--line);color:var(--ink);background:transparent}
+    .btn-outline:hover{border-color:var(--brand);color:var(--brand)}
+    .btn-light{background:#f6f8f3;color:#102e32}
+    .btn-light:hover{background:var(--mint)}
+    .menu-btn{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);align-items:center;justify-content:center}
+    .menu-btn .icon{width:20px;height:20px}
+    .hero{position:relative;background:var(--deep);color:#eff7f2;isolation:isolate;overflow:hidden}
+    .hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 12% 20%,rgba(34,130,119,.3),transparent 38%),linear-gradient(115deg,#061a1d 0%,#0a2c30 58%,#0c3437 100%)}
+    .hero:after{content:"";position:absolute;z-index:-1;inset:0;opacity:.13;background-image:linear-gradient(rgba(240,255,248,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(240,255,248,.18) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(90deg,#000,transparent 76%)}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(410px,.97fr);align-items:center;gap:clamp(42px,7vw,108px);padding-block:clamp(76px,8vw,120px) 100px;min-height:680px}
+    .hero-copy{position:relative;z-index:2;max-width:690px}
+    .hero .eyebrow{color:#a9e1d2}
+    .hero .eyebrow:before{background:var(--signal);width:36px;height:2px}
+    .hero-kicker{display:inline-flex;align-items:center;gap:10px;border:1px solid #ffffff2e;background:#ffffff0a;padding:8px 13px;border-radius:999px;color:#dcebe4;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:26px}
+    .hero-kicker i{width:7px;height:7px;border-radius:50%;background:#8de0c8;box-shadow:0 0 0 5px #8de0c81c}
+    .hero h1{font-size:clamp(54px,7vw,96px);line-height:.99;letter-spacing:-.075em;font-weight:760;max-width:760px;margin-bottom:27px}
+    .hero h1 em{font-style:normal;color:#8fddca;display:block}
+    html[lang="ar"] .hero h1{font-size:clamp(46px,6vw,82px);line-height:1.38;letter-spacing:0}
+    html[lang="ar"] .hero h1 em{display:inline;color:#8fddca}
+    .hero-lead{font-size:clamp(15px,1.25vw,18px);line-height:1.9;color:#c6d8d1;max-width:610px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+    .hero-proof{display:flex;flex-wrap:wrap;gap:22px;margin-top:45px;padding-top:24px;border-top:1px solid #ffffff23;color:#c3d3cc}
+    .proof-item{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:700}
+    .proof-icon{width:30px;height:30px;border:1px solid #ffffff32;border-radius:50%;display:grid;place-items:center;color:#a5e0cf}
+    .proof-icon .icon{width:15px;height:15px}
+    .hero-visual{position:relative;min-height:560px}
+    .hero-photo{position:absolute;inset:0 0 34px 42px;border-radius:5px 46px 5px 46px;overflow:hidden;background:#203c3d}
+    .hero-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,27,29,.03) 35%,rgba(5,27,29,.65) 100%),linear-gradient(90deg,rgba(6,31,32,.16),transparent 70%)}
+    .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:53% center;filter:saturate(.82) contrast(1.04);transform:scale(1.015)}
+    .photo-caption{position:absolute;z-index:2;inset-inline-start:28px;inset-block-end:28px;display:flex;align-items:center;gap:12px;color:#f4f8f3}
+    .caption-mark{width:36px;height:36px;border:1px solid #ffffff88;border-radius:50%;display:grid;place-items:center}
+    .caption-mark .icon{width:17px;height:17px}
+    .photo-caption small{display:block;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#c8ded4}
+    .photo-caption strong{font-size:12px;display:block;margin-top:2px}
+    .hero-index{position:absolute;z-index:4;top:28px;inset-inline-end:-22px;padding:16px 18px;background:#f7f7f0;color:#112e32;min-width:170px;box-shadow:0 22px 48px -30px #000}
+    .hero-index span{display:block;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#647879;font-weight:800}
+    .hero-index b{display:block;font-size:28px;line-height:1.2;letter-spacing:-.04em;margin-top:5px}
+    .hero-index small{display:block;font-size:9px;color:#5d7372;margin-top:3px}
+    .hero-note{position:absolute;z-index:5;inset-inline-start:0;bottom:0;background:#0b3436;border:1px solid #7cd6c339;color:#edf8f1;padding:18px 21px;width:min(270px,75%);box-shadow:0 20px 48px -34px #000}
+    .hero-note .note-top{display:flex;justify-content:space-between;align-items:center;color:#9bdac9;font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+    .hero-note strong{display:block;font-size:17px;line-height:1.35;margin-top:8px}
+    .hero-note p{font-size:10px;line-height:1.6;color:#b8cec6;margin-top:5px}
+    .hero-note .icon{width:18px;height:18px}
+    .hero-scroll{position:absolute;bottom:24px;inset-inline-end:var(--gutter);display:flex;align-items:center;gap:12px;color:#a9c2b8;font-size:9px;letter-spacing:.18em;text-transform:uppercase;writing-mode:vertical-rl}
+    html[lang="ar"] .hero-scroll{writing-mode:vertical-rl;letter-spacing:0}
+    .hero-scroll:after{content:"";height:48px;width:1px;background:#9ddcca}
+    .trust-strip{position:relative;background:var(--paper);border-bottom:1px solid var(--line)}
+    .trust-grid{display:grid;grid-template-columns:repeat(4,1fr);align-items:stretch}
+    .trust-cell{padding:26px 20px;display:flex;align-items:center;gap:13px;border-inline-end:1px solid var(--line)}
+    .trust-cell:first-child{border-inline-start:1px solid var(--line)}
+    .trust-cell .icon{color:var(--brand);width:23px;height:23px}
+    .trust-cell strong{display:block;font-size:11px;line-height:1.35}
+    .trust-cell span{display:block;color:var(--muted);font-size:9px;margin-top:3px}
+    .intro{background:var(--page)}
+    .intro-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(44px,9vw,136px);align-items:start}
+    .intro-aside{position:sticky;top:125px}
+    .intro-aside .eyebrow{margin-bottom:16px}
+    .intro-aside h2{font-size:clamp(34px,4.7vw,64px);line-height:1.1;letter-spacing:-.06em;font-weight:680}
+    html[lang="ar"] .intro-aside h2{letter-spacing:0;line-height:1.45}
+    .intro-aside p{font-size:13px;color:var(--muted);margin-top:20px;max-width:340px}
+    .intro-main{padding-top:8px}
+    .intro-statement{font-size:clamp(24px,3.2vw,42px);line-height:1.35;letter-spacing:-.04em;font-weight:600;max-width:790px}
+    html[lang="ar"] .intro-statement{letter-spacing:0;line-height:1.7}
+    .intro-main p{font-size:14px;line-height:2;color:var(--muted);margin-top:25px;max-width:740px}
+    .inline-link{display:inline-flex;align-items:center;gap:10px;color:var(--brand);font-size:12px;font-weight:850;margin-top:26px}
+    .inline-link .icon{width:15px;height:15px;transition:transform .25s}
+    .inline-link:hover .icon{transform:translateX(4px)}
+    html[dir="rtl"] .inline-link:hover .icon{transform:translateX(-4px)}
+    .services{background:var(--paper)}
+    .services-top{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:48px}
+    .services-top .section-head{margin-bottom:0}
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+    .service-card{min-height:310px;background:var(--page);border:1px solid var(--line);padding:28px 28px 26px;position:relative;overflow:hidden;transition:transform .3s var(--ease),border-color .3s,background .3s}
+    .service-card:hover{transform:translateY(-6px);border-color:var(--brand);background:var(--paper);box-shadow:var(--shadow)}
+    .service-card:after{content:attr(data-index);position:absolute;inset-inline-end:20px;top:8px;font-size:84px;line-height:1;font-weight:800;letter-spacing:-.09em;color:color-mix(in srgb,var(--brand) 8%,transparent);pointer-events:none}
+    .service-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--brand) 10%,transparent);color:var(--brand);position:relative;z-index:1}
+    .service-icon .icon{width:23px;height:23px}
+    .service-card h3{font-size:20px;line-height:1.3;margin-top:29px;letter-spacing:-.035em;position:relative;z-index:1}
+    html[lang="ar"] .service-card h3{letter-spacing:0}
+    .service-card p{font-size:12px;line-height:1.9;color:var(--muted);margin-top:12px;max-width:340px;position:relative;z-index:1}
+    .service-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:19px;position:relative;z-index:1}
+    .service-tags span{font-size:9px;font-weight:750;color:var(--brand);border:1px solid color-mix(in srgb,var(--brand) 25%,transparent);padding:5px 8px;border-radius:99px}
+    .service-link{position:absolute;bottom:24px;inset-inline-end:25px;color:var(--brand);display:flex;align-items:center;gap:7px;font-size:10px;font-weight:850;opacity:0;transform:translateY(6px);transition:.25s}
+    .service-card:hover .service-link{opacity:1;transform:translateY(0)}
+    .standards{background:var(--deep);color:#eef7f1;overflow:hidden}
+    .standards:before{content:"";position:absolute;width:540px;height:540px;border:1px solid #a9e4d21c;border-radius:50%;inset-inline-end:-190px;top:-260px;box-shadow:0 0 0 55px #a9e4d20c,0 0 0 110px #a9e4d207}
+    .standards-grid{display:grid;grid-template-columns:.86fr 1.14fr;gap:clamp(40px,8vw,110px);align-items:center;position:relative}
+    .standards .eyebrow{color:#9bdecd}
+    .standards h2{font-size:clamp(35px,4.5vw,60px);line-height:1.12;letter-spacing:-.06em;margin-top:18px}
+    html[lang="ar"] .standards h2{letter-spacing:0;line-height:1.45}
+    .standards-copy{font-size:13px;color:#b8cec5;line-height:2;margin-top:22px;max-width:420px}
+    .standards-note{display:flex;gap:12px;align-items:start;margin-top:28px;color:#bed3ca;font-size:10px;line-height:1.8;max-width:440px}
+    .standards-note .icon{width:18px;height:18px;color:#a6e3d2;margin-top:2px}
+    .standard-list{border-top:1px solid #ffffff29}
+    .standard-item{display:grid;grid-template-columns:120px 1fr;gap:22px;align-items:center;padding:23px 0;border-bottom:1px solid #ffffff29}
+    .standard-code{font-size:clamp(22px,2.7vw,34px);font-weight:800;letter-spacing:-.06em;color:#95dfcd}
+    .standard-item h3{font-size:14px;font-weight:800}
+    .standard-item p{font-size:10px;color:#aec5bc;margin-top:4px}
+    .industries{background:var(--paper)}
+    .industry-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:clamp(38px,7vw,100px);align-items:start}
+    .industry-intro{position:sticky;top:125px}
+    .industry-intro h2{font-size:clamp(34px,4.5vw,60px);line-height:1.12;letter-spacing:-.06em;margin-top:18px}
+    html[lang="ar"] .industry-intro h2{letter-spacing:0;line-height:1.45}
+    .industry-intro p{color:var(--muted);font-size:13px;margin-top:18px;line-height:1.9}
+    .industry-list{border-top:1px solid var(--line)}
+    .industry-row{display:grid;grid-template-columns:58px 1fr 30px;gap:18px;align-items:center;padding:25px 0;border-bottom:1px solid var(--line);transition:padding .25s}
+    .industry-row:hover{padding-inline:9px}
+    .industry-num{font-size:11px;color:var(--brand);font-weight:850}
+    .industry-row h3{font-size:18px;letter-spacing:-.025em}
+    html[lang="ar"] .industry-row h3{letter-spacing:0}
+    .industry-row p{font-size:11px;color:var(--muted);margin-top:3px}
+    .industry-row .icon{color:var(--brand);width:18px;height:18px}
+    .why{background:var(--page)}
+    .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .why-card{padding:26px 24px 29px;border-top:2px solid var(--brand);background:var(--paper);min-height:230px}
+    .why-num{font-size:10px;color:var(--signal);font-weight:900;letter-spacing:.13em}
+    .why-card h3{font-size:18px;margin-top:24px}
+    .why-card p{font-size:11px;color:var(--muted);line-height:1.9;margin-top:10px}
+    .process{background:var(--paper)}
+    .process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .process-step{padding:29px 24px 34px;border-inline-end:1px solid var(--line);position:relative}
+    .process-step:last-child{border-inline-end:0}
+    .step-no{width:42px;height:42px;border-radius:50%;background:var(--deep);color:#bce8d9;display:grid;place-items:center;font-size:12px;font-weight:850}
+    .process-step h3{font-size:16px;margin-top:24px}
+    .process-step p{font-size:11px;color:var(--muted);line-height:1.9;margin-top:9px}
+    .registration{background:#e7eeea;color:#143238;overflow:hidden}
+    html[data-theme="dark"] .registration{background:#0c282a;color:#edf4ef}
+    .registration-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:50px;align-items:center}
+    .registration-mark{position:relative;padding:40px 42px;background:#0c3033;color:#eff8f1;overflow:hidden;min-height:320px;display:flex;flex-direction:column;justify-content:space-between}
+    .registration-mark:before{content:"";position:absolute;width:280px;height:280px;border:1px solid #9be2d125;border-radius:50%;inset-inline-end:-100px;top:-130px;box-shadow:0 0 0 35px #9be2d20c,0 0 0 70px #9be2d207}
+    .registration-mark small{position:relative;color:#9bd9c9;font-size:10px;font-weight:850;letter-spacing:.2em;text-transform:uppercase}
+    .registration-mark strong{position:relative;font-size:clamp(78px,10vw,136px);line-height:.95;letter-spacing:-.09em;font-weight:800}
+    .registration-mark span{position:relative;font-size:11px;color:#c4d7cd}
+    .registration-copy .eyebrow{color:var(--brand)}
+    .registration-copy h2{font-size:clamp(32px,4.2vw,56px);line-height:1.13;letter-spacing:-.055em;margin-top:17px}
+    html[lang="ar"] .registration-copy h2{letter-spacing:0;line-height:1.5}
+    .registration-copy>p{font-size:13px;color:var(--muted);line-height:2;margin-top:18px;max-width:650px}
+    .scope-list{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:26px}
+    .scope-chip{display:flex;gap:9px;align-items:start;padding:13px 14px;background:var(--paper);border:1px solid var(--line);font-size:10px;font-weight:750;line-height:1.65}
+    .scope-chip .icon{width:15px;height:15px;color:var(--brand);margin-top:1px}
+    .register-meta{font-size:10px;color:var(--muted);margin-top:17px}
+    .register-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:25px}
+    .register-actions .btn{min-height:45px;padding:12px 17px}
+    .resources{background:var(--paper)}
+    .resource-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .resource-card{border:1px solid var(--line);background:var(--page);padding:25px;min-height:245px;display:flex;flex-direction:column;align-items:flex-start;transition:transform .25s,border-color .25s}
+    .resource-card:hover{transform:translateY(-5px);border-color:var(--brand)}
+    .resource-type{font-size:9px;color:var(--brand);font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+    .resource-card h3{font-size:18px;line-height:1.35;margin-top:17px}
+    .resource-card p{font-size:11px;color:var(--muted);line-height:1.9;margin-top:10px}
+    .resource-card .inline-link{margin-top:auto;padding-top:18px}
+    .verify{background:var(--deep);color:#eff7f2;padding:clamp(28px,4vw,52px);display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+    .verify .eyebrow{color:#9bdcca}
+    .verify h2{font-size:clamp(30px,3.5vw,46px);line-height:1.12;letter-spacing:-.05em;margin-top:15px}
+    html[lang="ar"] .verify h2{letter-spacing:0;line-height:1.5}
+    .verify p{font-size:12px;color:#bdd1c8;line-height:1.9;margin-top:14px;max-width:460px}
+    .verify-form{display:flex;gap:9px;align-items:end;flex-wrap:wrap}
+    .verify-field{flex:1;min-width:210px}
+    .verify-field label{display:block;font-size:10px;font-weight:800;color:#d8e7df;margin-bottom:8px}
+    .verify-field input{width:100%;height:51px;border:1px solid #ffffff38;background:#ffffff0b;border-radius:3px;padding:0 15px;color:#fff;outline:none}
+    .verify-field input:focus{border-color:#98dece;box-shadow:0 0 0 3px #98dece22}
+    .verify-status{flex-basis:100%;min-height:20px;color:#b9e6d6;font-size:10px}
+    .faq{max-width:900px;margin-inline:auto;border-top:1px solid var(--line)}
+    .faq details{border-bottom:1px solid var(--line)}
+    .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:23px 4px;font-size:14px;font-weight:800}
+    .faq summary::-webkit-details-marker{display:none}
+    .faq summary:after{content:"+";width:28px;height:28px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--brand);font-size:18px;font-weight:400;flex:none}
+    .faq details[open] summary:after{content:"−";background:var(--brand);color:#fff;border-color:var(--brand)}
+    .faq-answer{padding:0 4px 22px;color:var(--muted);font-size:12px;line-height:2;max-width:800px}
+    .contact{background:var(--paper)}
+    .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(40px,8vw,110px);align-items:start}
+    .contact-copy h2{font-size:clamp(36px,4.5vw,60px);line-height:1.12;letter-spacing:-.06em;margin-top:18px}
+    html[lang="ar"] .contact-copy h2{letter-spacing:0;line-height:1.45}
+    .contact-copy>p{font-size:13px;color:var(--muted);line-height:2;margin-top:18px;max-width:430px}
+    .contact-info{display:grid;gap:17px;margin-top:34px}
+    .contact-line{display:flex;align-items:center;gap:13px}
+    .contact-icon{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--brand)}
+    .contact-icon .icon{width:18px;height:18px}
+    .contact-line small{display:block;font-size:9px;color:var(--muted);font-weight:700}
+    .contact-line strong{display:block;font-size:12px;margin-top:2px}
+    .contact-form{background:var(--page);border:1px solid var(--line);padding:clamp(22px,3.5vw,38px)}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .field{margin-bottom:15px}
+    .field label{display:block;font-size:10px;font-weight:800;margin-bottom:7px}
+    .field input,.field textarea,.field select{width:100%;min-height:48px;background:var(--paper);border:1px solid var(--line);border-radius:2px;padding:12px 13px;color:var(--ink);outline:none;font-size:11px}
+    .field textarea{min-height:110px;resize:vertical}
+    .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 13%,transparent)}
+    .field input::placeholder,.field textarea::placeholder{color:var(--muted);opacity:.8}
+    .form-foot{display:flex;flex-wrap:wrap;align-items:center;gap:15px}
+    .form-foot .btn{min-height:47px}
+    .form-note{font-size:9px;color:var(--muted);max-width:280px}
+    .form-status{min-height:20px;margin-top:10px;font-size:10px;color:var(--brand)}
+    .footer{background:#061c20;color:#dce8e0;padding:70px 0 24px}
+    .footer-grid{display:grid;grid-template-columns:1.45fr repeat(3,1fr);gap:45px;padding-bottom:52px}
+    .footer .brand-word strong{color:#fff}
+    .footer .brand-word small{color:#a7bbb1}
+    .footer-about p{font-size:11px;line-height:1.9;color:#9fb5aa;max-width:290px;margin-top:19px}
+    .footer h4{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#a4dccc;margin:8px 0 18px}
+    html[lang="ar"] .footer h4{letter-spacing:0;text-transform:none}
+    .footer ul{display:grid;gap:10px}
+    .footer li a{font-size:10px;color:#b4c6bd;transition:color .2s}
+    .footer li a:hover{color:#fff}
+    .footer-contact{display:grid;gap:10px;font-size:10px;color:#b4c6bd}
+    .footer-contact a:hover{color:#fff}
+    .footer-bottom{padding-top:22px;border-top:1px solid #ffffff20;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:9px;color:#8da59a}
+    .to-top{position:fixed;z-index:90;bottom:22px;inset-inline-end:22px;width:44px;height:44px;border:0;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;box-shadow:0 12px 28px -16px #000;opacity:0;pointer-events:none;transform:translateY(10px);transition:.25s}
+    .to-top.visible{opacity:1;pointer-events:auto;transform:translateY(0)}
+    .to-top .icon{width:18px;height:18px}
+    [data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+    [data-reveal].is-visible{opacity:1;transform:none}
+    @media(max-width:1080px){.nav{gap:13px}.brand{min-width:190px}.hero-grid{grid-template-columns:1fr  .9fr;gap:42px}.hero-visual{min-height:500px}.services-grid{grid-template-columns:repeat(2,1fr)}.why-grid{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1.2fr 1fr 1fr}.footer-grid>div:last-child{grid-column:2}}
+    @media(max-width:820px){.topline-left span:nth-child(2){display:none}.header-inner{height:74px}.brand{min-width:0}.nav{position:absolute;top:100%;inset-inline:0;display:none;flex-direction:column;align-items:stretch;gap:0;padding:12px var(--gutter) 20px;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}.nav.open{display:flex}.nav a{padding:12px 0;border-bottom:1px solid var(--line)}.nav a:after{display:none}.header-cta>.btn{display:none}.menu-btn{display:flex}.hero-grid{grid-template-columns:1fr;padding-block:72px 88px;gap:54px}.hero-copy{max-width:740px}.hero h1{max-width:760px}.hero-visual{min-height:490px;width:min(100%,680px);margin-inline:auto}.hero-photo{inset-inline-start:34px}.hero-index{inset-inline-end:0}.hero-scroll{display:none}.trust-grid{grid-template-columns:repeat(2,1fr)}.trust-cell:nth-child(3){border-inline-start:1px solid var(--line)}.trust-cell:nth-child(n+3){border-top:1px solid var(--line)}.intro-grid,.standards-grid,.industry-layout,.registration-grid,.verify,.contact-grid{grid-template-columns:1fr}.intro-aside,.industry-intro{position:static}.intro-grid{gap:38px}.standards-grid{gap:36px}.industry-layout{gap:42px}.registration-grid{gap:24px}.registration-mark{min-height:250px}.process-grid{grid-template-columns:repeat(2,1fr)}.process-step:nth-child(2){border-inline-end:0}.process-step:nth-child(n+3){border-top:1px solid var(--line)}.verify{gap:25px}.contact-grid{gap:40px}}
+    @media(max-width:560px){:root{--gutter:19px}.topline-inner{min-height:36px}.topline-right{gap:8px}.topline-left{font-size:9px}.top-tools{gap:5px}.tool-btn{padding:4px 8px;min-height:26px}.header-inner{height:68px}.brand-mark{width:42px;height:42px}.brand-word strong{font-size:15px}.brand-word small{font-size:7px;max-width:150px}.hero-grid{padding-block:58px 72px;gap:42px;min-height:0}.hero-kicker{font-size:8px;letter-spacing:.1em;margin-bottom:21px}.hero h1{font-size:clamp(48px,13.5vw,68px)}html[lang="ar"] .hero h1{font-size:clamp(42px,11vw,58px)}.hero-lead{font-size:13px}.hero-actions{margin-top:26px}.hero-actions .btn{width:100%}.hero-proof{margin-top:31px;gap:14px}.proof-item{font-size:9px}.hero-visual{min-height:370px}.hero-photo{inset:0 0 28px 20px;border-radius:4px 30px 4px 30px}.hero-photo img{object-position:60% center}.hero-index{top:14px;min-width:132px;padding:12px}.hero-index b{font-size:23px}.hero-note{padding:13px 15px;width:230px}.hero-note strong{font-size:14px}.photo-caption{inset-inline-start:15px;inset-block-end:16px}.trust-cell{padding:17px 12px;gap:9px}.trust-cell .icon{width:19px;height:19px}.trust-cell strong{font-size:9px}.trust-cell span{font-size:8px}.section{padding-block:70px}.section-head{margin-bottom:32px}.section-head h2{font-size:35px}.section-head p{font-size:13px}.services-top{display:block}.services-grid{grid-template-columns:1fr}.service-card{min-height:275px;padding:24px}.service-card h3{font-size:19px;margin-top:22px}.service-link{opacity:1;transform:none}.standard-item{grid-template-columns:98px 1fr;gap:14px;padding:19px 0}.standard-code{font-size:23px}.standard-item h3{font-size:12px}.standard-item p{font-size:9px}.industry-row{grid-template-columns:36px 1fr 20px;gap:10px;padding:21px 0}.industry-row h3{font-size:15px}.industry-row p{font-size:10px}.why-grid{grid-template-columns:1fr 1fr;gap:8px}.why-card{padding:20px 15px;min-height:205px}.why-card h3{font-size:15px;margin-top:19px}.why-card p{font-size:10px}.process-grid{grid-template-columns:1fr 1fr}.process-step{padding:20px 14px 24px}.process-step h3{font-size:13px;margin-top:17px}.process-step p{font-size:10px}.registration-mark{min-height:210px;padding:25px}.registration-mark strong{font-size:82px}.registration-copy h2{font-size:34px}.scope-list{grid-template-columns:1fr}.resource-grid{grid-template-columns:1fr}.resource-card{min-height:205px}.verify{padding:25px 20px}.verify h2{font-size:32px}.verify-form .btn{width:100%}.faq summary{font-size:12px;padding:19px 2px}.faq-answer{font-size:11px}.contact-copy h2{font-size:38px}.form-row{grid-template-columns:1fr;gap:0}.contact-form{padding:20px}.form-foot{align-items:flex-start;flex-direction:column}.form-foot .btn{width:100%}.footer-grid{grid-template-columns:1fr 1fr;gap:30px 20px}.footer-grid>div:first-child{grid-column:1/-1}.footer-grid>div:last-child{grid-column:auto}.footer{padding-top:55px}.footer-bottom{font-size:8px}.topline-left a{font-size:9px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}[data-reveal]{opacity:1;transform:none}}
+  </style>
+  <script>
+    (function(){
+      var theme="light",lang="en";
+      try{theme=localStorage.getItem("utic-theme")||"";lang=localStorage.getItem("utic-lang")||""}catch(e){}
+      if(theme!=="light"&&theme!=="dark"){theme=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}
+      if(lang!=="ar"&&lang!=="en"){lang=(navigator.language||"").toLowerCase().indexOf("ar")===0?"ar":"en"}
+      document.documentElement.setAttribute("data-theme",theme);
+      document.documentElement.setAttribute("lang",lang);
+      document.documentElement.setAttribute("dir",lang==="ar"?"rtl":"ltr");
+    })();
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context":"https://schema.org",
+      "@type":"Organization",
+      "name":"United Team for Inspection and Certification",
+      "alternateName":["UTIC","الفريق المتحد للتفتيش والتصديق"],
+      "email":"quality@utic-sa.com",
+      "telephone":"+966597777724",
+      "address":{"@type":"PostalAddress","addressLocality":"Najran","addressCountry":"SA"},
+      "areaServed":"Middle East and North Africa",
+      "knowsAbout":["Inspection","Product certification","ISO management system certification","Calibration","Testing","Proficiency testing","Training"],
+      "slogan":"Confidence, engineered."
+    }
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main" data-en="Skip to content" data-ar="تخطَّ إلى المحتوى">Skip to content</a>
+  <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.2 8.2 8 9 4.8-.8 8-4.5 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-inspect" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M8 10.5h5M10.5 8v5"/></symbol>
+    <symbol id="i-certificate" viewBox="0 0 24 24"><path d="M5 3h14v18l-7-4-7 4V3Z"/><path d="m8.5 9 2.2 2.2L15.5 6.5"/></symbol>
+    <symbol id="i-calibrate" viewBox="0 0 24 24"><path d="M4 20h16M6 17V7M10 17V4M14 17V9M18 17V6M3 7h6M7 4h6M11 9h6M15 6h6"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 10a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3M7.5 15h9"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5M22 9v6"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M3 21V5l9-3 9 3v16M8 21v-5h8v5M7 9h2M15 9h2M7 12h2M15 12h2"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-7l1-7Z"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M5 7h14M5 7l-3 7a3.5 3.5 0 0 0 6 0L5 7ZM19 7l-3 7a3.5 3.5 0 0 0 6 0l-3-7Z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5m-7 7 7-7 7 7"/></symbol>
+  </svg>
 
-<!-- ============ SVG sprite ============ -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c5ea6"/><stop offset="1" stop-color="#0a2342"/></linearGradient>
-  </defs>
-  <symbol id="logo" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="url(#lg)"/><path d="M24 9 11.5 14v9.5c0 7.2 5 12.6 12.5 15.5 7.5-2.9 12.5-8.3 12.5-15.5V14L24 9Z" fill="none" stroke="#d4af37" stroke-width="2.2" stroke-linejoin="round"/><path d="m17.5 24 4.5 4.5 8.5-9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-inspect" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M8 11l2 2 4-4"/></symbol>
-  <symbol id="i-badge" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5 7 22l5-3 5 3-1.5-7.5M9.5 9l1.8 1.8L14.7 7.3"/></symbol>
-  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.2 8.2 8 9 4.8-.8 8-4.5 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
-  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0M12 17l4-6M5 21h14"/><circle cx="12" cy="17" r="1.2"/></symbol>
-  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 10a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3M7.5 15h9"/></symbol>
-  <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5M22 9v6"/></symbol>
-  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12.5 9 5 9-5M3 17l9 5 9-5"/></symbol>
-  <symbol id="i-build" viewBox="0 0 24 24"><path d="M4 21V6l8-3 8 3v15M9 21v-5h6v5M8 10h2M14 10h2M8 13h2M14 13h2"/></symbol>
-  <symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
-  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M5 7h14"/><path d="m5 7-3 7a3.5 3.5 0 0 0 6 0L5 7ZM19 7l-3 7a3.5 3.5 0 0 0 6 0l-3-7Z"/></symbol>
-  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
-  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
-  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
-  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
-  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></symbol>
-  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-  <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
-  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
-  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></symbol>
-  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9.5" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h5a4 4 0 0 1 4 4v2M16 3.1a4 4 0 0 1 0 7.8M21 21v-2a4 4 0 0 0-3-3.9"/></symbol>
-  <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
-  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></symbol>
-  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
-  <symbol id="s-x" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></symbol>
-  <symbol id="s-in" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2.5 2.5 0 0 1 5 0v4M12 10v7"/></symbol>
-  <symbol id="s-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></symbol>
-  <symbol id="s-tt" viewBox="0 0 24 24"><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5M14 4c.4 2.6 2.2 4.1 5 4.3"/></symbol>
-  <symbol id="s-sc" viewBox="0 0 24 24"><path d="M12 3c-3 0-5 2.2-5 5v2.5c-.8.3-2 .5-2.8.6.9 1.2 2 1.6 3 1.7-.6 1.8-1.7 2.8-3.2 3.4 1.5.6 2.8.4 3.8.9.5.7 1.3 1.4 4.2 1.4s3.7-.7 4.2-1.4c1-.5 2.3-.3 3.8-.9-1.5-.6-2.6-1.6-3.2-3.4 1-.1 2.1-.5 3-1.7-.8-.1-2-.3-2.8-.6V8c0-2.8-2-5-5-5Z"/></symbol>
-</svg>
-
-<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
-<div class="progress" id="progress" aria-hidden="true"></div>
-
-<!-- ============ Top bar ============ -->
-<div class="topbar">
-  <div class="wrap">
-    <div class="row">
-      <a href="tel:+966110000000" data-cfg="phone"><svg class="icon"><use href="#i-phone"/></svg><span dir="ltr">+966 11 000 0000</span></a>
-      <a href="#verify"><svg class="icon"><use href="#i-search"/></svg><span data-i18n="top.verify">Certificate Search</span></a>
-    </div>
-    <div class="row">
-      <span class="social" data-social>
-        <a href="#" data-net="x" aria-label="X"><svg class="icon"><use href="#s-x"/></svg></a>
-        <a href="#" data-net="tiktok" aria-label="TikTok"><svg class="icon"><use href="#s-tt"/></svg></a>
-        <a href="#" data-net="snapchat" aria-label="Snapchat"><svg class="icon"><use href="#s-sc"/></svg></a>
-        <a href="#" data-net="instagram" aria-label="Instagram"><svg class="icon"><use href="#s-ig"/></svg></a>
-        <a href="#" data-net="linkedin" aria-label="LinkedIn"><svg class="icon"><use href="#s-in"/></svg></a>
-      </span>
-    </div>
-  </div>
-</div>
-
-<!-- ============ Header ============ -->
-<header class="header" id="header">
-  <div class="wrap">
-    <a class="logo" href="#home" aria-label="UTIC">
-      <svg><use href="#logo"/></svg>
-      <span><b>UT<span>IC</span></b><small data-i18n="brand.full">United Team for Inspection and Certification</small></span>
-    </a>
-    <nav class="nav" aria-label="Primary" data-i18n-attr="aria-label:nav.label">
-      <a href="#home" data-i18n="nav.home">Home</a>
-      <a href="#about" data-i18n="nav.about">About Us</a>
-      <div class="has-mega">
-        <button type="button" aria-haspopup="true"><span data-i18n="nav.services">Services</span><svg class="icon chev"><use href="#i-chev"/></svg></button>
-        <div class="mega"><div class="mega-card">
-          <a href="#services"><svg class="icon"><use href="#i-inspect"/></svg><div><strong data-i18n="s1.t">Inspection</strong><span data-i18n="s1.m">ISO/IEC 17020</span></div></a>
-          <a href="#services"><svg class="icon"><use href="#i-badge"/></svg><div><strong data-i18n="s2.t">Product Certification</strong><span data-i18n="s2.m">ISO/IEC 17065</span></div></a>
-          <a href="#services"><svg class="icon"><use href="#i-shield"/></svg><div><strong data-i18n="s3.t">ISO Management System Certification</strong><span data-i18n="s3.m">ISO 9001 · 14001 · 45001 · 50001 · 13485</span></div></a>
-          <a href="#services"><svg class="icon"><use href="#i-gauge"/></svg><div><strong data-i18n="s4.t">Calibration &amp; Testing</strong><span data-i18n="s4.m">ISO/IEC 17025</span></div></a>
-          <a href="#services"><svg class="icon"><use href="#i-flask"/></svg><div><strong data-i18n="s5.t">Proficiency Testing</strong><span data-i18n="s5.m">Performance assurance</span></div></a>
-          <a href="#services"><svg class="icon"><use href="#i-cap"/></svg><div><strong data-i18n="s6.t">Training</strong><span data-i18n="s6.m">Capability building</span></div></a>
-        </div></div>
+  <div class="topline">
+    <div class="wrap topline-inner">
+      <div class="topline-left">
+        <span><i class="dot"></i><span data-en="Independent technical assurance" data-ar="ضمان فني مستقل">Independent technical assurance</span></span>
+        <span data-en="Saudi Arabia · Middle East & North Africa" data-ar="المملكة العربية السعودية · الشرق الأوسط وشمال أفريقيا">Saudi Arabia · Middle East & North Africa</span>
       </div>
-      <a href="#industries" data-i18n="nav.industries">Industries</a>
-      <a href="#accreditation" data-i18n="nav.accr">Accreditations</a>
-      <a href="#insights" data-i18n="nav.insights">Insights</a>
-      <a href="#contact" data-i18n="nav.contact">Contact Us</a>
-    </nav>
-    <div class="tools">
-      <button class="pill" id="langBtn" type="button" aria-label="Switch language">ع</button>
-      <button class="pill theme-btn" id="themeBtn" type="button" aria-label="Toggle dark mode" data-i18n-attr="aria-label:theme.label">
-        <svg class="icon sun"><use href="#i-sun"/></svg><svg class="icon moon"><use href="#i-moon"/></svg>
-      </button>
-      <a class="btn primary cta" href="#contact"><span data-i18n="cta.quote">Request Quotation</span></a>
-      <button class="pill burger" id="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Menu" data-i18n-attr="aria-label:menu.label"><span><i></i><i></i><i></i></span></button>
-    </div>
-  </div>
-</header>
-
-<div class="drawer" id="drawer">
-  <a href="#home" data-i18n="nav.home">Home</a>
-  <a href="#about" data-i18n="nav.about">About Us</a>
-  <a href="#services" data-i18n="nav.services">Services</a>
-  <a href="#industries" data-i18n="nav.industries">Industries</a>
-  <a href="#accreditation" data-i18n="nav.accr">Accreditations</a>
-  <a href="#insights" data-i18n="nav.insights">Insights</a>
-  <a href="#contact" data-i18n="nav.contact">Contact Us</a>
-  <a class="btn primary" href="#contact" data-i18n="cta.quote">Request Quotation</a>
-</div>
-
-<main id="main">
-
-<!-- ============ Hero ============ -->
-<section class="hero" id="home">
-  <div class="aurora"></div>
-  <div class="wrap">
-    <div class="copy">
-      <p class="badge"><i></i><span data-i18n="hero.badge">TRUSTED EXPERTISE. CERTIFIED EXCELLENCE.</span></p>
-      <h1><span data-i18n="hero.h1a">Conformity Assessment &amp;</span> <em data-i18n="hero.h1b">Assurance Services</em></h1>
-      <p class="lead" data-i18n="hero.lead">Inspection, product certification, calibration, testing, proficiency testing, ISO certification and training, delivered under the highest international standards.</p>
-      <p class="tagline" data-i18n="hero.tag">Precision in Quality, Confidence in Results.</p>
-      <div class="actions">
-        <a class="btn primary" href="#contact"><span data-i18n="cta.quote">Request Quotation</span><svg class="icon arrow"><use href="#i-arrow"/></svg></a>
-        <a class="btn ghost" href="#contact" data-i18n="cta.contact">Contact UTIC</a>
-      </div>
-      <ul class="trust">
-        <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="trust.1">Impartial &amp; independent</span></li>
-        <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="trust.2">International standards</span></li>
-        <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="trust.3">Transparent process</span></li>
-      </ul>
-    </div>
-    <div class="hero-art" id="heroArt" aria-hidden="true">
-      <div class="stage">
-        <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
-        <div class="core"><svg class="icon"><use href="#i-shield"/></svg></div>
-        <div class="chip c1"><svg class="icon"><use href="#i-inspect"/></svg><span>ISO/IEC 17020<small data-i18n="chip.1">Inspection</small></span></div>
-        <div class="chip c2"><svg class="icon"><use href="#i-badge"/></svg><span>ISO/IEC 17065<small data-i18n="chip.2">Product certification</small></span></div>
-        <div class="chip c3"><svg class="icon"><use href="#i-gauge"/></svg><span>ISO/IEC 17025<small data-i18n="chip.3">Calibration &amp; testing</small></span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="ticker" aria-hidden="true">
-  <div>
-    <ul><li>ISO/IEC 17020</li><li>ISO/IEC 17065</li><li>ISO/IEC 17025</li><li>ISO 9001</li><li>ISO 14001</li><li>ISO 45001</li><li>ISO 50001</li><li>ISO 13485</li><li>ISO 14064</li><li>ISO 14067</li></ul>
-    <ul><li>ISO/IEC 17020</li><li>ISO/IEC 17065</li><li>ISO/IEC 17025</li><li>ISO 9001</li><li>ISO 14001</li><li>ISO 45001</li><li>ISO 50001</li><li>ISO 13485</li><li>ISO 14064</li><li>ISO 14067</li></ul>
-  </div>
-</div>
-
-<!-- ============ About ============ -->
-<section class="section" id="about">
-  <div class="wrap about">
-    <div class="copy" data-reveal>
-      <div class="head"><span class="kicker" data-i18n="about.k">ABOUT US</span><h2 data-i18n="about.h">A united team behind every certificate and report</h2></div>
-      <p data-i18n="about.p1">United Team for Inspection and Certification (UTIC) is a conformity assessment body built on one idea: that confidence in a product, a system or a site must be earned through competent people, a rigorous method and an impartial decision.</p>
-      <p data-i18n="about.p2">We work with manufacturers, contractors, laboratories and service providers across the Kingdom and beyond, turning demanding technical requirements into clear, defensible and verifiable results.</p>
-      <ul class="checks">
-        <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="about.c1">Competent, technically qualified assessors</span></li>
-        <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="about.c2">Decisions free from commercial or personal pressure</span></li>
-        <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="about.c3">Clear scopes, clear timelines, verifiable certificates</span></li>
-      </ul>
-      <a class="btn outline" href="#process"><span data-i18n="about.cta">See how we work</span><svg class="icon arrow"><use href="#i-arrow"/></svg></a>
-    </div>
-    <div class="vm" data-reveal style="--d:120ms">
-      <article><svg class="icon"><use href="#i-eye"/></svg><h3 data-i18n="vm.v.t">Our vision</h3><p data-i18n="vm.v.p">To be the region's most trusted name in conformity assessment, where a UTIC mark is accepted without second questions.</p></article>
-      <article><svg class="icon"><use href="#i-target"/></svg><h3 data-i18n="vm.m.t">Our mission</h3><p data-i18n="vm.m.p">To give organizations independent, accurate and timely assurance that helps them meet requirements, reduce risk and compete with confidence.</p></article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ Services ============ -->
-<section class="section alt" id="services">
-  <div class="wrap">
-    <div class="head" data-reveal><span class="kicker" data-i18n="svc.k">OUR SERVICES</span><h2 data-i18n="svc.h">Six service lines, one standard of excellence</h2><p data-i18n="svc.p">Every service is delivered against a recognised international standard and by a team independent of the work being assessed.</p></div>
-    <div class="grid g3">
-      <article class="card" data-reveal data-spot><svg class="icon"><use href="#i-inspect"/></svg><p class="std">ISO/IEC 17020</p><h3 data-i18n="s1.t">Inspection</h3><p data-i18n="s1.p">Independent inspection of equipment, installations and facilities, including lifting equipment, against applicable codes and requirements.</p><a class="more" href="#contact"><span data-i18n="more">Learn more</span><svg class="icon"><use href="#i-arrow"/></svg></a></article>
-      <article class="card" data-reveal data-spot style="--d:80ms"><svg class="icon"><use href="#i-badge"/></svg><p class="std">ISO/IEC 17065</p><h3 data-i18n="s2.t">Product Certification</h3><p data-i18n="s2.p">Evaluation and certification of products, processes and services to demonstrate conformity with standards and technical regulations.</p><a class="more" href="#contact"><span data-i18n="more">Learn more</span><svg class="icon"><use href="#i-arrow"/></svg></a></article>
-      <article class="card" data-reveal data-spot style="--d:160ms"><svg class="icon"><use href="#i-shield"/></svg><p class="std">ISO 9001 · 14001 · 45001 · 50001 · 13485 · 14064 · 14067</p><h3 data-i18n="s3.t">ISO Management System Certification</h3><p data-i18n="s3.p">Certification of quality, environmental, health and safety, energy, medical device and greenhouse gas management systems.</p><a class="more" href="#contact"><span data-i18n="more">Learn more</span><svg class="icon"><use href="#i-arrow"/></svg></a></article>
-      <article class="card" data-reveal data-spot><svg class="icon"><use href="#i-gauge"/></svg><p class="std">ISO/IEC 17025</p><h3 data-i18n="s4.t">Calibration &amp; Testing</h3><p data-i18n="s4.p">Traceable calibration and reliable laboratory testing that give measurements and results you can stand behind.</p><a class="more" href="#contact"><span data-i18n="more">Learn more</span><svg class="icon"><use href="#i-arrow"/></svg></a></article>
-      <article class="card" data-reveal data-spot style="--d:80ms"><svg class="icon"><use href="#i-flask"/></svg><p class="std" data-i18n="s5.std">PERFORMANCE ASSURANCE</p><h3 data-i18n="s5.t">Proficiency Testing</h3><p data-i18n="s5.p">Inter-laboratory comparison programmes that let laboratories benchmark their performance and demonstrate ongoing competence.</p><a class="more" href="#contact"><span data-i18n="more">Learn more</span><svg class="icon"><use href="#i-arrow"/></svg></a></article>
-      <article class="card" data-reveal data-spot style="--d:160ms"><svg class="icon"><use href="#i-cap"/></svg><p class="std" data-i18n="s6.std">CAPABILITY BUILDING</p><h3 data-i18n="s6.t">Training</h3><p data-i18n="s6.p">Practical courses on standards, auditing, inspection and laboratory practice for teams that want to build in-house competence.</p><a class="more" href="#contact"><span data-i18n="more">Learn more</span><svg class="icon"><use href="#i-arrow"/></svg></a></article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ Industries ============ -->
-<section class="section" id="industries">
-  <div class="wrap">
-    <div class="head" data-reveal><span class="kicker" data-i18n="ind.k">INDUSTRIES WE SERVE</span><h2 data-i18n="ind.h">Technical depth across the sectors that build the economy</h2></div>
-    <div class="explorer" data-reveal>
-      <div class="tabs" role="tablist" aria-orientation="vertical" id="indTabs">
-        <button role="tab" aria-selected="true" aria-controls="ind-0" id="tab-0"><svg class="icon"><use href="#i-flask"/></svg><span data-i18n="ind1.t">Chemical</span></button>
-        <button role="tab" aria-selected="false" aria-controls="ind-1" id="tab-1"><svg class="icon"><use href="#i-layers"/></svg><span data-i18n="ind2.t">Textile</span></button>
-        <button role="tab" aria-selected="false" aria-controls="ind-2" id="tab-2"><svg class="icon"><use href="#i-build"/></svg><span data-i18n="ind3.t">Construction &amp; Building</span></button>
-        <button role="tab" aria-selected="false" aria-controls="ind-3" id="tab-3"><svg class="icon"><use href="#i-cog"/></svg><span data-i18n="ind4.t">Mechanical</span></button>
-        <button role="tab" aria-selected="false" aria-controls="ind-4" id="tab-4"><svg class="icon"><use href="#i-bolt"/></svg><span data-i18n="ind5.t">Electrical</span></button>
-        <button role="tab" aria-selected="false" aria-controls="ind-5" id="tab-5"><svg class="icon"><use href="#i-plus"/></svg><span data-i18n="ind6.t">Another sector?</span></button>
-      </div>
-      <div>
-        <div class="panel on" role="tabpanel" id="ind-0" aria-labelledby="tab-0"><svg class="icon"><use href="#i-flask"/></svg><h3 data-i18n="ind1.t">Chemical</h3><p data-i18n="ind1.p">Assurance for chemical products and the facilities that make, store and move them, from raw material conformity to safe handling.</p><ul><li data-i18n="ind1.a">Product &amp; raw material testing</li><li data-i18n="ind1.b">Storage &amp; handling inspection</li><li data-i18n="ind1.c">Management system certification</li></ul><a class="btn primary" href="#contact" data-i18n="cta.quote">Request Quotation</a></div>
-        <div class="panel" role="tabpanel" id="ind-1" aria-labelledby="tab-1" hidden><svg class="icon"><use href="#i-layers"/></svg><h3 data-i18n="ind2.t">Textile</h3><p data-i18n="ind2.p">Conformity evidence for fibres, fabrics and finished goods that must satisfy buyers, regulators and end users alike.</p><ul><li data-i18n="ind2.a">Fabric &amp; garment testing</li><li data-i18n="ind2.b">Product certification</li><li data-i18n="ind2.c">Quality system certification</li></ul><a class="btn primary" href="#contact" data-i18n="cta.quote">Request Quotation</a></div>
-        <div class="panel" role="tabpanel" id="ind-2" aria-labelledby="tab-2" hidden><svg class="icon"><use href="#i-build"/></svg><h3 data-i18n="ind3.t">Construction &amp; Building</h3><p data-i18n="ind3.p">Independent checks on materials, products and installations so projects are safe, compliant and delivered to specification.</p><ul><li data-i18n="ind3.a">Construction material testing</li><li data-i18n="ind3.b">Lifting equipment inspection</li><li data-i18n="ind3.c">Health &amp; safety certification</li></ul><a class="btn primary" href="#contact" data-i18n="cta.quote">Request Quotation</a></div>
-        <div class="panel" role="tabpanel" id="ind-3" aria-labelledby="tab-3" hidden><svg class="icon"><use href="#i-cog"/></svg><h3 data-i18n="ind4.t">Mechanical</h3><p data-i18n="ind4.p">Inspection, calibration and certification for machinery, pressure and lifting equipment, and the plants that depend on them.</p><ul><li data-i18n="ind4.a">Equipment inspection</li><li data-i18n="ind4.b">Instrument calibration</li><li data-i18n="ind4.c">Product certification</li></ul><a class="btn primary" href="#contact" data-i18n="cta.quote">Request Quotation</a></div>
-        <div class="panel" role="tabpanel" id="ind-4" aria-labelledby="tab-4" hidden><svg class="icon"><use href="#i-bolt"/></svg><h3 data-i18n="ind5.t">Electrical</h3><p data-i18n="ind5.p">Verification of electrical products and installations against safety and performance requirements, backed by traceable measurement.</p><ul><li data-i18n="ind5.a">Electrical product testing</li><li data-i18n="ind5.b">Installation inspection</li><li data-i18n="ind5.c">Calibration of test equipment</li></ul><a class="btn primary" href="#contact" data-i18n="cta.quote">Request Quotation</a></div>
-        <div class="panel" role="tabpanel" id="ind-5" aria-labelledby="tab-5" hidden><svg class="icon"><use href="#i-plus"/></svg><h3 data-i18n="ind6.h">Your sector isn't listed?</h3><p data-i18n="ind6.p">Conformity assessment is not limited to five industries. Tell us about your product, process or site and we will tell you honestly whether and how we can help.</p><ul><li data-i18n="ind6.a">Sector request</li><li data-i18n="ind6.b">Scoping consultation</li></ul><a class="btn primary" href="#contact" data-i18n="ind6.cta">Send a sector request</a></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ Accreditation ============ -->
-<section class="section alt" id="accreditation">
-  <div class="wrap accr">
-    <div class="seal" data-reveal aria-hidden="true">
-      <svg class="ring-text" viewBox="0 0 400 400"><defs><path id="circ" d="M200 200m-170 0a170 170 0 1 1 340 0a170 170 0 1 1-340 0"/></defs><text><textPath href="#circ" textLength="1056" lengthAdjust="spacing">ACCREDITED CONFIDENCE ✦ IMPARTIAL ✦ COMPETENT ✦ TRANSPARENT ✦ </textPath></text></svg>
-      <div class="disc"><svg class="icon"><use href="#i-badge"/></svg></div>
-    </div>
-    <div data-reveal style="--d:120ms">
-      <div class="head" style="margin-bottom:28px"><span class="kicker" data-i18n="acc.k">ACCREDITATION</span><h2 data-i18n="acc.h">Accredited confidence, built on international standards</h2><p data-i18n="acc.p">Our service lines are structured around the standards that govern conformity assessment bodies. Ask us for our current accreditation scope and certificates.</p></div>
-      <ul class="scope">
-        <li><code>ISO/IEC 17020</code><strong data-i18n="acc.1t">Inspection bodies</strong><span data-i18n="acc.1p">Requirements for the operation of bodies performing inspection.</span></li>
-        <li><code>ISO/IEC 17065</code><strong data-i18n="acc.2t">Product, process &amp; service certification</strong><span data-i18n="acc.2p">Requirements for bodies certifying products, processes and services.</span></li>
-        <li><code>ISO/IEC 17025</code><strong data-i18n="acc.3t">Testing &amp; calibration laboratories</strong><span data-i18n="acc.3p">General requirements for the competence of laboratories.</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ============ Why UTIC ============ -->
-<section class="section" id="why">
-  <div class="wrap">
-    <div class="head center" data-reveal><span class="kicker" data-i18n="why.k">WHY UTIC</span><h2 data-i18n="why.h">The principles behind our success</h2></div>
-    <div class="grid g4">
-      <article class="card principle" data-reveal data-spot><span class="num">01</span><svg class="icon"><use href="#i-scale"/></svg><h3 style="margin-top:22px" data-i18n="p1.t">Impartiality</h3><p data-i18n="p1.p">Our decisions rest on evidence and the standard, never on commercial, financial or personal pressure.</p></article>
-      <article class="card principle" data-reveal data-spot style="--d:80ms"><span class="num">02</span><svg class="icon"><use href="#i-eye"/></svg><h3 style="margin-top:22px" data-i18n="p2.t">Transparency</h3><p data-i18n="p2.p">Clients see the scope, the method and the basis of every decision, with no hidden steps.</p></article>
-      <article class="card principle" data-reveal data-spot style="--d:160ms"><span class="num">03</span><svg class="icon"><use href="#i-lock"/></svg><h3 style="margin-top:22px" data-i18n="p3.t">Integrity</h3><p data-i18n="p3.p">We report what we find, protect client confidentiality and hold ourselves to the rules we apply to others.</p></article>
-      <article class="card principle" data-reveal data-spot style="--d:240ms"><span class="num">04</span><svg class="icon"><use href="#i-star"/></svg><h3 style="margin-top:22px" data-i18n="p4.t">Competence</h3><p data-i18n="p4.p">Qualified assessors, calibrated equipment and controlled methods behind every report we issue.</p></article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ Process ============ -->
-<section class="section alt" id="process">
-  <div class="wrap">
-    <div class="head center" data-reveal><span class="kicker" data-i18n="pr.k">HOW IT WORKS</span><h2 data-i18n="pr.h">Start your request in four steps</h2></div>
-    <div class="steps">
-      <div class="step" data-reveal><div class="n">01</div><h3 data-i18n="pr1.t">Choose your service</h3><p data-i18n="pr1.p">Pick the service area that matches your need: inspection, certification, calibration, testing, proficiency testing or training.</p></div>
-      <div class="step" data-reveal style="--d:100ms"><div class="n">02</div><h3 data-i18n="pr2.t">Share the technical scope</h3><p data-i18n="pr2.p">Tell us what needs to be assessed, where, and against which standard or requirement.</p></div>
-      <div class="step" data-reveal style="--d:200ms"><div class="n">03</div><h3 data-i18n="pr3.t">Review and assignment</h3><p data-i18n="pr3.p">Our technical team reviews the scope, confirms feasibility and assigns the right competent team.</p></div>
-      <div class="step" data-reveal style="--d:300ms"><div class="n">04</div><h3 data-i18n="pr4.t">Receive your quotation</h3><p data-i18n="pr4.p">You receive a clear quotation based on your actual scope, with timelines and next steps.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ Stats ============ -->
-<section class="section stats" aria-label="UTIC at a glance">
-  <div class="wrap"><div class="grid g4">
-    <div class="stat" data-reveal><b data-count="6">0</b><span data-i18n="st1">Service lines</span></div>
-    <div class="stat" data-reveal style="--d:80ms"><b data-count="5">0</b><span data-i18n="st2">Industry sectors</span></div>
-    <div class="stat" data-reveal style="--d:160ms"><b data-count="7">0</b><span data-i18n="st3">ISO management standards</span></div>
-    <div class="stat" data-reveal style="--d:240ms"><b data-count="4">0</b><span data-i18n="st4">Core principles</span></div>
-  </div></div>
-</section>
-
-<!-- ============ Verify ============ -->
-<section class="section" id="verify">
-  <div class="wrap">
-    <div class="verify" data-reveal>
-      <div><span class="kicker" data-i18n="ver.k">CERTIFICATE VERIFICATION</span><h2 data-i18n="ver.h">Verify a UTIC certificate</h2><p data-i18n="ver.p">Enter the certificate number exactly as printed to confirm that a certificate is genuine, valid and in scope.</p></div>
-      <form id="verifyForm" novalidate>
-        <div class="field"><label for="certNo" data-i18n="ver.l">Certificate number</label>
-          <div class="inline"><input id="certNo" name="cert" type="text" autocomplete="off" placeholder="UTIC-0000-0000" data-i18n-attr="placeholder:ver.ph" dir="ltr"><button class="btn primary" type="submit" data-i18n="ver.btn">Verify Certificate</button></div></div>
-        <div class="msg" id="verifyMsg" role="status" aria-live="polite"></div>
-      </form>
-    </div>
-  </div>
-</section>
-
-<!-- ============ Insights ============ -->
-<section class="section alt" id="insights">
-  <div class="wrap">
-    <div class="head" data-reveal><span class="kicker" data-i18n="ins.k">INSIGHTS</span><h2 data-i18n="ins.h">Practical guidance on conformity assessment</h2></div>
-    <div class="grid g3">
-      <article class="card post" data-reveal data-spot><div class="thumb"><svg class="icon"><use href="#i-doc"/></svg></div><div class="body"><span class="tag" data-i18n="ins.tag1">GUIDE</span><h3 data-i18n="ins1.t">Inspection, testing or certification: which do you need?</h3><p data-i18n="ins1.p">The three are often confused. A short guide to what each one proves and when to choose it.</p><a class="more" href="#contact"><span data-i18n="ins.more">Ask our team</span><svg class="icon"><use href="#i-arrow"/></svg></a></div></article>
-      <article class="card post" data-reveal data-spot style="--d:80ms"><div class="thumb"><svg class="icon"><use href="#i-shield"/></svg></div><div class="body"><span class="tag" data-i18n="ins.tag2">CHECKLIST</span><h3 data-i18n="ins2.t">Preparing for your first ISO management system audit</h3><p data-i18n="ins2.p">Documents, records and people to have ready so certification goes smoothly the first time.</p><a class="more" href="#contact"><span data-i18n="ins.more">Ask our team</span><svg class="icon"><use href="#i-arrow"/></svg></a></div></article>
-      <article class="card post" data-reveal data-spot style="--d:160ms"><div class="thumb"><svg class="icon"><use href="#i-gauge"/></svg></div><div class="body"><span class="tag" data-i18n="ins.tag3">EXPLAINER</span><h3 data-i18n="ins3.t">Why traceable calibration protects your results</h3><p data-i18n="ins3.p">How an unbroken chain of comparisons turns a reading into evidence you can defend.</p><a class="more" href="#contact"><span data-i18n="ins.more">Ask our team</span><svg class="icon"><use href="#i-arrow"/></svg></a></div></article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ FAQ ============ -->
-<section class="section" id="faq">
-  <div class="wrap">
-    <div class="head center" data-reveal><span class="kicker" data-i18n="faq.k">FAQ</span><h2 data-i18n="faq.h">Questions we hear most</h2></div>
-    <div class="faq" data-reveal>
-      <details open><summary><span data-i18n="q1">How do I request a quotation?</span><i></i></summary><div class="ans" data-i18n="a1">Use the quotation form below, or the Request Quotation button anywhere on this page. Describe the service, the scope and the standard involved, and our technical team will respond with a quotation based on your actual scope.</div></details>
-      <details><summary><span data-i18n="q2">What is the difference between inspection and certification?</span><i></i></summary><div class="ans" data-i18n="a2">Inspection examines a specific item, installation or activity against requirements at a point in time. Certification confirms that a product, process, service or management system conforms to a standard and continues to do so, usually with periodic surveillance.</div></details>
-      <details><summary><span data-i18n="q3">Which ISO management system standards can you certify?</span><i></i></summary><div class="ans" data-i18n="a3">ISO 9001 (quality), ISO 14001 (environment), ISO 45001 (occupational health and safety), ISO 50001 (energy), ISO 13485 (medical devices), and ISO 14064 and ISO 14067 (greenhouse gases and carbon footprint of products).</div></details>
-      <details><summary><span data-i18n="q4">How can I check that a certificate is genuine?</span><i></i></summary><div class="ans" data-i18n="a4">Enter the certificate number in the verification section of this page. If you cannot confirm a certificate, contact us and we will check it for you.</div></details>
-      <details><summary><span data-i18n="q5">How do you keep your decisions impartial?</span><i></i></summary><div class="ans" data-i18n="a5">The people who assess your scope are separate from the people who take the final decision, and we do not offer services that would compromise independence. Complaints and appeals can be raised with us at any time.</div></details>
-      <details><summary><span data-i18n="q6">Can you train my team?</span><i></i></summary><div class="ans" data-i18n="a6">Yes. We run courses on standards, auditing, inspection and laboratory practice. Tell us your team's level and goals and we will propose a programme.</div></details>
-    </div>
-  </div>
-</section>
-
-<!-- ============ Conversion paths ============ -->
-<section class="section alt" id="paths">
-  <div class="wrap">
-    <div class="head" data-reveal><span class="kicker" data-i18n="pa.k">GET IN TOUCH</span><h2 data-i18n="pa.h">Choose how you want to work with us</h2></div>
-    <div class="grid g4">
-      <a class="card path" href="#contact" data-reveal data-spot><svg class="icon"><use href="#i-doc"/></svg><h3 style="margin-top:22px" data-i18n="pa1.t">Request a Quote</h3><p data-i18n="pa1.p">Tell us your scope and receive a tailored quotation.</p><span class="more"><span data-i18n="more">Learn more</span><svg class="icon"><use href="#i-arrow"/></svg></span></a>
-      <a class="card path" href="#contact" data-reveal data-spot style="--d:80ms"><svg class="icon"><use href="#i-chat"/></svg><h3 style="margin-top:22px" data-i18n="pa2.t">Contact Us</h3><p data-i18n="pa2.p">Questions about services, standards or timelines? Talk to our team.</p><span class="more"><span data-i18n="more">Learn more</span><svg class="icon"><use href="#i-arrow"/></svg></span></a>
-      <a class="card path" href="#contact" data-reveal data-spot style="--d:160ms"><svg class="icon"><use href="#i-users"/></svg><h3 style="margin-top:22px" data-i18n="pa3.t">Partner</h3><p data-i18n="pa3.p">Collaborate with UTIC as a technical or commercial partner.</p><span class="more"><span data-i18n="more">Learn more</span><svg class="icon"><use href="#i-arrow"/></svg></span></a>
-      <a class="card path" href="#contact" data-reveal data-spot style="--d:240ms"><svg class="icon"><use href="#i-brief"/></svg><h3 style="margin-top:22px" data-i18n="pa4.t">Careers</h3><p data-i18n="pa4.p">Join a team where technical excellence and integrity come first.</p><span class="more"><span data-i18n="more">Learn more</span><svg class="icon"><use href="#i-arrow"/></svg></span></a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ CTA ============ -->
-<section class="section" style="padding-block:clamp(50px,7vw,90px) 0">
-  <div class="wrap"><div class="cta-band" data-reveal>
-    <h2 data-i18n="cta.h">Request a quotation based on your actual service scope</h2>
-    <p data-i18n="cta.p">No generic price lists. Share what you need assessed and we will respond with a clear, scoped quotation.</p>
-    <a class="btn primary" href="#contact"><span data-i18n="cta.quote">Request Quotation</span><svg class="icon arrow"><use href="#i-arrow"/></svg></a>
-  </div></div>
-</section>
-
-<!-- ============ Contact ============ -->
-<section class="section" id="contact">
-  <div class="wrap contact">
-    <div data-reveal>
-      <div class="head" style="margin-bottom:0"><span class="kicker" data-i18n="ct.k">CONTACT US</span><h2 data-i18n="ct.h">Tell us what you need assessed</h2><p data-i18n="ct.p">Our technical team reads every request and replies with next steps.</p></div>
-      <ul class="info">
-        <li><svg class="icon"><use href="#i-phone"/></svg><div><small data-i18n="ct.phone">Phone</small><b data-cfg-text="phone">+966 11 000 0000</b></div></li>
-        <li><svg class="icon"><use href="#i-mail"/></svg><div><small data-i18n="ct.mail">Email</small><b data-cfg-text="email">info@utic-sa.com</b></div></li>
-        <li><svg class="icon"><use href="#i-clock"/></svg><div><small data-i18n="ct.hours">Working hours</small><b data-i18n="ct.hoursv" style="direction:inherit">Sun – Thu · 8:00 – 17:00</b></div></li>
-      </ul>
-    </div>
-    <form class="form" id="quoteForm" novalidate data-reveal style="--d:120ms">
-      <div class="two">
-        <div class="field"><label for="fName" data-i18n="f.name">Full name</label><input id="fName" name="name" required autocomplete="name"></div>
-        <div class="field"><label for="fCompany" data-i18n="f.company">Company</label><input id="fCompany" name="company" autocomplete="organization"></div>
-      </div>
-      <div class="two">
-        <div class="field"><label for="fEmail" data-i18n="f.email">Email</label><input id="fEmail" name="email" type="email" required autocomplete="email" dir="ltr"></div>
-        <div class="field"><label for="fPhone" data-i18n="f.phone">Phone</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" dir="ltr"></div>
-      </div>
-      <div class="two">
-        <div class="field"><label for="fService" data-i18n="f.service">Service</label>
-          <select id="fService" name="service">
-            <option value="Inspection" data-i18n="s1.t">Inspection</option>
-            <option value="Product Certification" data-i18n="s2.t">Product Certification</option>
-            <option value="ISO Management System Certification" data-i18n="s3.t">ISO Management System Certification</option>
-            <option value="Calibration &amp; Testing" data-i18n="s4.t">Calibration &amp; Testing</option>
-            <option value="Proficiency Testing" data-i18n="s5.t">Proficiency Testing</option>
-            <option value="Training" data-i18n="s6.t">Training</option>
-            <option value="Partnership" data-i18n="pa3.t">Partner</option>
-            <option value="Careers" data-i18n="pa4.t">Careers</option>
-          </select></div>
-        <div class="field"><label for="fSector" data-i18n="f.sector">Sector</label>
-          <select id="fSector" name="sector">
-            <option value="Chemical" data-i18n="ind1.t">Chemical</option>
-            <option value="Textile" data-i18n="ind2.t">Textile</option>
-            <option value="Construction and Building" data-i18n="ind3.t">Construction &amp; Building</option>
-            <option value="Mechanical" data-i18n="ind4.t">Mechanical</option>
-            <option value="Electrical" data-i18n="ind5.t">Electrical</option>
-            <option value="Other" data-i18n="f.other">Other</option>
-          </select></div>
-      </div>
-      <div class="field"><label for="fMsg" data-i18n="f.msg">Technical scope</label><textarea id="fMsg" name="message" required data-i18n-attr="placeholder:f.msgph" placeholder="What needs to be assessed, where, and against which standard?"></textarea></div>
-      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn primary" type="submit"><span data-i18n="f.send">Send request</span><svg class="icon arrow"><use href="#i-arrow"/></svg></button>
-      <div class="msg" id="formMsg" role="status" aria-live="polite"></div>
-    </form>
-  </div>
-</section>
-
-</main>
-
-<!-- ============ Footer ============ -->
-<footer class="footer">
-  <div class="wrap">
-    <div class="cols">
-      <div class="brand">
-        <a class="logo" href="#home" aria-label="UTIC"><svg><use href="#logo"/></svg><span><b>UT<span>IC</span></b><small data-i18n="brand.full">United Team for Inspection and Certification</small></span></a>
-        <p data-i18n="foot.p">Precision in Quality, Confidence in Results.</p>
-        <div class="social" data-social>
-          <a href="#" data-net="x" aria-label="X"><svg class="icon"><use href="#s-x"/></svg></a>
-          <a href="#" data-net="tiktok" aria-label="TikTok"><svg class="icon"><use href="#s-tt"/></svg></a>
-          <a href="#" data-net="snapchat" aria-label="Snapchat"><svg class="icon"><use href="#s-sc"/></svg></a>
-          <a href="#" data-net="instagram" aria-label="Instagram"><svg class="icon"><use href="#s-ig"/></svg></a>
-          <a href="#" data-net="linkedin" aria-label="LinkedIn"><svg class="icon"><use href="#s-in"/></svg></a>
+      <div class="topline-right">
+        <a href="mailto:quality@utic-sa.com">quality@utic-sa.com</a>
+        <div class="top-tools">
+          <button class="tool-btn" id="langToggle" type="button" aria-label="Switch language">عربي</button>
+          <button class="tool-btn" id="themeToggle" type="button" aria-label="Switch colour theme"><svg class="icon"><use href="#i-moon"></use></svg><span data-en="Night" data-ar="ليلي">Night</span></button>
         </div>
       </div>
-      <div><h4 data-i18n="nav.services">Services</h4><ul>
-        <li><a href="#services" data-i18n="s1.t">Inspection</a></li><li><a href="#services" data-i18n="s2.t">Product Certification</a></li><li><a href="#services" data-i18n="s3.t">ISO Management System Certification</a></li><li><a href="#services" data-i18n="s4.t">Calibration &amp; Testing</a></li><li><a href="#services" data-i18n="s5.t">Proficiency Testing</a></li><li><a href="#services" data-i18n="s6.t">Training</a></li></ul></div>
-      <div><h4 data-i18n="nav.industries">Industries</h4><ul>
-        <li><a href="#industries" data-i18n="ind1.t">Chemical</a></li><li><a href="#industries" data-i18n="ind2.t">Textile</a></li><li><a href="#industries" data-i18n="ind3.t">Construction &amp; Building</a></li><li><a href="#industries" data-i18n="ind4.t">Mechanical</a></li><li><a href="#industries" data-i18n="ind5.t">Electrical</a></li></ul></div>
-      <div><h4 data-i18n="foot.company">Company</h4><ul>
-        <li><a href="#about" data-i18n="nav.about">About Us</a></li><li><a href="#why" data-i18n="why.k2">Why UTIC</a></li><li><a href="#process" data-i18n="pr.k2">How it works</a></li><li><a href="#paths" data-i18n="pa4.t">Careers</a></li></ul></div>
-      <div><h4 data-i18n="foot.trust">Trust</h4><ul>
-        <li><a href="#accreditation" data-i18n="nav.accr">Accreditations</a></li><li><a href="#why" data-i18n="p1.t">Impartiality</a></li><li><a href="#verify" data-i18n="top.verify">Certificate Search</a></li><li><a href="#faq" data-i18n="faq.k2">FAQ</a></li><li><a href="#contact" data-i18n="foot.complaints">Complaints &amp; Appeals</a></li></ul></div>
     </div>
-    <div class="legal"><span>© <span id="year">2026</span> UTIC. <span data-i18n="foot.rights">All rights reserved.</span></span><span data-i18n="foot.tag">Trusted Expertise. Certified Excellence.</span></div>
   </div>
-</footer>
 
-<button class="totop" id="toTop" type="button" aria-label="Back to top" data-i18n-attr="aria-label:totop"><svg class="icon"><use href="#i-up"/></svg></button>
+  <header class="header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home" aria-label="UTIC home">
+        <svg class="brand-mark" viewBox="0 0 72 72" role="img" aria-label="UTIC shield mark">
+          <path d="M36 3.5 63 13v20.5c0 17.5-10.7 29.3-27 35C19.7 62.8 9 51 9 33.5V13L36 3.5Z" fill="#0a3034"/>
+          <path d="M21 21v17.2c0 8.4 5.5 13 13.4 13s13.3-4.6 13.3-13V21" fill="none" stroke="#f5fbf5" stroke-width="5.3" stroke-linecap="round"/>
+          <path d="M31 20h26M44 20v31" fill="none" stroke="#82d9c5" stroke-width="5.2" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-word"><strong>UNITED TEAM</strong><small data-en="for Inspection & Certification" data-ar="للتفتيش والتصديق">for Inspection & Certification</small></span>
+      </a>
 
-<script src="assets/js/config.js"></script>
-<script src="assets/js/i18n.js"></script>
-<script src="assets/js/main.js"></script>
+      <nav class="nav" id="primaryNav" aria-label="Primary navigation">
+        <a href="#about" data-en="About" data-ar="من نحن">About</a>
+        <a href="#services" data-en="Services" data-ar="الخدمات">Services</a>
+        <a href="#industries" data-en="Industries" data-ar="القطاعات">Industries</a>
+        <a href="#standards" data-en="Standards" data-ar="المعايير">Standards</a>
+        <a href="#registration" data-en="Recognition" data-ar="التسجيل">Recognition</a>
+        <a href="#contact" data-en="Contact" data-ar="تواصل معنا">Contact</a>
+      </nav>
+
+      <div class="header-cta">
+        <a class="btn btn-primary" href="#contact"><span data-en="Request a service" data-ar="اطلب خدمة">Request a service</span><svg class="icon"><use href="#i-arrow"></use></svg></a>
+        <button class="menu-btn" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primaryNav"><svg class="icon"><use href="#i-menu"></use></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker"><i></i><span data-en="Independent assurance · Real-world confidence" data-ar="ضمان مستقل · ثقة في الواقع">Independent assurance · Real-world confidence</span></div>
+          <h1><span data-en="Confidence," data-ar="ثقةٌ">Confidence,</span> <em data-en="engineered." data-ar="تصنعها المعايير.">engineered.</em></h1>
+          <p class="hero-lead" data-en="Independent inspection, product certification, testing and technical assurance — built around evidence, delivered with integrity." data-ar="خدمات مستقلة للتفتيش وتصديق المنتجات والاختبار والضمان الفني؛ منهجها الدليل، وغايتها الثقة، وأساسها النزاهة.">Independent inspection, product certification, testing and technical assurance — built around evidence, delivered with integrity.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact"><span data-en="Discuss your requirements" data-ar="ناقش متطلباتك">Discuss your requirements</span><svg class="icon"><use href="#i-arrow"></use></svg></a>
+            <a class="btn btn-outline" href="#services" style="color:#edf7f1;border-color:#ffffff48"><span data-en="Explore our capabilities" data-ar="اكتشف خدماتنا">Explore our capabilities</span></a>
+          </div>
+          <div class="hero-proof">
+            <div class="proof-item"><span class="proof-icon"><svg class="icon"><use href="#i-shield"></use></svg></span><span data-en="Independent decisions" data-ar="قرارات مستقلة">Independent decisions</span></div>
+            <div class="proof-item"><span class="proof-icon"><svg class="icon"><use href="#i-check"></use></svg></span><span data-en="Evidence-led reporting" data-ar="تقارير قائمة على الأدلة">Evidence-led reporting</span></div>
+            <div class="proof-item"><span class="proof-icon"><svg class="icon"><use href="#i-scale"></use></svg></span><span data-en="Standards-aware delivery" data-ar="تنفيذ وفق المتطلبات المعيارية">Standards-aware delivery</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Industrial inspection">
+          <div class="hero-photo">
+            <img src="https://images.unsplash.com/photo-1748347084012-075796185d56?auto=format&fit=crop&w=1800&q=85" alt="Technical inspector examining equipment in a modern industrial facility" fetchpriority="high" decoding="async">
+            <div class="photo-caption">
+              <span class="caption-mark"><svg class="icon"><use href="#i-inspect"></use></svg></span>
+              <span><small data-en="On site · On standard" data-ar="في الموقع · وفق المعيار">On site · On standard</small><strong data-en="Technical inspection" data-ar="التفتيش الفني">Technical inspection</strong></span>
+            </div>
+          </div>
+          <div class="hero-index"><span data-en="SASO directory reference" data-ar="مرجع السجل لدى المواصفات السعودية">SASO directory reference</span><b>INSP 0131</b><small data-en="Registered inspection & certification listing" data-ar="قيد ضمن سجل التفتيش والتصديق">Registered inspection & certification listing</small></div>
+          <div class="hero-note">
+            <div class="note-top"><span data-en="Our approach" data-ar="منهجنا">Our approach</span><svg class="icon"><use href="#i-bolt"></use></svg></div>
+            <strong data-en="Evidence over assumptions." data-ar="الدليل قبل الافتراض.">Evidence over assumptions.</strong>
+            <p data-en="Clear scope. Competent people. Traceable outcomes." data-ar="نطاق واضح. كوادر مؤهلة. نتائج قابلة للتتبع.">Clear scope. Competent people. Traceable outcomes.</p>
+          </div>
+        </div>
+      </div>
+      <div class="hero-scroll"><span data-en="Discover UTIC" data-ar="اكتشف UTIC">Discover UTIC</span></div>
+    </section>
+
+    <section class="trust-strip" aria-label="UTIC trust principles">
+      <div class="wrap trust-grid">
+        <div class="trust-cell"><svg class="icon"><use href="#i-shield"></use></svg><div><strong data-en="SASO listing reference" data-ar="قيد في سجل المواصفات السعودية">SASO listing reference</strong><span data-en="INSP 0131 · published scope" data-ar="INSP 0131 · النطاق المنشور">INSP 0131 · published scope</span></div></div>
+        <div class="trust-cell"><svg class="icon"><use href="#i-scale"></use></svg><div><strong data-en="Impartial by design" data-ar="حياد واستقلالية">Impartial by design</strong><span data-en="Objective technical assessment" data-ar="تقييم فني موضوعي">Objective technical assessment</span></div></div>
+        <div class="trust-cell"><svg class="icon"><use href="#i-globe"></use></svg><div><strong data-en="Regional perspective" data-ar="منظور إقليمي">Regional perspective</strong><span data-en="Saudi Arabia · MENA" data-ar="السعودية · الشرق الأوسط وشمال أفريقيا">Saudi Arabia · MENA</span></div></div>
+        <div class="trust-cell"><svg class="icon"><use href="#i-check"></use></svg><div><strong data-en="Clear technical records" data-ar="سجلات فنية واضحة">Clear technical records</strong><span data-en="Scope, method and result" data-ar="النطاق والمنهج والنتيجة">Scope, method and result</span></div></div>
+      </div>
+    </section>
+
+    <section class="section intro" id="about">
+      <div class="wrap intro-grid">
+        <div class="intro-aside" data-reveal>
+          <span class="eyebrow" data-en="Who we are" data-ar="من نحن">Who we are</span>
+          <h2 data-en="A clearer standard for confidence." data-ar="معيار أوضح لثقة تستحقها.">A clearer standard for confidence.</h2>
+          <p data-en="United Team for Inspection and Certification (UTIC) is a third-party conformity assessment and technical assurance organization." data-ar="الفريق المتحد للتفتيش والتصديق (UTIC) جهة متخصصة في تقييم المطابقة والضمان الفني بصفتها طرفاً ثالثاً.">United Team for Inspection and Certification (UTIC) is a third-party conformity assessment and technical assurance organization.</p>
+        </div>
+        <div class="intro-main" data-reveal>
+          <div class="intro-statement" data-en="The standard is the starting point. Confidence is the outcome." data-ar="المعيار هو نقطة البداية؛ أما الثقة فهي النتيجة التي نعمل من أجلها.">The standard is the starting point. Confidence is the outcome.</div>
+          <p data-en="We help organizations make better-informed decisions about products, equipment, systems and operations. Our work connects defined requirements with competent assessment, transparent processes and clear technical communication — so clients know what was assessed, how it was assessed and what the findings mean." data-ar="نساعد المؤسسات على اتخاذ قرارات أكثر دقة بشأن المنتجات والمعدات والأنظمة والعمليات. نربط المتطلبات المحددة بالتقييم الفني الكفء والإجراءات الشفافة والتواصل الواضح؛ حتى يعرف العميل ما الذي تم تقييمه، وكيف تم التقييم، وما الذي تعنيه النتائج.">We help organizations make better-informed decisions about products, equipment, systems and operations. Our work connects defined requirements with competent assessment, transparent processes and clear technical communication — so clients know what was assessed, how it was assessed and what the findings mean.</p>
+          <a class="inline-link" href="#services"><span data-en="Explore our service lines" data-ar="تعرّف على مجالات خدماتنا">Explore our service lines</span><svg class="icon"><use href="#i-arrow"></use></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="wrap">
+        <div class="services-top">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow" data-en="What we do" data-ar="ماذا نقدم">What we do</span>
+            <h2 data-en="One partner. Six technical service lines." data-ar="شريك واحد. ستة مجالات فنية متكاملة.">One partner. Six technical service lines.</h2>
+            <p data-en="A focused portfolio designed to help organizations assess risk, demonstrate conformity and strengthen operational confidence." data-ar="مجموعة خدمات مترابطة تساعد المؤسسات على تقييم المخاطر وإثبات المطابقة وتعزيز الثقة في العمليات.">A focused portfolio designed to help organizations assess risk, demonstrate conformity and strengthen operational confidence.</p>
+          </div>
+          <a class="btn btn-outline" href="#contact" data-reveal><span data-en="Request a tailored quote" data-ar="اطلب عرض سعر مخصصاً">Request a tailored quote</span><svg class="icon"><use href="#i-arrow"></use></svg></a>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card" data-index="01" data-reveal>
+            <div class="service-icon"><svg class="icon"><use href="#i-inspect"></use></svg></div>
+            <h3 data-en="Inspection" data-ar="التفتيش والفحص">Inspection</h3>
+            <p data-en="Independent assessment of equipment, facilities and installations against defined technical requirements." data-ar="تقييم مستقل للمعدات والمنشآت والتركيبات وفق المتطلبات الفنية المحددة.">Independent assessment of equipment, facilities and installations against defined technical requirements.</p>
+            <div class="service-tags"><span data-en="Lifting equipment" data-ar="معدات الرفع">Lifting equipment</span><span data-en="Scaffolding" data-ar="السقالات">Scaffolding</span><span data-en="NDT" data-ar="الاختبارات غير الإتلافية">NDT</span><span data-en="Pressure equipment" data-ar="معدات الضغط">Pressure equipment</span></div>
+            <a class="service-link" href="#contact"><span data-en="Discuss scope" data-ar="ناقش النطاق">Discuss scope</span><svg class="icon"><use href="#i-arrow"></use></svg></a>
+          </article>
+          <article class="service-card" data-index="02" data-reveal>
+            <div class="service-icon"><svg class="icon"><use href="#i-certificate"></use></svg></div>
+            <h3 data-en="Product certification" data-ar="تصديق المنتجات">Product certification</h3>
+            <p data-en="Conformity assessment that helps demonstrate products meet applicable technical regulations and requirements." data-ar="تقييم المطابقة للمساعدة في إثبات استيفاء المنتجات للوائح الفنية والمتطلبات ذات الصلة.">Conformity assessment that helps demonstrate products meet applicable technical regulations and requirements.</p>
+            <div class="service-tags"><span data-en="Conformity assessment" data-ar="تقييم المطابقة">Conformity assessment</span><span data-en="Market readiness" data-ar="جاهزية السوق">Market readiness</span></div>
+            <a class="service-link" href="#contact"><span data-en="Discuss scope" data-ar="ناقش النطاق">Discuss scope</span><svg class="icon"><use href="#i-arrow"></use></svg></a>
+          </article>
+          <article class="service-card" data-index="03" data-reveal>
+            <div class="service-icon"><svg class="icon"><use href="#i-shield"></use></svg></div>
+            <h3 data-en="ISO management systems" data-ar="شهادات أنظمة الإدارة ISO">ISO management systems</h3>
+            <p data-en="Management-system certification pathways covering quality, environment, occupational health and safety, energy and related disciplines." data-ar="مسارات لتصديق أنظمة الإدارة تشمل الجودة والبيئة والصحة والسلامة المهنية والطاقة ومجالات أخرى ذات صلة.">Management-system certification pathways covering quality, environment, occupational health and safety, energy and related disciplines.</p>
+            <div class="service-tags"><span>ISO 9001</span><span>ISO 14001</span><span>ISO 45001</span><span>ISO 50001</span><span>ISO 13485</span></div>
+            <a class="service-link" href="#contact"><span data-en="Discuss scope" data-ar="ناقش النطاق">Discuss scope</span><svg class="icon"><use href="#i-arrow"></use></svg></a>
+          </article>
+          <article class="service-card" data-index="04" data-reveal>
+            <div class="service-icon"><svg class="icon"><use href="#i-calibrate"></use></svg></div>
+            <h3 data-en="Calibration & testing" data-ar="المعايرة والاختبارات">Calibration & testing</h3>
+            <p data-en="Measurement confidence through professional calibration and testing methods, with attention to traceability and reliable records." data-ar="تعزيز الثقة في القياسات عبر أساليب المعايرة والاختبار المهنية، مع الاهتمام بالتتبّع وموثوقية السجلات.">Measurement confidence through professional calibration and testing methods, with attention to traceability and reliable records.</p>
+            <div class="service-tags"><span data-en="Traceability" data-ar="التتبّع">Traceability</span><span data-en="Measurement" data-ar="القياس">Measurement</span><span data-en="Laboratory testing" data-ar="اختبارات المختبر">Laboratory testing</span></div>
+            <a class="service-link" href="#contact"><span data-en="Discuss scope" data-ar="ناقش النطاق">Discuss scope</span><svg class="icon"><use href="#i-arrow"></use></svg></a>
+          </article>
+          <article class="service-card" data-index="05" data-reveal>
+            <div class="service-icon"><svg class="icon"><use href="#i-flask"></use></svg></div>
+            <h3 data-en="Proficiency testing" data-ar="اختبارات الكفاءة">Proficiency testing</h3>
+            <p data-en="Inter-laboratory comparison programmes that help laboratories evaluate performance and monitor ongoing technical competence." data-ar="برامج المقارنة بين المختبرات التي تساعد على تقييم الأداء ومتابعة الكفاءة الفنية المستمرة.">Inter-laboratory comparison programmes that help laboratories evaluate performance and monitor ongoing technical competence.</p>
+            <div class="service-tags"><span data-en="Performance evaluation" data-ar="تقييم الأداء">Performance evaluation</span><span data-en="Laboratory competence" data-ar="كفاءة المختبر">Laboratory competence</span></div>
+            <a class="service-link" href="#contact"><span data-en="Discuss scope" data-ar="ناقش النطاق">Discuss scope</span><svg class="icon"><use href="#i-arrow"></use></svg></a>
+          </article>
+          <article class="service-card" data-index="06" data-reveal>
+            <div class="service-icon"><svg class="icon"><use href="#i-cap"></use></svg></div>
+            <h3 data-en="Training & capability" data-ar="التدريب وبناء القدرات">Training & capability</h3>
+            <p data-en="Practical learning programmes that strengthen teams' understanding of standards, inspection, auditing and laboratory practices." data-ar="برامج تدريب عملية تعزز فهم الفرق للمواصفات والتفتيش والتدقيق وممارسات المختبرات.">Practical learning programmes that strengthen teams' understanding of standards, inspection, auditing and laboratory practices.</p>
+            <div class="service-tags"><span data-en="Professional development" data-ar="التطوير المهني">Professional development</span><span data-en="Technical readiness" data-ar="الجاهزية الفنية">Technical readiness</span></div>
+            <a class="service-link" href="#contact"><span data-en="Discuss scope" data-ar="ناقش النطاق">Discuss scope</span><svg class="icon"><use href="#i-arrow"></use></svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section standards" id="standards">
+      <div class="wrap standards-grid">
+        <div data-reveal>
+          <span class="eyebrow" data-en="Standards & methodology" data-ar="المعايير والمنهجية">Standards & methodology</span>
+          <h2 data-en="Technical work. Built on recognised frameworks." data-ar="عمل فني يستند إلى أطر ومعايير معترف بها.">Technical work. Built on recognised frameworks.</h2>
+          <p class="standards-copy" data-en="The applicable standard depends on the service, activity and defined scope. UTIC's service information references the following international frameworks." data-ar="يتحدد المعيار المناسب وفق نوع الخدمة والنشاط والنطاق المحدد. وتشير معلومات خدمات UTIC إلى الأطر الدولية التالية.">The applicable standard depends on the service, activity and defined scope. UTIC's service information references the following international frameworks.</p>
+          <div class="standards-note"><svg class="icon"><use href="#i-eye"></use></svg><span data-en="A standards reference is not, by itself, proof of accreditation. Always check the current certificate and approved scope with the relevant accreditation body." data-ar="الإشارة إلى معيار لا تعني بذاتها وجود اعتماد. يجب دائماً التحقق من شهادة الاعتماد السارية ونطاقها لدى جهة الاعتماد المختصة.">A standards reference is not, by itself, proof of accreditation. Always check the current certificate and approved scope with the relevant accreditation body.</span></div>
+        </div>
+        <div class="standard-list" data-reveal>
+          <div class="standard-item"><div class="standard-code">17020</div><div><h3 data-en="ISO/IEC 17020" data-ar="ISO/IEC 17020">ISO/IEC 17020</h3><p data-en="Requirements for the operation of inspection bodies." data-ar="متطلبات تشغيل جهات التفتيش.">Requirements for the operation of inspection bodies.</p></div></div>
+          <div class="standard-item"><div class="standard-code">17065</div><div><h3 data-en="ISO/IEC 17065" data-ar="ISO/IEC 17065">ISO/IEC 17065</h3><p data-en="Requirements for bodies certifying products, processes and services." data-ar="متطلبات الجهات التي تصدّق المنتجات والعمليات والخدمات.">Requirements for bodies certifying products, processes and services.</p></div></div>
+          <div class="standard-item"><div class="standard-code">17025</div><div><h3 data-en="ISO/IEC 17025" data-ar="ISO/IEC 17025">ISO/IEC 17025</h3><p data-en="Competence requirements for testing and calibration laboratories." data-ar="متطلبات كفاءة مختبرات الاختبار والمعايرة.">Competence requirements for testing and calibration laboratories.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section industries" id="industries">
+      <div class="wrap industry-layout">
+        <div class="industry-intro" data-reveal>
+          <span class="eyebrow" data-en="Industries we serve" data-ar="القطاعات التي نخدمها">Industries we serve</span>
+          <h2 data-en="Different industries. One clear commitment." data-ar="صناعات مختلفة. التزام واحد بالوضوح والجودة.">Different industries. One clear commitment.</h2>
+          <p data-en="Our service lines support a range of technical and commercial environments. The right assessment starts by understanding the sector, asset and applicable requirement." data-ar="تدعم خدماتنا بيئات فنية وتجارية متعددة. ويبدأ التقييم الصحيح بفهم القطاع والأصل محل التقييم والمتطلبات المطبقة.">Our service lines support a range of technical and commercial environments. The right assessment starts by understanding the sector, asset and applicable requirement.</p>
+          <a class="inline-link" href="#contact"><span data-en="Talk to a technical specialist" data-ar="تواصل مع مختص فني">Talk to a technical specialist</span><svg class="icon"><use href="#i-arrow"></use></svg></a>
+        </div>
+        <div class="industry-list" data-reveal>
+          <div class="industry-row"><span class="industry-num">01</span><div><h3 data-en="Chemical & materials" data-ar="الصناعات الكيميائية والمواد">Chemical & materials</h3><p data-en="Product quality, process requirements and technical conformity." data-ar="جودة المنتجات ومتطلبات العمليات والمطابقة الفنية.">Product quality, process requirements and technical conformity.</p></div><svg class="icon"><use href="#i-arrow"></use></svg></div>
+          <div class="industry-row"><span class="industry-num">02</span><div><h3 data-en="Textile & consumer products" data-ar="المنسوجات والمنتجات الاستهلاكية">Textile & consumer products</h3><p data-en="Inspection, testing and evaluation against relevant specifications." data-ar="التفتيش والاختبار والتقييم وفق المواصفات ذات الصلة.">Inspection, testing and evaluation against relevant specifications.</p></div><svg class="icon"><use href="#i-arrow"></use></svg></div>
+          <div class="industry-row"><span class="industry-num">03</span><div><h3 data-en="Construction & built environment" data-ar="الإنشاءات والبيئة العمرانية">Construction & built environment</h3><p data-en="Equipment, installations and technical requirements across projects." data-ar="المعدات والتركيبات والمتطلبات الفنية في المشروعات.">Equipment, installations and technical requirements across projects.</p></div><svg class="icon"><use href="#i-arrow"></use></svg></div>
+          <div class="industry-row"><span class="industry-num">04</span><div><h3 data-en="Mechanical & industrial assets" data-ar="الأصول الميكانيكية والصناعية">Mechanical & industrial assets</h3><p data-en="Condition, safety and conformity of machinery and technical systems." data-ar="حالة وسلامة ومطابقة الآلات والأنظمة الفنية.">Condition, safety and conformity of machinery and technical systems.</p></div><svg class="icon"><use href="#i-arrow"></use></svg></div>
+          <div class="industry-row"><span class="industry-num">05</span><div><h3 data-en="Electrical & technical equipment" data-ar="المعدات الكهربائية والتقنية">Electrical & technical equipment</h3><p data-en="Technical assessment and compliance support for electrical products and equipment." data-ar="التقييم الفني ودعم المطابقة للمنتجات والمعدات الكهربائية.">Technical assessment and compliance support for electrical products and equipment.</p></div><svg class="icon"><use href="#i-arrow"></use></svg></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section why" id="why">
+      <div class="wrap">
+        <div class="section-head center" data-reveal>
+          <span class="eyebrow" data-en="The UTIC difference" data-ar="ما يميز UTIC">The UTIC difference</span>
+          <h2 data-en="Trust is a practice, not a slogan." data-ar="الثقة ممارسة يومية وليست مجرد شعار.">Trust is a practice, not a slogan.</h2>
+          <p data-en="The quality of an assessment depends on the people, principles and discipline behind every decision." data-ar="تعتمد جودة التقييم على الكفاءات والمبادئ والانضباط الذي يقف خلف كل قرار.">The quality of an assessment depends on the people, principles and discipline behind every decision.</p>
+        </div>
+        <div class="why-grid">
+          <article class="why-card" data-reveal><span class="why-num">01 / PRINCIPLE</span><h3 data-en="Impartiality" data-ar="الحياد">Impartiality</h3><p data-en="Objective decisions based on evidence and requirements — free from inappropriate influence." data-ar="قرارات موضوعية تستند إلى الأدلة والمتطلبات، بعيداً عن أي تأثير غير مناسب.">Objective decisions based on evidence and requirements — free from inappropriate influence.</p></article>
+          <article class="why-card" data-reveal><span class="why-num">02 / PRINCIPLE</span><h3 data-en="Competence" data-ar="الكفاءة">Competence</h3><p data-en="Qualified people, suitable methods and attention to technical capability." data-ar="كوادر مؤهلة وأساليب مناسبة واهتمام مستمر بالكفاءة الفنية.">Qualified people, suitable methods and attention to technical capability.</p></article>
+          <article class="why-card" data-reveal><span class="why-num">03 / PRINCIPLE</span><h3 data-en="Transparency" data-ar="الشفافية">Transparency</h3><p data-en="Clear scope, understandable procedures and communication clients can act on." data-ar="نطاق واضح وإجراءات مفهومة وتواصل يتيح للعملاء اتخاذ قرارات عملية.">Clear scope, understandable procedures and communication clients can act on.</p></article>
+          <article class="why-card" data-reveal><span class="why-num">04 / PRINCIPLE</span><h3 data-en="Integrity" data-ar="النزاهة">Integrity</h3><p data-en="Honest reporting, respect for confidentiality and responsible professional conduct." data-ar="تقارير أمينة واحترام للسرية وسلوك مهني مسؤول.">Honest reporting, respect for confidentiality and responsible professional conduct.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section process" id="process">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow" data-en="A clear path forward" data-ar="خطوات واضحة نحو النتيجة">A clear path forward</span>
+          <h2 data-en="From first conversation to clear result." data-ar="من أول تواصل إلى نتيجة واضحة.">From first conversation to clear result.</h2>
+          <p data-en="A straightforward process helps define expectations before work begins." data-ar="تساعد الخطوات المنظمة على تحديد التوقعات قبل بدء العمل.">A straightforward process helps define expectations before work begins.</p>
+        </div>
+        <div class="process-grid">
+          <article class="process-step" data-reveal><span class="step-no">01</span><h3 data-en="Define the need" data-ar="تحديد الاحتياج">Define the need</h3><p data-en="Choose the service and identify the asset, product, system or activity to be assessed." data-ar="تحديد الخدمة والأصل أو المنتج أو النظام أو النشاط المطلوب تقييمه.">Choose the service and identify the asset, product, system or activity to be assessed.</p></article>
+          <article class="process-step" data-reveal><span class="step-no">02</span><h3 data-en="Review the scope" data-ar="مراجعة النطاق">Review the scope</h3><p data-en="Share requirements, location, standards and supporting technical information." data-ar="مشاركة المتطلبات والموقع والمعايير والمعلومات الفنية الداعمة.">Share requirements, location, standards and supporting technical information.</p></article>
+          <article class="process-step" data-reveal><span class="step-no">03</span><h3 data-en="Plan & assess" data-ar="التخطيط والتقييم">Plan & assess</h3><p data-en="The appropriate technical route, resources and assessment activities are agreed." data-ar="الاتفاق على المسار الفني والموارد وأنشطة التقييم المناسبة.">The appropriate technical route, resources and assessment activities are agreed.</p></article>
+          <article class="process-step" data-reveal><span class="step-no">04</span><h3 data-en="Receive the outcome" data-ar="استلام النتائج">Receive the outcome</h3><p data-en="Receive findings and next steps in a clear, documented format." data-ar="استلام النتائج والخطوات التالية في صيغة واضحة وموثقة.">Receive findings and next steps in a clear, documented format.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section registration" id="registration">
+      <div class="wrap registration-grid">
+        <div class="registration-mark" data-reveal>
+          <small data-en="SASO · Official directory reference" data-ar="المواصفات السعودية · مرجع السجل الرسمي">SASO · Official directory reference</small>
+          <strong>0131</strong>
+          <span data-en="United Team for Inspection & Certification" data-ar="الفريق المتحد للتفتيش والتصديق">United Team for Inspection & Certification</span>
+        </div>
+        <div class="registration-copy" data-reveal>
+          <span class="eyebrow" data-en="Published registration" data-ar="بيانات التسجيل المنشورة">Published registration</span>
+          <h2 data-en="A real reference. A defined scope." data-ar="مرجع رسمي ونطاق محدد.">A real reference. A defined scope.</h2>
+          <p data-en="UTIC appears in the Saudi Standards (SASO) directory of registered inspection and certification companies under reference INSP 0131. The published entry lists the service classifications below. Clients should refer to the official register for the current record and scope." data-ar="تظهر UTIC في دليل الهيئة السعودية للمواصفات والمقاييس والجودة للشركات المسجلة في مجال التفتيش والتصديق تحت المرجع INSP 0131. ويتضمن القيد المنشور مجالات التصنيف التالية. يرجى الرجوع إلى السجل الرسمي للاطلاع على البيانات والنطاق الحاليين.">UTIC appears in the Saudi Standards (SASO) directory of registered inspection and certification companies under reference INSP 0131. The published entry lists the service classifications below. Clients should refer to the official register for the current record and scope.</p>
+          <div class="scope-list">
+            <div class="scope-chip"><svg class="icon"><use href="#i-check"></use></svg><span data-en="Classification of vehicle maintenance and repair centres" data-ar="تصنيف مراكز صيانة وإصلاح المركبات">Classification of vehicle maintenance and repair centres</span></div>
+            <div class="scope-chip"><svg class="icon"><use href="#i-check"></use></svg><span data-en="Trailers and semi-trailers" data-ar="المقطورات ونصف المقطورات">Trailers and semi-trailers</span></div>
+          </div>
+          <div class="register-meta" data-en="Official SASO document · Last update shown: 23 November 2026" data-ar="وثيقة الهيئة السعودية للمواصفات · آخر تحديث ظاهر: 23 نوفمبر 2026">Official SASO document · Last update shown: 23 November 2026</div>
+          <div class="register-actions">
+            <a class="btn btn-primary" href="https://saso.gov.sa/en/about/sectors/product-safety/Documents/Inspection-and-Examination-EN.pdf#page=44" target="_blank" rel="noopener"><span data-en="View official SASO register" data-ar="عرض سجل المواصفات السعودية">View official SASO register</span><svg class="icon"><use href="#i-arrow"></use></svg></a>
+            <span style="font-size:9px;color:var(--muted)" data-en="Reference only — not a blanket claim of accreditation." data-ar="مرجع للتسجيل، وليس ادعاء اعتماد شامل لجميع الخدمات.">Reference only — not a blanket claim of accreditation.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section resources" id="resources">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow" data-en="Knowledge & guidance" data-ar="المعرفة والإرشاد">Knowledge & guidance</span>
+          <h2 data-en="Better decisions start with better questions." data-ar="القرارات الأفضل تبدأ بالأسئلة الصحيحة.">Better decisions start with better questions.</h2>
+          <p data-en="A few useful starting points for organizations preparing for inspection, testing or certification." data-ar="نقاط بداية مفيدة للمؤسسات التي تستعد للتفتيش أو الاختبار أو التصديق.">A few useful starting points for organizations preparing for inspection, testing or certification.</p>
+        </div>
+        <div class="resource-grid">
+          <article class="resource-card" data-reveal><span class="resource-type" data-en="FIELD GUIDE · 01" data-ar="دليل عملي · 01">FIELD GUIDE · 01</span><h3 data-en="Inspection, testing or certification — what is the difference?" data-ar="التفتيش أم الاختبار أم التصديق؟ ما الفرق؟">Inspection, testing or certification — what is the difference?</h3><p data-en="Understand what each activity demonstrates, and which route best fits your requirement." data-ar="تعرّف على ما يثبته كل نشاط، والمسار الأنسب لمتطلباتك.">Understand what each activity demonstrates, and which route best fits your requirement.</p><a class="inline-link" href="#faq"><span data-en="Explore common questions" data-ar="استكشف الأسئلة الشائعة">Explore common questions</span><svg class="icon"><use href="#i-arrow"></use></svg></a></article>
+          <article class="resource-card" data-reveal><span class="resource-type" data-en="PREPARATION · 02" data-ar="الاستعداد · 02">PREPARATION · 02</span><h3 data-en="Preparing your team for an assessment" data-ar="كيف تجهّز فريقك لعملية التقييم؟">Preparing your team for an assessment</h3><p data-en="Bring the scope, records, equipment details and relevant requirements together before the visit." data-ar="جهّز النطاق والسجلات وبيانات المعدات والمتطلبات ذات الصلة قبل الزيارة.">Bring the scope, records, equipment details and relevant requirements together before the visit.</p><a class="inline-link" href="#contact"><span data-en="Ask for guidance" data-ar="اطلب إرشاداً فنياً">Ask for guidance</span><svg class="icon"><use href="#i-arrow"></use></svg></a></article>
+          <article class="resource-card" data-reveal><span class="resource-type" data-en="TECHNICAL NOTE · 03" data-ar="معلومة فنية · 03">TECHNICAL NOTE · 03</span><h3 data-en="Why traceability matters in measurement" data-ar="لماذا تُعد قابلية التتبّع مهمة في القياس؟">Why traceability matters in measurement</h3><p data-en="Learn why clear records and traceable calibration strengthen confidence in measurement results." data-ar="اعرف كيف تعزز السجلات الواضحة والمعايرة القابلة للتتبّع الثقة في نتائج القياس.">Learn why clear records and traceable calibration strengthen confidence in measurement results.</p><a class="inline-link" href="#contact"><span data-en="Talk to our team" data-ar="تواصل مع فريقنا">Talk to our team</span><svg class="icon"><use href="#i-arrow"></use></svg></a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="verify" style="padding-block:0">
+      <div class="wrap">
+        <div class="verify" data-reveal>
+          <div>
+            <span class="eyebrow" data-en="Certificate enquiries" data-ar="الاستفسار عن الشهادات">Certificate enquiries</span>
+            <h2 data-en="Need to confirm a UTIC certificate?" data-ar="هل ترغب في التحقق من شهادة صادرة عن UTIC؟">Need to confirm a UTIC certificate?</h2>
+            <p data-en="Send the certificate number to our team for a manual confirmation request. This page does not perform live certificate validation." data-ar="أرسل رقم الشهادة إلى فريقنا لطلب التحقق منها يدوياً. لا تنفّذ هذه الصفحة تحققاً فورياً مباشراً من الشهادات.">Send the certificate number to our team for a manual confirmation request. This page does not perform live certificate validation.</p>
+          </div>
+          <form class="verify-form" id="verifyForm">
+            <div class="verify-field"><label for="certificateNo" data-en="Certificate number" data-ar="رقم الشهادة">Certificate number</label><input id="certificateNo" name="certificate" required placeholder="UTIC-0000-0000" autocomplete="off" dir="ltr"></div>
+            <button class="btn btn-light" type="submit"><span data-en="Request verification" data-ar="اطلب التحقق">Request verification</span><svg class="icon"><use href="#i-arrow"></use></svg></button>
+            <div class="verify-status" id="verifyStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="section-head center" data-reveal>
+          <span class="eyebrow" data-en="Frequently asked questions" data-ar="الأسئلة الشائعة">Frequently asked questions</span>
+          <h2 data-en="A little more clarity." data-ar="مزيد من الوضوح.">A little more clarity.</h2>
+        </div>
+        <div class="faq" data-reveal>
+          <details><summary data-en="How do I start a service request?" data-ar="كيف أبدأ طلب خدمة؟">How do I start a service request?</summary><div class="faq-answer" data-en="Contact UTIC with the service you need, the item or activity to be assessed, its location, relevant requirements and any available technical documents. The team can then review the request and clarify the next steps." data-ar="تواصل مع UTIC وحدد الخدمة المطلوبة والعنصر أو النشاط المراد تقييمه وموقعه والمتطلبات ذات الصلة وأي مستندات فنية متاحة. بعد ذلك يمكن للفريق مراجعة الطلب وتوضيح الخطوات التالية.">Contact UTIC with the service you need, the item or activity to be assessed, its location, relevant requirements and any available technical documents. The team can then review the request and clarify the next steps.</div></details>
+          <details><summary data-en="What is the difference between inspection and certification?" data-ar="ما الفرق بين التفتيش والتصديق؟">What is the difference between inspection and certification?</summary><div class="faq-answer" data-en="Inspection evaluates a defined item, installation or activity against specified requirements. Certification is a formal attestation that a product, process, service or management system meets the applicable certification requirements within a defined scope." data-ar="يفحص التفتيش عنصراً أو تركيباً أو نشاطاً محدداً في ضوء متطلبات معلومة. أما التصديق فهو إقرار رسمي بأن منتجاً أو عملية أو خدمة أو نظام إدارة يستوفي متطلبات التصديق المطبقة ضمن نطاق محدد.">Inspection evaluates a defined item, installation or activity against specified requirements. Certification is a formal attestation that a product, process, service or management system meets the applicable certification requirements within a defined scope.</div></details>
+          <details><summary data-en="Does the INSP 0131 listing cover every UTIC service?" data-ar="هل يشمل تسجيل INSP 0131 جميع خدمات UTIC؟">Does the INSP 0131 listing cover every UTIC service?</summary><div class="faq-answer" data-en="No. The SASO directory entry displays specific service classifications. A directory reference must not be read as blanket authorization or accreditation for every service. Please consult the official record and contact UTIC about the exact scope you require." data-ar="لا. يعرض قيد الهيئة السعودية للمواصفات مجالات تصنيف محددة. ولا ينبغي تفسير مرجع التسجيل باعتباره تفويضاً أو اعتماداً شاملاً لكل الخدمات. يرجى الرجوع إلى السجل الرسمي والتواصل مع UTIC بشأن النطاق المطلوب تحديداً.">No. The SASO directory entry displays specific service classifications. A directory reference must not be read as blanket authorization or accreditation for every service. Please consult the official record and contact UTIC about the exact scope you require.</div></details>
+          <details><summary data-en="How can I request certificate confirmation?" data-ar="كيف أطلب تأكيد صحة شهادة؟">How can I request certificate confirmation?</summary><div class="faq-answer" data-en="Email the certificate number and a copy of the document to quality@utic-sa.com. The team can review the details and advise on the appropriate confirmation route." data-ar="أرسل رقم الشهادة ونسخة من المستند إلى quality@utic-sa.com. يمكن للفريق مراجعة البيانات وإرشادك إلى طريقة التأكيد المناسبة.">Email the certificate number and a copy of the document to quality@utic-sa.com. The team can review the details and advise on the appropriate confirmation route.</div></details>
+          <details><summary data-en="Which ISO management system standards are listed on the UTIC site?" data-ar="ما معايير أنظمة الإدارة ISO المذكورة لدى UTIC؟">Which ISO management system standards are listed on the UTIC site?</summary><div class="faq-answer" data-en="The current service information lists ISO 9001, ISO 14001, ISO 45001, ISO 50001, ISO 13485, ISO 14064 and ISO 14067. The service scope and applicable requirements should be confirmed for each request." data-ar="تذكر معلومات الخدمات الحالية المعايير ISO 9001 وISO 14001 وISO 45001 وISO 50001 وISO 13485 وISO 14064 وISO 14067. ويجب تأكيد نطاق الخدمة والمتطلبات المطبقة لكل طلب.">The current service information lists ISO 9001, ISO 14001, ISO 45001, ISO 50001, ISO 13485, ISO 14064 and ISO 14067. The service scope and applicable requirements should be confirmed for each request.</div></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy" data-reveal>
+          <span class="eyebrow" data-en="Start a conversation" data-ar="ابدأ التواصل">Start a conversation</span>
+          <h2 data-en="Tell us what needs to be assessed." data-ar="أخبرنا بما يحتاج إلى التقييم.">Tell us what needs to be assessed.</h2>
+          <p data-en="Share your requirements and our team can help identify the right service path and the information needed to define a clear scope." data-ar="شاركنا متطلباتك، وسيساعدك فريقنا في تحديد مسار الخدمة المناسب والمعلومات اللازمة لصياغة نطاق واضح.">Share your requirements and our team can help identify the right service path and the information needed to define a clear scope.</p>
+          <div class="contact-info">
+            <div class="contact-line"><span class="contact-icon"><svg class="icon"><use href="#i-mail"></use></svg></span><div><small data-en="Email" data-ar="البريد الإلكتروني">Email</small><strong><a href="mailto:quality@utic-sa.com">quality@utic-sa.com</a></strong></div></div>
+            <div class="contact-line"><span class="contact-icon"><svg class="icon"><use href="#i-phone"></use></svg></span><div><small data-en="Phone" data-ar="الهاتف">Phone</small><strong><a href="tel:+966597777724" dir="ltr">+966 59 777 7724</a></strong></div></div>
+            <div class="contact-line"><span class="contact-icon"><svg class="icon"><use href="#i-pin"></use></svg></span><div><small data-en="Registered location" data-ar="الموقع المسجل">Registered location</small><strong data-en="Najran, Saudi Arabia" data-ar="نجران، المملكة العربية السعودية">Najran, Saudi Arabia</strong></div></div>
+          </div>
+        </div>
+        <form class="contact-form" id="contactForm" data-reveal>
+          <div class="form-row">
+            <div class="field"><label for="fullName" data-en="Full name *" data-ar="الاسم بالكامل *">Full name *</label><input id="fullName" name="name" required autocomplete="name" placeholder="Your name"></div>
+            <div class="field"><label for="company" data-en="Company" data-ar="الشركة">Company</label><input id="company" name="company" autocomplete="organization" placeholder="Company name"></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="email" data-en="Work email *" data-ar="البريد الإلكتروني *">Work email *</label><input id="email" name="email" type="email" required autocomplete="email" dir="ltr" placeholder="name@company.com"></div>
+            <div class="field"><label for="phone" data-en="Phone number" data-ar="رقم الهاتف">Phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" dir="ltr" placeholder="+966"></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="service" data-en="Service required" data-ar="الخدمة المطلوبة">Service required</label><select id="service" name="service"><option value="Inspection" data-en="Inspection" data-ar="التفتيش">Inspection</option><option value="Product certification" data-en="Product certification" data-ar="تصديق المنتجات">Product certification</option><option value="ISO management systems" data-en="ISO management systems" data-ar="أنظمة الإدارة ISO">ISO management systems</option><option value="Calibration & testing" data-en="Calibration & testing" data-ar="المعايرة والاختبارات">Calibration & testing</option><option value="Proficiency testing" data-en="Proficiency testing" data-ar="اختبارات الكفاءة">Proficiency testing</option><option value="Training" data-en="Training" data-ar="التدريب">Training</option><option value="Other" data-en="Other / Not sure" data-ar="أخرى / غير محدد">Other / Not sure</option></select></div>
+            <div class="field"><label for="sector" data-en="Industry" data-ar="القطاع">Industry</label><select id="sector" name="sector"><option value="Chemical & materials" data-en="Chemical & materials" data-ar="الكيميائيات والمواد">Chemical & materials</option><option value="Textile & consumer products" data-en="Textile & consumer products" data-ar="المنسوجات والمنتجات الاستهلاكية">Textile & consumer products</option><option value="Construction & building" data-en="Construction & building" data-ar="الإنشاءات والبناء">Construction & building</option><option value="Mechanical & industrial" data-en="Mechanical & industrial" data-ar="الميكانيكا والصناعة">Mechanical & industrial</option><option value="Electrical & technical" data-en="Electrical & technical" data-ar="الكهرباء والتقنيات">Electrical & technical</option><option value="Other" data-en="Other" data-ar="أخرى">Other</option></select></div>
+          </div>
+          <div class="field"><label for="scope" data-en="Tell us about your scope *" data-ar="اشرح لنا نطاق العمل المطلوب *">Tell us about your scope *</label><textarea id="scope" name="scope" required placeholder="What needs to be assessed, where, and against which requirement?"></textarea></div>
+          <div class="form-foot">
+            <button class="btn btn-primary" type="submit"><span data-en="Prepare request" data-ar="تجهيز الطلب">Prepare request</span><svg class="icon"><use href="#i-arrow"></use></svg></button>
+            <p class="form-note" data-en="This static page prepares an email to UTIC. It does not store or transmit form data on its own." data-ar="تُجهّز هذه الصفحة الثابتة رسالة بريد إلى UTIC، ولا تخزّن بيانات النموذج أو ترسلها إلى خادم من تلقاء نفسها.">This static page prepares an email to UTIC. It does not store or transmit form data on its own.</p>
+          </div>
+          <div class="form-status" id="contactStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="#home">
+            <svg class="brand-mark" viewBox="0 0 72 72" aria-hidden="true"><path d="M36 3.5 63 13v20.5c0 17.5-10.7 29.3-27 35C19.7 62.8 9 51 9 33.5V13L36 3.5Z" fill="#0e5453"/><path d="M21 21v17.2c0 8.4 5.5 13 13.4 13s13.3-4.6 13.3-13V21" fill="none" stroke="#fff" stroke-width="5.3" stroke-linecap="round"/><path d="M31 20h26M44 20v31" fill="none" stroke="#82d9c5" stroke-width="5.2" stroke-linecap="round"/></svg>
+            <span class="brand-word"><strong>UNITED TEAM</strong><small data-en="for Inspection & Certification" data-ar="للتفتيش والتصديق">for Inspection & Certification</small></span>
+          </a>
+          <p data-en="Independent inspection and conformity assessment. Precision in the process. Confidence in the result." data-ar="تفتيش مستقل وتقييم للمطابقة. دقة في الإجراءات، وثقة في النتائج.">Independent inspection and conformity assessment. Precision in the process. Confidence in the result.</p>
+        </div>
+        <div><h4 data-en="Explore" data-ar="استكشف">Explore</h4><ul><li><a href="#about" data-en="About UTIC" data-ar="عن UTIC">About UTIC</a></li><li><a href="#services" data-en="Services" data-ar="الخدمات">Services</a></li><li><a href="#industries" data-en="Industries" data-ar="القطاعات">Industries</a></li><li><a href="#standards" data-en="Standards" data-ar="المعايير">Standards</a></li><li><a href="#resources" data-en="Knowledge & guidance" data-ar="المعرفة والإرشاد">Knowledge & guidance</a></li></ul></div>
+        <div><h4 data-en="Trust & support" data-ar="الثقة والدعم">Trust & support</h4><ul><li><a href="#registration" data-en="SASO directory reference" data-ar="مرجع سجل المواصفات">SASO directory reference</a></li><li><a href="#verify" data-en="Certificate enquiries" data-ar="الاستفسار عن الشهادات">Certificate enquiries</a></li><li><a href="#faq" data-en="Frequently asked questions" data-ar="الأسئلة الشائعة">Frequently asked questions</a></li><li><a href="#contact" data-en="Request a service" data-ar="طلب خدمة">Request a service</a></li></ul></div>
+        <div><h4 data-en="Contact" data-ar="تواصل">Contact</h4><div class="footer-contact"><a href="mailto:quality@utic-sa.com">quality@utic-sa.com</a><a href="tel:+966597777724" dir="ltr">+966 59 777 7724</a><span data-en="Najran, Saudi Arabia" data-ar="نجران، المملكة العربية السعودية">Najran, Saudi Arabia</span></div></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year">2026</span> UTIC. <span data-en="All rights reserved." data-ar="جميع الحقوق محفوظة.">All rights reserved.</span></span><span data-en="Confidence, engineered." data-ar="ثقة تصنعها المعايير.">Confidence, engineered.</span></div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Back to top"><svg class="icon"><use href="#i-up"></use></svg></button>
+
+  <script>
+    (function(){
+      "use strict";
+      var doc=document.documentElement;
+      var langButton=document.getElementById("langToggle");
+      var themeButton=document.getElementById("themeToggle");
+      var menuButton=document.getElementById("menuToggle");
+      var nav=document.getElementById("primaryNav");
+      var header=document.getElementById("siteHeader");
+      var topButton=document.getElementById("toTop");
+
+      var copy={
+        en:{title:"UTIC — Confidence, engineered.",description:"United Team for Inspection and Certification (UTIC): independent inspection, product certification, calibration, testing and technical assurance services in Saudi Arabia and the region.",langButton:"عربي",themeLight:"Day",themeDark:"Night",themeLabelLight:"Switch to day mode",themeLabelDark:"Switch to night mode",menuOpen:"Open navigation",menuClose:"Close navigation",top:"Back to top",prepared:"Your email draft is ready. Complete and send it from your email application.",verify:"Your verification request is ready. Complete and send the email to UTIC."},
+        ar:{title:"الفريق المتحد للتفتيش والتصديق | UTIC",description:"الفريق المتحد للتفتيش والتصديق: خدمات التفتيش المستقل وتصديق المنتجات والمعايرة والاختبارات والضمان الفني في المملكة العربية السعودية والمنطقة.",langButton:"EN",themeLight:"نهاري",themeDark:"ليلي",themeLabelLight:"التبديل إلى الوضع النهاري",themeLabelDark:"التبديل إلى الوضع الليلي",menuOpen:"فتح القائمة",menuClose:"إغلاق القائمة",top:"العودة إلى الأعلى",prepared:"تم تجهيز مسودة البريد. أكمل بيانات الرسالة وأرسلها من تطبيق البريد لديك.",verify:"تم تجهيز طلب التحقق. أكمل الرسالة وأرسلها إلى UTIC."}
+      };
+
+      function currentLang(){return doc.getAttribute("lang")==="ar"?"ar":"en"}
+      function applyLanguage(lang){
+        lang=lang==="ar"?"ar":"en";
+        doc.setAttribute("lang",lang);
+        doc.setAttribute("dir",lang==="ar"?"rtl":"ltr");
+        var nodes=document.querySelectorAll("[data-en][data-ar]");
+        nodes.forEach(function(node){node.textContent=node.getAttribute("data-"+lang)});
+        document.querySelectorAll("[data-en-placeholder][data-ar-placeholder]").forEach(function(node){node.setAttribute("placeholder",node.getAttribute("data-"+lang+"-placeholder"))});
+        document.title=copy[lang].title;
+        var description=document.querySelector('meta[name="description"]');
+        if(description)description.setAttribute("content",copy[lang].description);
+        var og=document.querySelector('meta[property="og:title"]');
+        if(og)og.setAttribute("content",copy[lang].title);
+        langButton.textContent=copy[lang].langButton;
+        langButton.setAttribute("aria-label",lang==="ar"?"Switch to English":"التبديل إلى العربية");
+        updateThemeLabel();
+        menuButton.setAttribute("aria-label",nav.classList.contains("open")?copy[lang].menuClose:copy[lang].menuOpen);
+        try{localStorage.setItem("utic-lang",lang)}catch(e){}
+      }
+      function updateThemeLabel(){
+        var lang=currentLang(),dark=doc.getAttribute("data-theme")==="dark";
+        var label=dark?copy[lang].themeLight:copy[lang].themeDark;
+        themeButton.innerHTML=(dark?'<svg class="icon"><use href="#i-sun"></use></svg>':'<svg class="icon"><use href="#i-moon"></use></svg>')+'<span>'+label+'</span>';
+        themeButton.setAttribute("aria-label",dark?copy[lang].themeLabelLight:copy[lang].themeLabelDark);
+        themeButton.setAttribute("aria-pressed",String(dark));
+      }
+      function applyTheme(theme){
+        theme=theme==="dark"?"dark":"light";
+        doc.setAttribute("data-theme",theme);
+        try{localStorage.setItem("utic-theme",theme)}catch(e){}
+        updateThemeLabel();
+      }
+      langButton.addEventListener("click",function(){applyLanguage(currentLang()==="ar"?"en":"ar")});
+      themeButton.addEventListener("click",function(){applyTheme(doc.getAttribute("data-theme")==="dark"?"light":"dark")});
+      menuButton.addEventListener("click",function(){
+        var open=nav.classList.toggle("open");
+        menuButton.setAttribute("aria-expanded",String(open));
+        menuButton.setAttribute("aria-label",copy[currentLang()][open?"menuClose":"menuOpen"]);
+        menuButton.innerHTML=open?'<svg class="icon"><use href="#i-close"></use></svg>':'<svg class="icon"><use href="#i-menu"></use></svg>';
+      });
+      nav.querySelectorAll("a").forEach(function(link){link.addEventListener("click",function(){nav.classList.remove("open");menuButton.setAttribute("aria-expanded","false");menuButton.setAttribute("aria-label",copy[currentLang()].menuOpen);menuButton.innerHTML='<svg class="icon"><use href="#i-menu"></use></svg>'})});
+      document.addEventListener("keydown",function(event){if(event.key==="Escape"&&nav.classList.contains("open")){nav.classList.remove("open");menuButton.setAttribute("aria-expanded","false");menuButton.focus()}});
+      function onScroll(){
+        var y=window.scrollY||document.documentElement.scrollTop;
+        header.classList.toggle("scrolled",y>10);
+        topButton.classList.toggle("visible",y>560);
+      }
+      window.addEventListener("scroll",onScroll,{passive:true});
+      onScroll();
+      topButton.addEventListener("click",function(){window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
+
+      var revealNodes=document.querySelectorAll("[data-reveal]");
+      if("IntersectionObserver" in window){
+        var observer=new IntersectionObserver(function(entries){
+          entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target)}});
+        },{threshold:.12,rootMargin:"0px 0px -35px 0px"});
+        revealNodes.forEach(function(node){observer.observe(node)});
+      }else{revealNodes.forEach(function(node){node.classList.add("is-visible")})}
+
+      var contactForm=document.getElementById("contactForm");
+      contactForm.addEventListener("submit",function(event){
+        event.preventDefault();
+        if(!contactForm.reportValidity())return;
+        var values=new FormData(contactForm);
+        var lang=currentLang();
+        var subject=lang==="ar"?"طلب خدمة جديد — UTIC":"New service enquiry — UTIC";
+        var body=[
+          "Name: "+values.get("name"),
+          "Company: "+(values.get("company")||"-"),
+          "Email: "+values.get("email"),
+          "Phone: "+(values.get("phone")||"-"),
+          "Service: "+values.get("service"),
+          "Industry: "+values.get("sector"),
+          "Scope: "+values.get("scope")
+        ].join("\n\n");
+        document.getElementById("contactStatus").textContent=copy[lang].prepared;
+        window.location.href="mailto:quality@utic-sa.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+      });
+
+      var verifyForm=document.getElementById("verifyForm");
+      verifyForm.addEventListener("submit",function(event){
+        event.preventDefault();
+        var input=document.getElementById("certificateNo");
+        if(!input.reportValidity())return;
+        var lang=currentLang();
+        var subject=lang==="ar"?"طلب التحقق من شهادة UTIC":"UTIC certificate verification request";
+        var body="Certificate number: "+input.value+"\n\nPlease confirm the status and scope of this certificate.";
+        document.getElementById("verifyStatus").textContent=copy[lang].verify;
+        window.location.href="mailto:quality@utic-sa.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+      });
+      document.getElementById("year").textContent=new Date().getFullYear();
+      applyLanguage(currentLang());
+      updateThemeLabel();
+    })();
+  </script>
 </body>
 </html>
