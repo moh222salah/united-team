@@ -11,7 +11,7 @@
 <meta property="og:site_name" content="United Team for Inspection and Certification">
 <meta property="og:title" content="UTIC | Engineered for Trust. Proven by Evidence.">
 <meta property="og:description" content="Independent inspection, product certification and technical assurance.">
-<meta property="og:image" content="https://utic-sa.com/wp-content/uploads/2026/06/Gemini_Generated_Image_vbm8u9vbm8u9vbm8.png">
+<meta property="og:image" content="https://images.unsplash.com/photo-1748348389780-3eb3ce44ac65?auto=format&fit=crop&crop=entropy&w=2400&q=84">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/manrope-latin-wght-normal.woff2">
@@ -575,6 +575,156 @@ html[lang="ar"] .ribbon-content{font-size:9px}
 }
 
 </style>
+<style id="utic-cinematic-hero-refresh">
+
+/* UTIC cinematic full-bleed hero refresh */
+.hero.hero-fullscreen{
+ position:relative;isolation:isolate;overflow:hidden;
+ height:clamp(500px,calc(100svh - 130px),820px);
+ min-height:clamp(500px,calc(100svh - 130px),820px);
+ background:#06171c;color:#f5faf6;
+}
+.hero-fullscreen .hero-fullbleed{position:absolute;z-index:0;inset:0;pointer-events:none}
+.hero-fullscreen .hero-slides,.hero-fullscreen .hero-slide{position:absolute;inset:0;width:100%;height:100%}
+.hero-fullscreen .hero-slide{
+ margin:0;overflow:hidden;opacity:0;visibility:hidden;z-index:0;transform:scale(1.025);
+ transition:opacity 1050ms cubic-bezier(.2,.75,.2,1),visibility 1050ms,transform 4200ms cubic-bezier(.16,.72,.22,1);
+}
+.hero-fullscreen .hero-slide.is-active{opacity:1;visibility:visible;z-index:1;transform:scale(1)}
+.hero-fullscreen .hero-slide img{
+ display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;
+ filter:saturate(.9) contrast(1.08) brightness(.72);
+ transform:scale(1.035);transition:transform 4200ms cubic-bezier(.16,.72,.22,1);
+}
+.hero-fullscreen .hero-slide.is-active img{transform:scale(1.12) translate3d(var(--hero-pan-x,0),var(--hero-pan-y,0),0)}
+.hero-fullscreen .hero-slide[data-scene="inspection"]{--hero-pan-x:-.5%;--hero-pan-y:.2%}
+.hero-fullscreen .hero-slide[data-scene="assurance"]{--hero-pan-x:.5%;--hero-pan-y:-.25%}
+.hero-fullscreen .hero-slide[data-scene="laboratory"]{--hero-pan-x:-.3%;--hero-pan-y:-.4%}
+.hero-fullscreen .hero-image-shade{
+ z-index:2;inset:0;
+ background:
+  linear-gradient(90deg,rgba(2,15,20,.94) 0%,rgba(3,22,27,.82) 27%,rgba(3,22,27,.47) 54%,rgba(3,22,27,.12) 100%),
+  linear-gradient(180deg,rgba(2,14,18,.22) 0%,transparent 28%,rgba(2,14,18,.12) 68%,rgba(2,14,18,.62) 100%),
+  radial-gradient(ellipse at 74% 46%,transparent 0%,rgba(2,14,18,.28) 82%);
+}
+html[dir="rtl"] .hero-fullscreen .hero-image-shade{
+ background:
+  linear-gradient(270deg,rgba(2,15,20,.94) 0%,rgba(3,22,27,.82) 27%,rgba(3,22,27,.47) 54%,rgba(3,22,27,.12) 100%),
+  linear-gradient(180deg,rgba(2,14,18,.22) 0%,transparent 28%,rgba(2,14,18,.12) 68%,rgba(2,14,18,.62) 100%),
+  radial-gradient(ellipse at 26% 46%,transparent 0%,rgba(2,14,18,.28) 82%);
+}
+.hero-fullscreen .hero-image-grid{z-index:3;opacity:.22;mix-blend-mode:screen}
+.hero-fullscreen .hero-focus-ring{z-index:3;opacity:.75}
+.hero-fullscreen .hero-scanline{z-index:3;opacity:.36}
+.hero.hero-fullscreen .hero-inner{
+ position:relative;z-index:5;display:flex;align-items:center;justify-content:flex-start;
+ width:min(var(--max),calc(100% - 2*var(--gutter)));height:100%;min-height:0;
+ padding-block:clamp(42px,7vh,78px) 82px;
+}
+.hero.hero-fullscreen .hero-copy{
+ width:min(860px,78vw);max-width:860px;position:relative;z-index:5;
+ padding:clamp(8px,1.5vw,18px) 0;text-align:start;
+}
+.hero.hero-fullscreen .hero-kicker{
+ margin-bottom:clamp(16px,2.2vh,25px);padding:8px 14px;
+ border-color:#a9e6d75e;background:rgba(4,28,31,.45);
+ box-shadow:0 8px 35px rgba(0,0,0,.12);backdrop-filter:blur(14px);
+}
+.hero.hero-fullscreen .hero h1{
+ max-width:900px;font-size:clamp(54px,6.3vw,92px);line-height:.98;
+ letter-spacing:-.075em;text-shadow:0 8px 40px rgba(0,0,0,.2);
+}
+html[lang="ar"] .hero.hero-fullscreen .hero h1{
+ max-width:900px;font-size:clamp(43px,5.7vw,76px);line-height:1.38;letter-spacing:0;
+}
+.hero.hero-fullscreen .hero h1 .accent{color:#9be9d3}
+.hero.hero-fullscreen .hero h1 .accent:after{height:4px;bottom:-5px;box-shadow:0 0 18px #d39b5e}
+.hero.hero-fullscreen .hero-lead{
+ max-width:650px;margin-top:22px;color:#e0ece6;
+ font-size:clamp(13px,1.15vw,16px);line-height:1.9;
+ text-shadow:0 3px 24px rgba(0,0,0,.48);
+}
+.hero.hero-fullscreen .hero-actions{margin-top:27px;gap:12px}
+.hero.hero-fullscreen .hero-actions .btn{min-height:49px;padding-inline:22px}
+.hero.hero-fullscreen .hero-assurance{
+ margin-top:27px;padding-top:18px;gap:13px 25px;
+ border-top:1px solid rgba(230,250,241,.28);
+}
+.hero.hero-fullscreen .assurance-item{color:#e0ece6;font-size:9px}
+.hero.hero-fullscreen .assurance-item .icon{color:#a8ead6;filter:drop-shadow(0 0 7px #7de0c1)}
+.hero.hero-fullscreen .hero-slide-controls{
+ z-index:8;left:var(--gutter);right:auto;inset-inline-start:var(--gutter);inset-inline-end:auto;
+ bottom:20px;width:min(410px,calc(100% - 2*var(--gutter)));min-height:42px;
+ padding:6px 10px;gap:12px;border:1px solid rgba(226,247,239,.26);
+ border-radius:999px;background:rgba(4,24,28,.58);backdrop-filter:blur(18px);
+ box-shadow:0 14px 38px rgba(0,0,0,.18);pointer-events:auto;
+}
+.hero-fullscreen .hero-slide-controls .hero-slide-arrow{
+ width:30px;height:30px;border:1px solid rgba(232,250,241,.22);border-radius:50%;
+ background:rgba(255,255,255,.05);color:#f4faf5;
+}
+.hero-fullscreen .hero-slide-controls .hero-slide-arrow:hover{background:rgba(139,226,198,.2);border-color:#9be9d3}
+.hero-fullscreen .hero-slide-dots{gap:7px}
+.hero-fullscreen .hero-dot{width:7px;height:7px;background:#adc6bc;border:0;transition:width .25s,background .25s,box-shadow .25s}
+.hero-fullscreen .hero-dot.active{width:22px;border-radius:99px;background:#9be9d3;box-shadow:0 0 14px #8be2c7}
+.hero-fullscreen .hero-slide-count{color:#e8f5ee;font-size:8px}
+.hero-fullscreen .hero-slide-progress{height:2px;overflow:hidden;background:#ffffff35}
+.hero-fullscreen .hero-slide-progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,#90e3cb,#ecc18d)}
+.hero-fullscreen .hero-slide-progress i.playing{animation:uticHeroProgress 3s linear forwards}
+.hero-fullscreen .hero-scroll{display:none}
+.hero-fullscreen .hero-bottom{display:none}
+@keyframes uticHeroProgress{from{width:0}to{width:100%}}
+.header-inner{height:56px;gap:16px}
+.brand-symbol{width:35px;height:35px}
+.brand{gap:8px;min-width:190px}
+.brand-name strong{font-size:13px}
+.brand-name small{font-size:6.5px;margin-top:2px}
+.header-cta .btn{min-height:34px;padding:0 12px;font-size:8px}
+.menu-btn{width:35px;height:35px}
+@media(max-width:1100px){
+ .hero.hero-fullscreen .hero-copy{width:min(800px,84vw)}
+ .header-inner{height:54px}
+ .brand{min-width:160px}
+ .nav{gap:10px;font-size:8px}
+}
+@media(max-width:850px){
+ .header-inner{height:52px}
+ .brand-symbol{width:32px;height:32px}
+ .hero.hero-fullscreen{height:auto;min-height:clamp(570px,calc(100svh - 112px),730px)}
+ .hero.hero-fullscreen .hero-inner{height:auto;min-height:inherit;padding-block:58px 84px}
+ .hero.hero-fullscreen .hero-copy{width:100%;max-width:760px}
+ .hero.hero-fullscreen .hero h1{font-size:clamp(49px,8.8vw,74px)}
+ html[lang="ar"] .hero.hero-fullscreen .hero h1{font-size:clamp(42px,8vw,62px);line-height:1.42}
+ .hero.hero-fullscreen .hero-lead{max-width:590px;font-size:13px}
+ .hero.hero-fullscreen .hero-slide-controls{bottom:16px}
+ .hero-fullscreen .hero-slide img{object-position:60% center}
+}
+@media(max-width:560px){
+ .header-inner{height:50px}
+ .brand-symbol{width:29px;height:29px}
+ .brand-name strong{font-size:11px}
+ .brand-name small{font-size:6px}
+ .hero.hero-fullscreen{height:auto;min-height:clamp(620px,calc(100svh - 105px),760px)}
+ .hero.hero-fullscreen .hero-inner{padding-block:46px 86px}
+ .hero.hero-fullscreen .hero-copy{width:100%}
+ .hero.hero-fullscreen .hero-kicker{font-size:7px;margin-bottom:15px;padding:7px 10px}
+ .hero.hero-fullscreen .hero h1{font-size:clamp(43px,11.5vw,60px);line-height:1.02}
+ html[lang="ar"] .hero.hero-fullscreen .hero h1{font-size:clamp(37px,9.5vw,49px);line-height:1.42}
+ .hero.hero-fullscreen .hero-lead{font-size:11px;line-height:1.82;margin-top:15px}
+ .hero.hero-fullscreen .hero-actions{margin-top:18px;gap:8px}
+ .hero.hero-fullscreen .hero-actions .btn{min-height:43px;padding-inline:16px;width:auto}
+ .hero.hero-fullscreen .hero-assurance{margin-top:16px;padding-top:12px;gap:9px 13px}
+ .hero.hero-fullscreen .assurance-item{font-size:7px}
+ .hero.hero-fullscreen .hero-slide-controls{bottom:13px;min-height:38px;width:min(360px,calc(100% - 2*var(--gutter)))}
+ .hero-fullscreen .hero-slide-controls .hero-slide-arrow{width:26px;height:26px}
+ .hero-fullscreen .hero-slide-progress{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-fullscreen .hero-slide,.hero-fullscreen .hero-slide img{transition:none;transform:none}
+ .hero-fullscreen .hero-slide-progress i.playing{animation:none;width:100%}
+}
+
+</style>
 </head>
 <body>
 <a class="skip" href="#main" data-en="Skip to content" data-ar="تخطَّ إلى المحتوى">Skip to content</a>
@@ -637,15 +787,15 @@ html[lang="ar"] .ribbon-content{font-size:9px}
  <div class="hero-fullbleed hero-slideshow" id="heroSlideshow" role="region" aria-roledescription="carousel" aria-label="UTIC full-screen visual highlights">
   <div class="hero-slides" id="heroSlides">
    <figure class="hero-slide is-active" data-slide="0" data-scene="inspection" aria-hidden="false">
-    <img src="https://utic-sa.com/wp-content/uploads/2026/06/Gemini_Generated_Image_vbm8u9vbm8u9vbm8.png" alt="Industrial inspection scene and technical equipment" data-alt-en="Industrial inspection scene and technical equipment" data-alt-ar="مشهد تفتيش صناعي ومعدات فنية" fetchpriority="high" decoding="async">
+    <img src="https://images.unsplash.com/photo-1748348389780-3eb3ce44ac65?auto=format&fit=crop&crop=entropy&w=2400&q=84" alt="Engineer inspecting stainless-steel industrial systems" data-alt-en="Engineer inspecting stainless-steel industrial systems" data-alt-ar="مهندس يفحص أنظمة صناعية من الفولاذ المقاوم للصدأ" fetchpriority="high" decoding="async">
     
    </figure>
    <figure class="hero-slide" data-slide="1" data-scene="assurance" aria-hidden="true">
-    <img src="https://utic-sa.com/wp-content/uploads/2026/06/Gemini_Generated_Image_btb1o8btb1o8btb1.png" alt="Technical quality assessment and industrial systems" data-alt-en="Technical quality assessment and industrial systems" data-alt-ar="تقييم الجودة الفنية والأنظمة الصناعية" loading="eager" decoding="async">
+    <img src="https://images.unsplash.com/photo-1669101283142-a61e26f8c352?auto=format&fit=crop&crop=entropy&w=2400&q=84" alt="Precision laboratory testing and measurement work" data-alt-en="Precision laboratory testing and measurement work" data-alt-ar="اختبارات وقياسات دقيقة داخل مختبر فني" loading="eager" decoding="async">
     
    </figure>
    <figure class="hero-slide" data-slide="2" data-scene="laboratory" aria-hidden="true">
-    <img src="https://utic-sa.com/wp-content/uploads/2026/06/Gemini_Generated_Image_s9spiqs9spiqs9sp.png" alt="Laboratory and measurement testing environment" data-alt-en="Laboratory and measurement testing environment" data-alt-ar="بيئة مختبرية لاختبارات القياس والفحص" loading="eager" decoding="async">
+    <img src="https://images.unsplash.com/photo-1758146296671-0e46a91739a8?auto=format&fit=crop&crop=entropy&w=2400&q=84" alt="International shipping port and cargo infrastructure" data-alt-en="International shipping port and cargo infrastructure" data-alt-ar="ميناء شحن دولي وبنية تحتية للخدمات اللوجستية" loading="eager" decoding="async">
     
    </figure>
   </div>
@@ -676,8 +826,7 @@ html[lang="ar"] .ribbon-content{font-size:9px}
   </div>
  </div>
  <div class="hero-scroll"><span data-en="Scroll to discover" data-ar="اكتشف المزيد">Scroll to discover</span></div>
- <div class="hero-bottom"><div class="wrap hero-bottom-inner"><div class="hero-bottom-left"><span class="tiny-line"></span><span data-en="UNITED TEAM FOR INSPECTION & CERTIFICATION" data-ar="الفريق المتحد للتفتيش والتصديق">UNITED TEAM FOR INSPECTION & CERTIFICATION</span></div><div class="hero-bottom-right"><strong>UTIC</strong><span data-en="Technical confidence, made clear." data-ar="ثقة فنية بوضوح.">Technical confidence, made clear.</span></div></div></div>
-</section>
+ </section>
 
 <div class="ribbon" aria-label="UTIC service areas"><div class="ribbon-track"><div class="ribbon-content"><span data-en="Inspection" data-ar="التفتيش">Inspection</span><i></i><span data-en="Product certification" data-ar="تصديق المنتجات">Product certification</span><i></i><span data-en="ISO systems" data-ar="أنظمة ISO">ISO systems</span><i></i><span data-en="Calibration" data-ar="المعايرة">Calibration</span><i></i><span data-en="Testing" data-ar="الاختبارات">Testing</span><i></i><span data-en="Proficiency testing" data-ar="اختبارات الكفاءة">Proficiency testing</span><i></i><span data-en="Training" data-ar="التدريب">Training</span><i></i></div><div class="ribbon-content" aria-hidden="true"><span data-en="Inspection" data-ar="التفتيش">Inspection</span><i></i><span data-en="Product certification" data-ar="تصديق المنتجات">Product certification</span><i></i><span data-en="ISO systems" data-ar="أنظمة ISO">ISO systems</span><i></i><span data-en="Calibration" data-ar="المعايرة">Calibration</span><i></i><span data-en="Testing" data-ar="الاختبارات">Testing</span><i></i><span data-en="Proficiency testing" data-ar="اختبارات الكفاءة">Proficiency testing</span><i></i><span data-en="Training" data-ar="التدريب">Training</span><i></i></div></div></div>
 
