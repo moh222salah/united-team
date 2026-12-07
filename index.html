@@ -1975,6 +1975,63 @@ html[dir="rtl"] .footer li a:hover,html[dir="rtl"] .footer-contact a:hover{trans
 }
 
 </style>
+
+<style id="utic-header-control-polish">
+/* Header controls: balanced border contrast, legible labels and crisp icon color */
+.header-control,
+.menu-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:1px solid rgba(166,224,204,.42);
+  background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.045));
+  color:#d9f1e7;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 5px 16px -12px rgba(0,0,0,.65);
+  transition:background .22s ease,border-color .22s ease,color .22s ease,box-shadow .22s ease,transform .22s ease;
+}
+.header-control .icon,.menu-btn .icon{
+  width:17px;height:17px;flex:none;color:currentColor;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.18));
+}
+.header-control span{color:inherit;font-weight:800;letter-spacing:.01em}
+.header-control:hover,.menu-btn:hover{
+  border-color:#9fe2c9;
+  background:linear-gradient(145deg,rgba(121,207,174,.22),rgba(255,255,255,.09));
+  color:#f1fff8;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 7px 20px -12px rgba(115,220,185,.5);
+  transform:translateY(-1px);
+}
+.header-control:focus-visible,.menu-btn:focus-visible{
+  outline:2px solid #dfbd8c;outline-offset:3px;
+}
+.header-control#langToggle{border-color:rgba(220,187,137,.58);color:#f0d5aa}
+.header-control#langToggle:hover{border-color:#e8c58f;background:rgba(220,187,137,.16);color:#ffe9c7}
+.header.scrolled .header-control,.header.scrolled .menu-btn{
+  border-color:#c7ddd1;
+  background:linear-gradient(145deg,#fff,#edf5ef);
+  color:#176b5d;
+  box-shadow:inset 0 1px 0 #fff,0 4px 13px -10px rgba(12,65,54,.35);
+}
+.header.scrolled .header-control#langToggle{border-color:#d7bd91;color:#946d3d}
+.header.scrolled .header-control:hover,.header.scrolled .menu-btn:hover{
+  border-color:#78bda2;background:#e5f3eb;color:#0c6657;
+}
+.header.scrolled .header-control#langToggle:hover{border-color:#c99b60;background:#fbf2e4;color:#805b32}
+.header.scrolled .header-control .icon,.header.scrolled .menu-btn .icon{
+  filter:none;
+}
+@media(max-width:850px){
+  .header-control,.menu-btn{border-radius:13px}
+  .header-control .icon,.menu-btn .icon{width:16px;height:16px}
+}
+@media(max-width:420px){
+  .header-control,.menu-btn{border-radius:12px}
+  .header-control#langToggle{min-width:51px}
+  .header-control span{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  .header-control,.menu-btn{transition:none}
+}
+</style>
+
 </head>
 <body>
 <a class="skip" href="#main" data-en="Skip to content" data-ar="تخطَّ إلى المحتوى">Skip to content</a>
