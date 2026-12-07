@@ -1572,6 +1572,38 @@ html[lang="ar"] .footer h4{letter-spacing:0}
 }
 
 </style>
+
+<style id="utic-footer-services-refinement">
+/* Clean daylight service section and one-row editorial footer. */
+html:not([data-theme="dark"]) .services{background:linear-gradient(180deg,#f7faf7 0%,#eef5ef 100%)}
+html:not([data-theme="dark"]) .services .section-head h2{color:#173b39}
+html:not([data-theme="dark"]) .services .section-head p{color:#657d75}
+html:not([data-theme="dark"]) .services .eyebrow{color:#168273}
+html:not([data-theme="dark"]) .services .service-card{background:rgba(255,255,255,.88);border-color:#dce9df;box-shadow:0 14px 38px -32px rgba(25,76,63,.28)}
+html:not([data-theme="dark"]) .services .service-card h3{color:#1c4540}
+html:not([data-theme="dark"]) .services .service-card p{color:#647c74}
+html:not([data-theme="dark"]) .services .service-card:after{color:rgba(19,119,101,.075)}
+html:not([data-theme="dark"]) .services .service-icon{background:#e2f2e9;color:#147d70}
+html:not([data-theme="dark"]) .services .service-tags span{background:#edf5ef;color:#54736a;border-color:#dce9df}
+html:not([data-theme="dark"]) .footer{background:linear-gradient(135deg,#f4f8f3 0%,#e9f2eb 100%);color:#294a43;border-top:1px solid #d9e7dc}
+html:not([data-theme="dark"]) .footer:before{opacity:.22;background-image:linear-gradient(rgba(24,111,91,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(24,111,91,.07) 1px,transparent 1px)}
+html:not([data-theme="dark"]) .footer-grid{grid-template-columns:1.35fr repeat(3,minmax(0,1fr));align-items:start;gap:clamp(22px,3.4vw,48px);padding-bottom:44px}
+html:not([data-theme="dark"]) .footer .brand-name strong{color:#173b39}
+html:not([data-theme="dark"]) .footer .brand-name small{color:#71877e}
+html:not([data-theme="dark"]) .footer-about p{color:#637b72}
+html:not([data-theme="dark"]) .footer h4{color:#147c6d}
+html:not([data-theme="dark"]) .footer li a,html:not([data-theme="dark"]) .footer-contact a,html:not([data-theme="dark"]) .footer-contact span{color:#536f66}
+html:not([data-theme="dark"]) .footer li a:hover,html:not([data-theme="dark"]) .footer-contact a:hover{color:#08796b}
+html:not([data-theme="dark"]) .footer-bottom{border-color:#d3e2d7;color:#74877e}
+@media(min-width:851px){.footer-grid>div{min-width:0}.footer-grid>div:first-child,.footer-grid>div:last-child{grid-column:auto}}
+@media(max-width:850px){.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.footer-grid>div:first-child{grid-column:1/-1}.footer-grid>div:last-child{grid-column:auto}}
+@media(max-width:560px){.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 15px}.footer-grid>div:first-child{grid-column:1/-1}}
+html[data-theme="dark"] .services{background:#172f31}
+html[data-theme="dark"] .services .service-card{background:#1d3839;border-color:#355252}
+html[data-theme="dark"] .services .service-card h3{color:#e7f4ec}
+html[data-theme="dark"] .services .service-card p{color:#b6cbc0}
+</style>
+
 </head>
 <body>
 <a class="skip" href="#main" data-en="Skip to content" data-ar="تخطَّ إلى المحتوى">Skip to content</a>
@@ -1658,8 +1690,6 @@ html[lang="ar"] .footer h4{letter-spacing:0}
     <button type="button" class="hero-dot" data-slide-to="1" aria-label="Show image 2" aria-pressed="false"></button>
     <button type="button" class="hero-dot" data-slide-to="2" aria-label="Show image 3" aria-pressed="false"></button>
    </div>
-   <span class="hero-slide-count" id="heroSlideCount">01 <i>/</i> 03</span>
-   <span class="hero-slide-progress"><i id="heroSlideProgress"></i></span>
    <button class="hero-slide-arrow next" id="heroNext" type="button" aria-label="Next image"><svg class="icon"><use href="#i-arrow"/></svg></button>
   </div>
  </div>
@@ -1675,7 +1705,6 @@ html[lang="ar"] .footer h4{letter-spacing:0}
  <div class="hero-scroll"><span data-en="Scroll to discover" data-ar="اكتشف المزيد">Scroll to discover</span></div>
  </section>
 
-<div class="ribbon" aria-label="UTIC service areas"><div class="ribbon-track"><div class="ribbon-content"><span data-en="Inspection" data-ar="التفتيش">Inspection</span><i></i><span data-en="Product certification" data-ar="تصديق المنتجات">Product certification</span><i></i><span data-en="ISO systems" data-ar="أنظمة ISO">ISO systems</span><i></i><span data-en="Calibration" data-ar="المعايرة">Calibration</span><i></i><span data-en="Testing" data-ar="الاختبارات">Testing</span><i></i><span data-en="Proficiency testing" data-ar="اختبارات الكفاءة">Proficiency testing</span><i></i><span data-en="Training" data-ar="التدريب">Training</span><i></i></div><div class="ribbon-content" aria-hidden="true"><span data-en="Inspection" data-ar="التفتيش">Inspection</span><i></i><span data-en="Product certification" data-ar="تصديق المنتجات">Product certification</span><i></i><span data-en="ISO systems" data-ar="أنظمة ISO">ISO systems</span><i></i><span data-en="Calibration" data-ar="المعايرة">Calibration</span><i></i><span data-en="Testing" data-ar="الاختبارات">Testing</span><i></i><span data-en="Proficiency testing" data-ar="اختبارات الكفاءة">Proficiency testing</span><i></i><span data-en="Training" data-ar="التدريب">Training</span><i></i></div></div></div>
 
 <section class="proof-strip" aria-label="UTIC trust principles"><div class="wrap proof-grid">
  <div class="proof-cell"><svg class="icon"><use href="#i-shield"/></svg><div><strong data-en="Independent approach" data-ar="منهج مستقل">Independent approach</strong><span data-en="Objective technical assessment" data-ar="تقييم فني موضوعي">Objective technical assessment</span></div></div>
@@ -1887,8 +1916,6 @@ var heroRoot=document.getElementById("heroSlideshow");
 if(heroRoot){
  var heroSlides=Array.prototype.slice.call(heroRoot.querySelectorAll(".hero-slide"));
  var heroDots=Array.prototype.slice.call(heroRoot.querySelectorAll(".hero-dot"));
- var heroCounter=document.getElementById("heroSlideCount");
- var heroProgress=document.getElementById("heroSlideProgress");
  var heroIndex=0,heroTimer=null,heroDelay=3000;
  var heroMotionPreference=window.matchMedia?window.matchMedia("(prefers-reduced-motion: reduce)"):null;
  function heroMotionReduced(){return !!(heroMotionPreference&&heroMotionPreference.matches)}
@@ -1896,8 +1923,6 @@ if(heroRoot){
   heroIndex=(next+heroSlides.length)%heroSlides.length;
   heroSlides.forEach(function(slide,i){var active=i===heroIndex;slide.classList.toggle("is-active",active);slide.setAttribute("aria-hidden",String(!active))});
   heroDots.forEach(function(dot,i){var active=i===heroIndex;dot.classList.toggle("active",active);dot.setAttribute("aria-pressed",String(active))});
-  heroCounter.innerHTML=("0"+(heroIndex+1)).slice(-2)+' <i>/</i> 03';
-  if(heroProgress){heroProgress.classList.remove("playing");void heroProgress.offsetWidth;heroProgress.classList.add("playing")}
  }
  function startHeroTimer(){
   if(heroTimer)clearInterval(heroTimer);
