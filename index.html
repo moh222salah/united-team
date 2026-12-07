@@ -159,6 +159,97 @@ html[lang=ar] .hero-annotation{letter-spacing:0}html[lang=ar] .hero-photo{border
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"United Team for Inspection and Certification","alternateName":["UTIC","الفريق المتحد للتفتيش والتصديق"],"email":"quality@utic-sa.com","telephone":"+966597777724","address":{"@type":"PostalAddress","addressLocality":"Najran","addressCountry":"SA"},"knowsAbout":["Inspection","Product certification","Calibration","Testing","Proficiency testing","ISO management systems","Training"],"slogan":"Engineered for Trust. Proven by Evidence."}
 </script>
+
+<style id="utic-rounded-visual-redesign">
+:root{--utic-card-radius:30px;--utic-card-radius-lg:38px;--utic-pill-radius:999px}
+html{scroll-behavior:smooth}
+.btn,.control,.menu-btn,.hero-slide-arrow,.hero-dot{border-radius:var(--utic-pill-radius)}
+/* Circular-corner system: one consistent shape language across every section. */
+.service-card,.value-card,.knowledge-card,.highlight,.proof-cell,.process-step,.registration-mark,.scope-chip,.verify,.contact-form,.dropdown,.hero-ref,.hero-float,.faq details,.hero-photo,.hero-slide-controls,.photo-tag,.contact-line,.industry-row,.cap-row,.about-highlights,.hero-kicker{
+ border-radius:var(--utic-card-radius);overflow:hidden
+}
+.service-icon,.contact-icon,.drop-no,.step-no,.proof-cell>.icon,.tag-icon,.stamp-icon{border-radius:50%}
+.field input,.field textarea,.field select,.verify-field input{border-radius:18px}
+.topbar .control,.footer .brand,.brand{border-radius:var(--utic-pill-radius)}
+.service-card,.value-card,.knowledge-card,.highlight,.proof-cell,.process-step,.scope-chip,.contact-form,.registration-mark,.verify,.hero-ref,.hero-float,.faq details{
+ box-shadow:0 16px 44px -38px rgba(4,35,38,.34)
+}
+.service-card,.value-card,.knowledge-card,.highlight,.proof-cell,.process-step,.scope-chip,.contact-form,.hero-ref,.hero-float,.faq details{
+ border:1px solid color-mix(in srgb,var(--line) 82%,transparent)
+}
+.service-card:hover,.knowledge-card:hover{border-color:var(--brand);box-shadow:0 24px 55px -34px rgba(4,70,65,.35)}
+/* Hero three-frame image stage. Each frame dissolves into the next every 3 seconds. */
+.hero-visual{min-height:650px}
+.hero-photo.hero-slideshow{inset:0 20px 35px 18px;border-radius:42px 138px 42px 42px;overflow:hidden;background:#09282b;isolation:isolate}
+.hero-slides,.hero-slide{position:absolute;inset:0}
+.hero-slide{margin:0;opacity:0;visibility:hidden;transform:scale(1.018);transition:opacity 1050ms cubic-bezier(.2,.7,.25,1),transform 3900ms ease,visibility 1050ms;z-index:0}
+.hero-slide.is-active{opacity:1;visibility:visible;transform:scale(1);z-index:1}
+.hero-slide img{width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(.82) contrast(1.08) brightness(.77);transform:scale(1.08);transition:transform 4200ms cubic-bezier(.18,.65,.3,1)}
+.hero-slide.is-active img{transform:scale(1)}
+.hero-image-shade{position:absolute;z-index:2;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(4,22,25,.12) 0%,rgba(4,22,25,.05) 33%,rgba(4,22,25,.72) 100%),linear-gradient(105deg,rgba(4,25,27,.58) 0%,transparent 67%),radial-gradient(circle at 50% 48%,transparent 0%,rgba(4,25,27,.2) 72%)}
+.hero-image-grid{position:absolute;z-index:2;inset:0;pointer-events:none;opacity:.25;background-image:linear-gradient(#d9fff51c 1px,transparent 1px),linear-gradient(90deg,#d9fff51c 1px,transparent 1px);background-size:58px 58px;mask-image:linear-gradient(135deg,#000,transparent 80%)}
+.hero-focus-ring{position:absolute;z-index:3;left:50%;top:45%;width:min(54%,330px);aspect-ratio:1;border:1px solid #a9ead35b;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 24px #9de6d30d,0 0 0 52px #9de6d309;pointer-events:none}
+.hero-focus-ring:before,.hero-focus-ring:after{content:"";position:absolute;inset:12%;border:1px dashed #d1f5e74a;border-radius:50%;animation:utic-ring-spin 34s linear infinite}
+.hero-focus-ring:after{inset:27%;border-style:solid;opacity:.55;animation-direction:reverse}
+.hero-focus-ring i{position:absolute;top:50%;left:50%;width:7px;height:7px;background:#d9f8e9;border-radius:50%;box-shadow:0 0 0 9px #b5f0d32b,0 0 25px #c3ffdf;transform:translate(-50%,-50%)}
+.hero-focus-ring b{position:absolute;top:6%;right:25%;width:8px;height:8px;border-radius:50%;background:var(--gold2);box-shadow:0 0 0 6px #d39b5e36}
+.hero-slide .photo-tag{z-index:4;inset-inline-start:25px;bottom:86px;max-width:270px;padding:11px 15px;background:#07292dbd;border:1px solid #b6ead455;border-radius:var(--utic-pill-radius);backdrop-filter:blur(14px);box-shadow:0 15px 35px -24px #000}
+.hero-slide .photo-tag .tag-icon{border:1px solid #adedd25c;background:#ffffff14}
+.hero-slide .photo-tag small{font-size:8px;letter-spacing:.15em}
+.hero-slide .photo-tag strong{font-size:11px}
+.hero-slide-controls{position:absolute;z-index:8;bottom:17px;left:17px;right:17px;display:flex;align-items:center;gap:12px;padding:10px 13px;background:#062629cf;border:1px solid #d5f6e52e;backdrop-filter:blur(16px);border-radius:var(--utic-pill-radius);min-height:48px}
+.hero-slide-arrow{width:29px;height:29px;border:1px solid #ffffff40;background:#ffffff12;color:#f0faf3;display:grid;place-items:center;flex:none;transition:background .2s,transform .2s}
+.hero-slide-arrow:hover{background:#ffffff2c;transform:scale(1.07)}
+.hero-slide-arrow .icon{width:13px;height:13px}
+.hero-slide-arrow:not(.next) .icon{transform:rotate(180deg)}
+.hero-slide-dots{display:flex;align-items:center;gap:7px}
+.hero-dot{border:0;width:7px;height:7px;padding:0;background:#c6ded255;transition:width .25s,background .25s}
+.hero-dot.active{width:24px;background:#a3e5d0}
+.hero-slide-count{font-size:8px;letter-spacing:.15em;color:#e0f0e7;font-weight:900;white-space:nowrap}
+.hero-slide-count i{font-style:normal;color:#9ac9b8;margin-inline:4px}
+.hero-slide-progress{height:2px;flex:1;background:#ffffff2d;border-radius:99px;overflow:hidden}
+.hero-slide-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9ce5d1,#f0ca91);border-radius:99px}
+.hero-slide-progress i.playing{animation:utic-slide-timer 3s linear forwards}
+.hero-ref{border-radius:24px;padding:16px 19px}
+.hero-float.report{border-radius:26px;padding:18px}
+.hero-float.stamp{border-radius:999px}
+.hero-photo:before,.hero-photo:after{display:none}
+.hero-visual .hero-orbit{border-color:#a9ead32c}
+.hero-visual .hero-radar{border-color:#a7e9d34d}
+.hero-visual .scanner-beam{z-index:5}
+@keyframes utic-ring-spin{to{transform:rotate(360deg)}}
+@keyframes utic-slide-timer{from{width:0}to{width:100%}}
+/* Rounded navigation and layout surfaces. */
+.nav-group .dropdown{border-radius:24px}
+.nav-group .dropdown a{border-radius:var(--utic-pill-radius)}
+.header{border-radius:0 0 0 0}
+.hero .hero-kicker{border-radius:var(--utic-pill-radius)}
+.hero .btn{border-radius:var(--utic-pill-radius)}
+.footer-grid>div{border-radius:24px}
+.faq details{padding-inline:14px}
+.faq summary{border-radius:var(--utic-pill-radius)}
+.hero .hero-bottom{overflow:hidden}
+@media(max-width:1100px){.hero-visual{min-height:580px}.hero-photo.hero-slideshow{border-radius:38px 112px 38px 38px}}
+@media(max-width:850px){.hero-visual{min-height:560px}.hero-photo.hero-slideshow{inset-inline-start:30px;border-radius:35px 112px 35px 35px}}
+@media(max-width:560px){
+ .hero-visual{min-height:410px}
+ .hero-photo.hero-slideshow{inset:0 0 28px 18px;border-radius:29px 96px 29px 29px}
+ .hero-slide .photo-tag{bottom:68px;inset-inline-start:12px;padding:8px 10px;max-width:215px}
+ .hero-slide .photo-tag strong{font-size:9px}
+ .hero-slide-controls{left:8px;right:8px;bottom:8px;min-height:41px;padding:7px 9px;gap:8px}
+ .hero-slide-arrow{width:26px;height:26px}
+ .hero-slide-dots{gap:5px}
+ .hero-dot{width:6px;height:6px}.hero-dot.active{width:19px}
+ .hero-slide-count{font-size:7px}
+ .hero-focus-ring{width:60%}
+ .hero-ref{inset-inline-end:0;top:10px;min-width:125px;padding:10px 12px}
+ .hero-ref strong{font-size:19px}
+ .hero-float.report{width:190px;padding:12px;bottom:0}
+ .hero-float.stamp{bottom:100px;padding:9px 11px}
+ .service-card,.value-card,.knowledge-card,.highlight,.proof-cell,.process-step,.contact-form,.registration-mark,.verify,.scope-chip,.faq details{border-radius:24px}
+}
+@media(prefers-reduced-motion:reduce){.hero-slide,.hero-slide img,.hero-focus-ring:before,.hero-focus-ring:after{animation:none;transition:opacity .01ms,visibility .01ms,transform .01ms}.hero-slide-progress i.playing{animation:none;width:100%}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main" data-en="Skip to content" data-ar="تخطَّ إلى المحتوى">Skip to content</a>
@@ -222,13 +313,42 @@ html[lang=ar] .hero-annotation{letter-spacing:0}html[lang=ar] .hero-photo{border
  <div class="wrap hero-inner">
   <div class="hero-copy">
    <div class="hero-kicker"><i></i><span data-en="Independent assurance · Technical confidence" data-ar="ضمان مستقل · ثقة فنية">Independent assurance · Technical confidence</span></div>
-   <h1><span class="line" data-en="ENGINEERED" data-ar="ثقة">ENGINEERED</span><span class="line accent" data-en="FOR TRUST." data-ar="تصنعها المعايير.">FOR TRUST.</span><span class="line" data-en="PROVEN BY EVIDENCE." data-ar="ويثبتها الدليل.">PROVEN BY EVIDENCE.</span></h1>
-   <p class="hero-lead" data-en="Inspection, product certification, calibration, testing and technical assurance — delivered through competent people, clear processes and evidence-led decisions." data-ar="التفتيش وتصديق المنتجات والمعايرة والاختبارات والضمان الفني؛ بكفاءات مؤهلة وإجراءات واضحة وقرارات تستند إلى الأدلة.">Inspection, product certification, calibration, testing and technical assurance — delivered through competent people, clear processes and evidence-led decisions.</p>
+   <h1><span class="line" data-en="BEYOND" data-ar="ما وراء">BEYOND</span><span class="line accent" data-en="COMPLIANCE." data-ar="الامتثال.">COMPLIANCE.</span><span class="line" data-en="BUILT ON TRUST." data-ar="ثقة تُبنى بالدليل.">BUILT ON TRUST.</span></h1>
+   <p class="hero-lead" data-en="Independent inspection, product certification, calibration and testing — engineered around technical evidence, delivered with integrity, and designed to make every decision clearer." data-ar="خدمات مستقلة للتفتيش وتصديق المنتجات والمعايرة والاختبارات؛ تستند إلى الأدلة الفنية، وتُنفذ بنزاهة، لتمنح كل قرار وضوحاً وثقة.">Inspection, product certification, calibration, testing and technical assurance — delivered through competent people, clear processes and evidence-led decisions.</p>
    <div class="hero-actions"><a class="btn btn-primary" href="#contact"><span data-en="Discuss your requirements" data-ar="ناقش متطلباتك">Discuss your requirements</span><svg class="icon"><use href="#i-arrow"/></svg></a><a class="btn btn-glass" href="#services"><span data-en="Explore our capabilities" data-ar="اكتشف قدراتنا">Explore our capabilities</span></a></div>
    <div class="hero-assurance"><div class="assurance-item"><svg class="icon"><use href="#i-shield"/></svg><span data-en="Independent assessment" data-ar="تقييم مستقل">Independent assessment</span></div><div class="assurance-item"><svg class="icon"><use href="#i-check"/></svg><span data-en="Evidence-led reports" data-ar="تقارير قائمة على الأدلة">Evidence-led reports</span></div><div class="assurance-item"><svg class="icon"><use href="#i-scale"/></svg><span data-en="Defined scope" data-ar="نطاق محدد">Defined scope</span></div></div>
   </div>
-  <div class="hero-visual" aria-label="UTIC technical inspection visual">
-   <div class="hero-photo"><img src="https://utic-sa.com/wp-content/uploads/2026/06/Gemini_Generated_Image_vbm8u9vbm8u9vbm8.png" alt="Technical inspection and industrial equipment" fetchpriority="high"><div class="photo-tag"><span class="tag-icon"><svg class="icon"><use href="#i-inspect"/></svg></span><span><small data-en="On site · On standard" data-ar="في الموقع · وفق المعيار">On site · On standard</small><strong data-en="Technical inspection" data-ar="التفتيش الفني">Technical inspection</strong></span></div></div>
+  <div class="hero-visual" aria-label="UTIC technical inspection image gallery">
+   <div class="hero-photo hero-slideshow" id="heroSlideshow">
+    <div class="hero-slides" id="heroSlides">
+     <figure class="hero-slide is-active" data-slide="0" aria-hidden="false">
+      <img src="https://utic-sa.com/wp-content/uploads/2026/06/Gemini_Generated_Image_vbm8u9vbm8u9vbm8.png" alt="Industrial inspection scene and technical equipment" data-alt-en="Industrial inspection scene and technical equipment" data-alt-ar="مشهد تفتيش صناعي ومعدات فنية" fetchpriority="high" decoding="async">
+      <figcaption class="photo-tag"><span class="tag-icon"><svg class="icon"><use href="#i-inspect"/></svg></span><span><small data-en="01 / Field inspection" data-ar="01 / التفتيش الميداني">01 / Field inspection</small><strong data-en="Precision on every site" data-ar="دقة في كل موقع">Precision on every site</strong></span></figcaption>
+     </figure>
+     <figure class="hero-slide" data-slide="1" aria-hidden="true">
+      <img src="https://utic-sa.com/wp-content/uploads/2026/06/Gemini_Generated_Image_btb1o8btb1o8btb1.png" alt="Technical quality assessment and industrial systems" data-alt-en="Technical quality assessment and industrial systems" data-alt-ar="تقييم الجودة الفنية والأنظمة الصناعية" loading="eager" decoding="async">
+      <figcaption class="photo-tag"><span class="tag-icon"><svg class="icon"><use href="#i-shield"/></svg></span><span><small data-en="02 / Quality assurance" data-ar="02 / ضمان الجودة">02 / Quality assurance</small><strong data-en="Confidence by design" data-ar="ثقة تصنعها المنهجية">Confidence by design</strong></span></figcaption>
+     </figure>
+     <figure class="hero-slide" data-slide="2" aria-hidden="true">
+      <img src="https://utic-sa.com/wp-content/uploads/2026/06/Gemini_Generated_Image_s9spiqs9spiqs9sp.png" alt="Laboratory and measurement testing environment" data-alt-en="Laboratory and measurement testing environment" data-alt-ar="بيئة مختبرية لاختبارات القياس والفحص" loading="eager" decoding="async">
+      <figcaption class="photo-tag"><span class="tag-icon"><svg class="icon"><use href="#i-calibrate"/></svg></span><span><small data-en="03 / Testing & calibration" data-ar="03 / الاختبار والمعايرة">03 / Testing & calibration</small><strong data-en="Evidence you can trust" data-ar="أدلة يمكنك الوثوق بها">Evidence you can trust</strong></span></figcaption>
+     </figure>
+    </div>
+    <div class="hero-image-shade"></div>
+    <div class="hero-image-grid"></div>
+    <div class="hero-focus-ring"><i></i><b></b></div>
+    <div class="hero-slide-controls" aria-label="Hero image controls">
+     <button class="hero-slide-arrow" id="heroPrev" type="button" aria-label="Previous image"><svg class="icon"><use href="#i-arrow"/></svg></button>
+     <div class="hero-slide-dots" role="group" aria-label="Choose hero image">
+      <button type="button" class="hero-dot active" data-slide-to="0" aria-label="Show image 1" aria-pressed="true"></button>
+      <button type="button" class="hero-dot" data-slide-to="1" aria-label="Show image 2" aria-pressed="false"></button>
+      <button type="button" class="hero-dot" data-slide-to="2" aria-label="Show image 3" aria-pressed="false"></button>
+     </div>
+     <span class="hero-slide-count" id="heroSlideCount">01 <i>/</i> 03</span>
+     <span class="hero-slide-progress"><i id="heroSlideProgress"></i></span>
+     <button class="hero-slide-arrow next" id="heroNext" type="button" aria-label="Next image"><svg class="icon"><use href="#i-arrow"/></svg></button>
+    </div>
+   </div>
    <div class="hero-orbit"><span class="orbit-node"></span></div><div class="hero-radar"></div><div class="scanner-beam"></div>
    <div class="hero-annotation" data-en="PRECISION / INTEGRITY / CONFIDENCE" data-ar="الدقة / النزاهة / الثقة">PRECISION / INTEGRITY / CONFIDENCE</div>
    <div class="hero-ref"><span class="micro" data-en="SASO directory reference" data-ar="مرجع سجل المواصفات السعودية">SASO directory reference</span><strong>INSP 0131</strong><small data-en="Published inspection listing" data-ar="قيد تفتيش منشور">Published inspection listing</small></div>
@@ -379,6 +499,7 @@ function getLang(){return doc.lang==="ar"?"ar":"en"}
 function applyLang(lang){
  lang=lang==="ar"?"ar":"en";doc.lang=lang;doc.dir=lang==="ar"?"rtl":"ltr";
  document.querySelectorAll("[data-en][data-ar]").forEach(function(el){el.textContent=el.getAttribute("data-"+lang)});
+ document.querySelectorAll("[data-alt-en][data-alt-ar]").forEach(function(el){el.setAttribute("alt",el.getAttribute("data-alt-"+lang))});
  document.title=messages[lang].title;
  var description=document.querySelector('meta[name="description"]');if(description)description.content=messages[lang].description;
  var og=document.querySelector('meta[property="og:title"]');if(og)og.content=messages[lang].title;
@@ -422,6 +543,34 @@ document.getElementById("verifyForm").addEventListener("submit",function(e){
  window.location.href="mailto:quality@utic-sa.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
 });
 document.getElementById("year").textContent=new Date().getFullYear();
+
+var heroRoot=document.getElementById("heroSlideshow");
+if(heroRoot){
+ var heroSlides=Array.prototype.slice.call(heroRoot.querySelectorAll(".hero-slide"));
+ var heroDots=Array.prototype.slice.call(heroRoot.querySelectorAll(".hero-dot"));
+ var heroCounter=document.getElementById("heroSlideCount");
+ var heroProgress=document.getElementById("heroSlideProgress");
+ var heroIndex=0,heroTimer=null,heroDelay=3000;
+ function showHeroSlide(next){
+  heroIndex=(next+heroSlides.length)%heroSlides.length;
+  heroSlides.forEach(function(slide,i){var active=i===heroIndex;slide.classList.toggle("is-active",active);slide.setAttribute("aria-hidden",String(!active))});
+  heroDots.forEach(function(dot,i){var active=i===heroIndex;dot.classList.toggle("active",active);dot.setAttribute("aria-pressed",String(active))});
+  heroCounter.innerHTML=("0"+(heroIndex+1)).slice(-2)+' <i>/</i> 03';
+  if(heroProgress){heroProgress.classList.remove("playing");void heroProgress.offsetWidth;heroProgress.classList.add("playing")}
+ }
+ function startHeroTimer(){if(heroTimer)clearInterval(heroTimer);heroTimer=setInterval(function(){showHeroSlide(heroIndex+1)},heroDelay)}
+ heroDots.forEach(function(dot){dot.addEventListener("click",function(){showHeroSlide(Number(dot.getAttribute("data-slide-to"))||0);startHeroTimer()})});
+ var prevHero=document.getElementById("heroPrev"),nextHero=document.getElementById("heroNext");
+ if(prevHero)prevHero.addEventListener("click",function(){showHeroSlide(heroIndex-1);startHeroTimer()});
+ if(nextHero)nextHero.addEventListener("click",function(){showHeroSlide(heroIndex+1);startHeroTimer()});
+ heroRoot.addEventListener("mouseenter",function(){if(heroTimer){clearInterval(heroTimer);heroTimer=null}});
+ heroRoot.addEventListener("mouseleave",function(){if(!heroTimer)startHeroTimer()});
+ heroRoot.addEventListener("focusin",function(){if(heroTimer){clearInterval(heroTimer);heroTimer=null}});
+ heroRoot.addEventListener("focusout",function(){if(!heroRoot.contains(document.activeElement)&&!heroTimer)startHeroTimer()});
+ document.addEventListener("visibilitychange",function(){if(document.hidden){if(heroTimer){clearInterval(heroTimer);heroTimer=null}}else if(!heroTimer)startHeroTimer()});
+ showHeroSlide(0);startHeroTimer();
+}
+
 applyLang(getLang());updateTheme();
 })();
 </script>
