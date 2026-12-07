@@ -2324,6 +2324,72 @@ html[dir=rtl] #process .process-step:after{transform-origin:right}
 @media(max-width:390px){#client-journey .utic-journey{grid-template-columns:1fr}#client-journey .utic-journey-step{min-height:0;padding:0 17px 19px}#client-journey .utic-journey-step p{max-width:38ch}#process .process-grid{grid-template-columns:1fr}#process .process-step{min-height:0;padding:0 17px 21px}}
 @media(prefers-reduced-motion:reduce){#about:before,#client-journey .utic-journey-step{animation:none}#about .about-main,#about .highlight,#client-journey .utic-journey-step,#client-journey .utic-journey-number,#process .process-step,#process .step-no,#process .process-step:after{transition:none;transform:none}#client-journey .utic-journey-step:after{display:none}}
 </style>
+
+<style id="utic-card-heading-inline">
+/* Keep each card's visual marker and heading together on one flexible row. */
+#services .service-card,
+#process .process-step,
+#client-journey .utic-journey-step,
+#about .highlight{
+ display:grid;
+ grid-template-columns:auto minmax(0,1fr);
+ align-content:start;
+ align-items:center;
+ column-gap:14px;
+}
+#services .service-card .service-icon,
+#process .process-step .step-no,
+#client-journey .utic-journey-step .utic-journey-number,
+#about .highlight b{
+ grid-column:1;
+ grid-row:1;
+ justify-self:start;
+ align-self:center;
+ margin:0;
+}
+#services .service-card h3,
+#process .process-step h3,
+#client-journey .utic-journey-step h3,
+#about .highlight span{
+ grid-column:2;
+ grid-row:1;
+ min-width:0;
+ align-self:center;
+ margin:0;
+ text-wrap:pretty;
+}
+#services .service-card p,
+#services .service-card .service-tags,
+#services .service-card .card-link,
+#process .process-step p,
+#client-journey .utic-journey-step p{
+ grid-column:1 / -1;
+ min-width:0;
+}
+#services .service-card p,
+#process .process-step p,
+#client-journey .utic-journey-step p{margin-top:15px}
+#services .service-card .service-tags{margin-top:15px}
+#services .service-card .card-link{margin-top:18px}
+#process .process-step h3:after,
+#client-journey .utic-journey-step h3:after{margin-top:9px}
+#about .highlight{grid-template-columns:48px minmax(0,1fr);min-height:92px;justify-content:stretch;padding:17px}
+#about .highlight b{font-size:30px;min-width:0}
+#about .highlight span{font-size:11px;line-height:1.8}
+@media(max-width:650px){
+ #services .service-card{grid-template-columns:48px minmax(0,1fr);padding:21px 18px}
+ #services .service-card .service-icon{width:46px;height:46px}
+ #process .process-step{grid-template-columns:52px minmax(0,1fr);padding:17px 15px 19px}
+ #process .process-step .step-no{width:52px;height:52px;border-radius:14px}
+ #client-journey .utic-journey-step{grid-template-columns:48px minmax(0,1fr);padding:17px 14px 18px}
+ #client-journey .utic-journey-step .utic-journey-number{width:48px;height:48px;margin:0}
+ #about .highlight{grid-template-columns:44px minmax(0,1fr);padding:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ #services .service-card,#process .process-step,#client-journey .utic-journey-step,#about .highlight{transition:none}
+}
+</style>
+
 </head>
 <body>
 <a class="skip" href="#main" data-en="Skip to content" data-ar="تخطَّ إلى المحتوى">Skip to content</a>
