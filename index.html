@@ -2208,6 +2208,13 @@ html[data-theme="dark"] :is(
 }
 </style>
 
+<style id="utic-hide-desktop-menu-toggle">
+/* The hamburger control is reserved for tablet and mobile navigation. */
+@media(min-width:851px){
+ .header .menu-btn{display:none}
+}
+</style>
+
 </head>
 <body>
 <a class="skip" href="#main" data-en="Skip to content" data-ar="تخطَّ إلى المحتوى">Skip to content</a>
