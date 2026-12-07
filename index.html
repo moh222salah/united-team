@@ -2133,6 +2133,81 @@ html:not([data-theme="dark"]) .header.scrolled #langToggle{
 }
 </style>
 
+
+<style id="utic-mobile-header-and-daylight-card-refinement">
+/* Mobile header: reduce the bar height by approximately 25% while preserving touch usability. */
+@media(max-width:850px){
+ .header-inner{height:55px;min-height:55px;gap:14px}
+ .brand{min-width:0;gap:9px}
+ .brand-symbol{width:37px;height:37px}
+ .header-cta{gap:7px}
+ .header-control,.menu-btn{width:35px;height:35px;min-width:35px;border-radius:11px}
+ .header-control .icon,.menu-btn .icon{width:16px;height:16px}
+ .header #langToggle{width:35px;height:35px;min-width:35px}
+ .header #langToggle .icon{width:18px;height:18px}
+}
+@media(max-width:560px){
+ .header-inner{height:50px;min-height:50px;gap:10px}
+ .brand{gap:7px}
+ .brand-symbol{width:33px;height:33px}
+ .brand-name strong{font-size:12px;letter-spacing:.12em}
+ .brand-name small{font-size:6px;max-width:132px;margin-top:3px}
+ html[lang=ar] .brand-name strong{font-size:11px}
+ html[lang=ar] .brand-name small{font-size:7px}
+ .header-cta{gap:6px}
+ .header-control,.menu-btn{width:32px;height:32px;min-width:32px;border-radius:10px}
+ .header-control .icon,.menu-btn .icon{width:15px;height:15px}
+ .header #langToggle{width:32px;height:32px;min-width:32px}
+ .header #langToggle .icon{width:17px;height:17px}
+}
+@media(max-width:370px){
+ .header-inner{gap:7px}
+ .brand-symbol{width:30px;height:30px}
+ .brand-name strong{font-size:11px}
+ .header-control,.menu-btn,.header #langToggle{width:30px;height:30px;min-width:30px}
+}
+
+/* Daylight cards: visible, consistent borders and restrained depth across all content sections. */
+html:not([data-theme="dark"]) :is(
+ .service-card,.industry-card,.value-card,.knowledge-card,.process-step,
+ .highlight,.registration-mark,.scope-chip,.verify,.contact-form,
+ .faq details,.utic-matrix-card,.industry-row,.capability-card,
+ .about-highlights,.proof-cell
+){
+ border:1px solid #c7d9ce;
+ box-shadow:0 12px 30px -25px rgba(20,76,60,.34),inset 0 1px 0 rgba(255,255,255,.82);
+}
+html:not([data-theme="dark"]) :is(
+ .service-card,.industry-card,.value-card,.knowledge-card,.process-step,
+ .highlight,.registration-mark,.scope-chip,.verify,.contact-form,
+ .faq details,.utic-matrix-card,.industry-row,.capability-card,
+ .about-highlights,.proof-cell
+):hover{
+ border-color:#91bba5;
+ box-shadow:0 19px 38px -28px rgba(18,91,69,.3),inset 0 1px 0 rgba(255,255,255,.9);
+}
+html:not([data-theme="dark"]) .values .value-card{border-color:#bfd7ca;border-top:3px solid #16816f}
+html:not([data-theme="dark"]) .values .value-card:hover{border-color:#91bba5;border-top-color:#d4a36b}
+html:not([data-theme="dark"]) .knowledge-card{border-color:#c4d9cc}
+html:not([data-theme="dark"]) .process-step{border-color:#c5d9cd}
+html:not([data-theme="dark"]) .industry-card{border-color:#c5d9cd}
+html:not([data-theme="dark"]) .contact-form{border-color:rgba(166,218,194,.34)}
+html[data-theme="dark"] :is(
+ .service-card,.industry-card,.value-card,.knowledge-card,.process-step,
+ .highlight,.registration-mark,.scope-chip,.verify,.contact-form,
+ .faq details,.utic-matrix-card,.industry-row,.capability-card,
+ .about-highlights,.proof-cell
+){border-color:var(--line)}
+@media(prefers-reduced-motion:reduce){
+ html:not([data-theme="dark"]) :is(
+  .service-card,.industry-card,.value-card,.knowledge-card,.process-step,
+  .highlight,.registration-mark,.scope-chip,.verify,.contact-form,
+  .faq details,.utic-matrix-card,.industry-row,.capability-card,
+  .about-highlights,.proof-cell
+){transition:none}
+}
+</style>
+
 </head>
 <body>
 <a class="skip" href="#main" data-en="Skip to content" data-ar="تخطَّ إلى المحتوى">Skip to content</a>
