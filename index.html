@@ -486,6 +486,94 @@ html[lang="ar"] .hero h1{
  .hero-slide-progress i.playing{animation:none;width:100%}
 }
 
+
+/* FINAL ABOVE-THE-FOLD COMPOSITION — compact chrome + complete hero + service ribbon. */
+.topbar-inner{min-height:30px}
+.topbar{font-size:9px}
+.header-inner{height:64px}
+.brand-symbol{width:39px;height:39px}
+.brand{gap:9px}
+.brand-name strong{font-size:14px}
+.brand-name small{font-size:7px;margin-top:3px}
+.header-cta .btn{min-height:37px;padding:0 14px;font-size:9px}
+.control.theme-icon-only{width:32px;height:32px;min-width:32px;padding:0;border-radius:50%;gap:0}
+.control.theme-icon-only .icon{width:16px;height:16px}
+.theme-icon-only span{display:none!important}
+.hero.hero-fullscreen{
+ height:clamp(540px,calc(100svh - 132px),780px);
+ min-height:clamp(540px,calc(100svh - 132px),780px)
+}
+.hero.hero-fullscreen .hero-inner{
+ min-height:0;height:100%;padding-block:clamp(66px,8vh,100px) 112px;
+ align-items:center
+}
+.hero.hero-fullscreen .hero-copy{width:min(820px,76vw);max-width:820px}
+.hero.hero-fullscreen .hero h1{font-size:clamp(58px,6.8vw,96px);line-height:.94}
+.hero.hero-fullscreen .hero-lead{max-width:620px;font-size:clamp(13px,1.1vw,15px);line-height:1.8;margin-top:20px}
+.hero.hero-fullscreen .hero-kicker{margin-bottom:20px}
+.hero.hero-fullscreen .hero-actions{margin-top:23px}
+.hero.hero-fullscreen .hero-assurance{margin-top:22px;padding-top:16px}
+.hero.hero-fullscreen .hero-slide-controls{bottom:54px;min-height:44px;padding:7px 12px}
+.hero.hero-fullscreen .hero-bottom-inner{min-height:42px}
+.hero.hero-fullscreen .hero-scroll{bottom:17px}
+.hero-fullscreen .hero-slide-count{font-size:8px}
+.hero-fullscreen .hero-slide-progress{height:2px}
+.hero-fullscreen .hero-image-shade{
+ background:
+  linear-gradient(90deg,rgba(2,17,21,.91) 0%,rgba(3,22,26,.76) 30%,rgba(4,25,29,.34) 62%,rgba(4,25,29,.08) 100%),
+  linear-gradient(180deg,rgba(3,18,21,.22) 0%,transparent 24%,transparent 65%,rgba(3,19,22,.58) 100%)
+}
+html[dir="rtl"] .hero-fullscreen .hero-image-shade{
+ background:
+  linear-gradient(270deg,rgba(2,17,21,.91) 0%,rgba(3,22,26,.76) 30%,rgba(4,25,29,.34) 62%,rgba(4,25,29,.08) 100%),
+  linear-gradient(180deg,rgba(3,18,21,.22) 0%,transparent 24%,transparent 65%,rgba(3,19,22,.58) 100%)
+}
+/* The image canvas remains purely visual: no captions or baked-in overlay labels. */
+.hero-fullbleed .hero-scene-caption,.hero-fullbleed .hero-ambient-label{display:none!important}
+.ribbon-content{padding-block:9px;font-size:8px;gap:19px}
+.ribbon{min-height:34px}
+html[lang="ar"] .ribbon-content{font-size:9px}
+@media(max-width:1100px){
+ .header-inner{gap:14px}
+ .nav{gap:clamp(9px,1.2vw,16px);font-size:9px}
+ .hero.hero-fullscreen .hero-copy{width:min(780px,83vw)}
+}
+@media(max-width:850px){
+ .topbar-inner{min-height:28px}
+ .header-inner{height:60px}
+ .brand-symbol{width:36px;height:36px}
+ .hero.hero-fullscreen{height:auto;min-height:clamp(630px,calc(100svh - 122px),760px)}
+ .hero.hero-fullscreen .hero-inner{height:auto;min-height:inherit;padding-block:78px 132px}
+ .hero.hero-fullscreen .hero-copy{width:100%;max-width:760px}
+ .hero.hero-fullscreen .hero h1{font-size:clamp(52px,9vw,76px)}
+ .hero.hero-fullscreen .hero-slide-controls{bottom:58px}
+ .hero.hero-fullscreen .hero-bottom-inner{min-height:38px}
+ .ribbon-content{padding-block:8px}
+}
+@media(max-width:560px){
+ .topbar-inner{min-height:27px}
+ .header-inner{height:56px}
+ .brand-symbol{width:33px;height:33px}
+ .brand-name strong{font-size:12px}
+ .brand-name small{font-size:6px}
+ .control.theme-icon-only{width:29px;height:29px;min-width:29px}
+ .control.theme-icon-only .icon{width:15px;height:15px}
+ .hero.hero-fullscreen{height:auto;min-height:clamp(650px,calc(100svh - 115px),740px)}
+ .hero.hero-fullscreen .hero-inner{min-height:inherit;padding-block:70px 130px}
+ .hero.hero-fullscreen .hero h1{font-size:clamp(45px,12vw,62px);line-height:1}
+ html[lang="ar"] .hero.hero-fullscreen .hero h1{font-size:clamp(39px,10vw,52px);line-height:1.45}
+ .hero.hero-fullscreen .hero-lead{font-size:11px;line-height:1.85;margin-top:17px}
+ .hero.hero-fullscreen .hero-actions{margin-top:18px}
+ .hero.hero-fullscreen .hero-assurance{margin-top:18px;padding-top:13px}
+ .hero.hero-fullscreen .hero-slide-controls{bottom:56px;min-height:40px;padding:6px 9px}
+ .hero.hero-fullscreen .hero-bottom-inner{min-height:34px;font-size:6px}
+ .ribbon-content{padding-block:7px;font-size:7px;gap:14px}
+ html[lang="ar"] .ribbon-content{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ .ribbon-track{animation:none}
+}
+
 </style>
 </head>
 <body>
@@ -518,7 +606,7 @@ html[lang="ar"] .hero h1{
 <div class="topbar">
  <div class="wrap topbar-inner">
   <div class="topbar-left"><span class="live-dot" data-en="Independent technical assurance" data-ar="ضمان فني مستقل">Independent technical assurance</span><span data-en="Saudi Arabia · Regional services" data-ar="المملكة العربية السعودية · خدمات إقليمية">Saudi Arabia · Regional services</span></div>
-  <div class="topbar-right"><a href="mailto:quality@utic-sa.com">quality@utic-sa.com</a><div class="top-actions"><button class="control" id="langToggle" type="button" aria-label="Switch language">عربي</button><button class="control" id="themeToggle" type="button" aria-label="Switch theme"><svg class="icon"><use href="#i-moon"/></svg><span data-en="Night" data-ar="ليلي">Night</span></button></div></div>
+  <div class="topbar-right"><a href="mailto:quality@utic-sa.com">quality@utic-sa.com</a><div class="top-actions"><button class="control" id="langToggle" type="button" aria-label="Switch language">عربي</button><button class="control theme-icon-only" id="themeToggle" type="button" aria-label="Switch theme" title="Switch theme"><svg class="icon"><use href="#i-moon"/></svg></button></div></div>
  </div>
 </div>
 
@@ -550,15 +638,15 @@ html[lang="ar"] .hero h1{
   <div class="hero-slides" id="heroSlides">
    <figure class="hero-slide is-active" data-slide="0" data-scene="inspection" aria-hidden="false">
     <img src="https://utic-sa.com/wp-content/uploads/2026/06/Gemini_Generated_Image_vbm8u9vbm8u9vbm8.png" alt="Industrial inspection scene and technical equipment" data-alt-en="Industrial inspection scene and technical equipment" data-alt-ar="مشهد تفتيش صناعي ومعدات فنية" fetchpriority="high" decoding="async">
-    <figcaption class="hero-scene-caption"><span class="scene-number">01</span><span><small data-en="FIELD INSPECTION" data-ar="التفتيش الميداني">FIELD INSPECTION</small><strong data-en="Precision on every site" data-ar="دقة في كل موقع">Precision on every site</strong></span></figcaption>
+    
    </figure>
    <figure class="hero-slide" data-slide="1" data-scene="assurance" aria-hidden="true">
     <img src="https://utic-sa.com/wp-content/uploads/2026/06/Gemini_Generated_Image_btb1o8btb1o8btb1.png" alt="Technical quality assessment and industrial systems" data-alt-en="Technical quality assessment and industrial systems" data-alt-ar="تقييم الجودة الفنية والأنظمة الصناعية" loading="eager" decoding="async">
-    <figcaption class="hero-scene-caption"><span class="scene-number">02</span><span><small data-en="QUALITY ASSURANCE" data-ar="ضمان الجودة">QUALITY ASSURANCE</small><strong data-en="Confidence by design" data-ar="ثقة تصنعها المنهجية">Confidence by design</strong></span></figcaption>
+    
    </figure>
    <figure class="hero-slide" data-slide="2" data-scene="laboratory" aria-hidden="true">
     <img src="https://utic-sa.com/wp-content/uploads/2026/06/Gemini_Generated_Image_s9spiqs9spiqs9sp.png" alt="Laboratory and measurement testing environment" data-alt-en="Laboratory and measurement testing environment" data-alt-ar="بيئة مختبرية لاختبارات القياس والفحص" loading="eager" decoding="async">
-    <figcaption class="hero-scene-caption"><span class="scene-number">03</span><span><small data-en="TESTING & CALIBRATION" data-ar="الاختبار والمعايرة">TESTING & CALIBRATION</small><strong data-en="Evidence you can trust" data-ar="أدلة يمكنك الوثوق بها">Evidence you can trust</strong></span></figcaption>
+    
    </figure>
   </div>
   <div class="hero-image-shade"></div>
@@ -566,7 +654,6 @@ html[lang="ar"] .hero h1{
   <div class="hero-focus-ring"><i></i><b></b></div>
   <div class="hero-fullscreen-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="hero-scanline" aria-hidden="true"></div>
-  <div class="hero-ambient-label"><span class="ambient-dot"></span><span data-en="INSPECTION / CERTIFICATION / TESTING" data-ar="التفتيش / التصديق / الاختبارات">INSPECTION / CERTIFICATION / TESTING</span></div>
   <div class="hero-slide-controls" aria-label="Hero image controls">
    <button class="hero-slide-arrow" id="heroPrev" type="button" aria-label="Previous image"><svg class="icon"><use href="#i-arrow"/></svg></button>
    <div class="hero-slide-dots" role="group" aria-label="Choose hero image">
@@ -740,8 +827,8 @@ function applyLang(lang){
  try{localStorage.setItem("utic-lang",lang)}catch(e){}
 }
 function updateTheme(){
- var lang=getLang(),dark=doc.dataset.theme==="dark",label=dark?messages[lang].day:messages[lang].night;
- themeBtn.innerHTML=(dark?'<svg class="icon"><use href="#i-sun"></use></svg>':'<svg class="icon"><use href="#i-moon"></use></svg>')+'<span>'+label+'</span>';
+ var lang=getLang(),dark=doc.dataset.theme==="dark";
+ themeBtn.innerHTML=dark?'<svg class="icon"><use href="#i-sun"></use></svg>':'<svg class="icon"><use href="#i-moon"></use></svg>';
  themeBtn.setAttribute("aria-label",dark?messages[lang].dayLabel:messages[lang].nightLabel);themeBtn.setAttribute("aria-pressed",String(dark));
 }
 function applyTheme(t){doc.dataset.theme=t==="dark"?"dark":"light";try{localStorage.setItem("utic-theme",doc.dataset.theme)}catch(e){}updateTheme()}
