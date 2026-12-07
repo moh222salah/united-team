@@ -2032,6 +2032,70 @@ html[dir="rtl"] .footer li a:hover,html[dir="rtl"] .footer-contact a:hover{trans
 }
 </style>
 
+
+<style id="utic-daylight-header-icons">
+/* Daylight header: make language and appearance controls distinct, crisp and readable */
+html:not([data-theme="dark"]) .header .header-control,
+html:not([data-theme="dark"]) .header .menu-btn{
+  border:1px solid #cbded2;
+  background:linear-gradient(155deg,#ffffff 0%,#edf5ef 100%);
+  color:#176557;
+  box-shadow:0 3px 10px rgba(25,76,61,.08),inset 0 1px 0 #fff;
+}
+html:not([data-theme="dark"]) .header .header-control .icon,
+html:not([data-theme="dark"]) .header .menu-btn .icon{
+  color:currentColor;stroke:currentColor;opacity:1;
+  width:18px;height:18px;filter:none;
+}
+html:not([data-theme="dark"]) .header #langToggle{
+  min-width:76px;padding-inline:13px;gap:8px;
+  border-color:#d8c29e;
+  background:linear-gradient(155deg,#fffdf8 0%,#f8f0e2 100%);
+  color:#805c2e;
+}
+html:not([data-theme="dark"]) .header #langToggle span{
+  color:#805c2e;font-size:11px;font-weight:900;letter-spacing:0;
+}
+html:not([data-theme="dark"]) .header #themeToggle{
+  width:43px;height:43px;min-width:43px;padding:0;
+  border-color:#bcd9ca;
+  background:linear-gradient(155deg,#f8fffb 0%,#e4f2e9 100%);
+  color:#176b59;
+}
+html:not([data-theme="dark"]) .header #themeToggle .icon{
+  width:19px;height:19px;stroke-width:2.1;
+}
+html:not([data-theme="dark"]) .header .header-control:hover,
+html:not([data-theme="dark"]) .header .menu-btn:hover{
+  border-color:#78b99d;background:linear-gradient(155deg,#f5fff9,#dcefe3);
+  color:#0c6554;transform:translateY(-1px);
+  box-shadow:0 7px 16px rgba(25,99,72,.13),inset 0 1px 0 #fff;
+}
+html:not([data-theme="dark"]) .header #langToggle:hover{
+  border-color:#c59b60;background:linear-gradient(155deg,#fffaf0,#f3e5cc);color:#704b20;
+}
+html:not([data-theme="dark"]) .header #langToggle:hover span{color:#704b20}
+html:not([data-theme="dark"]) .header .header-control:focus-visible,
+html:not([data-theme="dark"]) .header .menu-btn:focus-visible{
+  outline:2px solid #b98b50;outline-offset:3px;
+}
+html:not([data-theme="dark"]) .header.scrolled #langToggle{
+  border-color:#d8c29e;background:linear-gradient(155deg,#fffdf8,#f8f0e2);color:#805c2e;
+}
+html:not([data-theme="dark"]) .header.scrolled #themeToggle{
+  border-color:#bcd9ca;background:linear-gradient(155deg,#f8fffb,#e4f2e9);color:#176b59;
+}
+@media(max-width:850px){
+  html:not([data-theme="dark"]) .header #langToggle{min-width:58px;padding-inline:9px;gap:6px}
+  html:not([data-theme="dark"]) .header #themeToggle{width:39px;height:39px;min-width:39px}
+  html:not([data-theme="dark"]) .header .header-control .icon{width:16px;height:16px}
+}
+@media(max-width:420px){
+  html:not([data-theme="dark"]) .header #langToggle{min-width:51px;padding-inline:7px}
+  html:not([data-theme="dark"]) .header #themeToggle{width:35px;height:35px;min-width:35px}
+}
+</style>
+
 </head>
 <body>
 <a class="skip" href="#main" data-en="Skip to content" data-ar="تخطَّ إلى المحتوى">Skip to content</a>
