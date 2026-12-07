@@ -249,6 +249,35 @@ html{scroll-behavior:smooth}
  .service-card,.value-card,.knowledge-card,.highlight,.proof-cell,.process-step,.contact-form,.registration-mark,.verify,.scope-chip,.faq details{border-radius:24px}
 }
 @media(prefers-reduced-motion:reduce){.hero-slide,.hero-slide img,.hero-focus-ring:before,.hero-focus-ring:after{animation:none;transition:opacity .01ms,visibility .01ms,transform .01ms}.hero-slide-progress i.playing{animation:none;width:100%}}
+/* Cinematic hero polish: distinct directional motion for each of the three UTIC scenes. */
+.hero-photo.hero-slideshow{
+ border:1px solid #a9ead35c;
+ box-shadow:0 35px 90px -52px #000,0 0 0 1px #c4f7e516,0 0 68px -38px #64d9b655,inset 0 0 0 1px #e4fff012
+}
+.hero-slide img{
+ transform:scale(1) translate3d(0,0,0);
+ transition:transform 3200ms cubic-bezier(.16,.72,.22,1);
+ will-change:transform
+}
+.hero-slide.is-active img{transform:scale(1.115) translate3d(var(--hero-pan-x,0),var(--hero-pan-y,0),0)}
+.hero-slide[data-scene="inspection"]{--hero-pan-x:-1.2%;--hero-pan-y:.35%}
+.hero-slide[data-scene="assurance"]{--hero-pan-x:1.25%;--hero-pan-y:-.45%}
+.hero-slide[data-scene="laboratory"]{--hero-pan-x:-.35%;--hero-pan-y:-1.1%}
+.hero-image-grid{opacity:.34;overflow:hidden}
+.hero-image-grid:after{
+ content:"";position:absolute;inset:-30% -45%;pointer-events:none;
+ background:linear-gradient(112deg,transparent 43%,#d4fff010 48%,#eafff52b 50%,#d4fff00c 52%,transparent 57%);
+ transform:translateX(-35%);animation:utic-hero-light-sweep 8s cubic-bezier(.4,0,.2,1) infinite
+}
+.hero-focus-ring i{animation:utic-focus-pulse 2.8s ease-in-out infinite}
+.hero-focus-ring b{animation:utic-node-pulse 3s ease-in-out infinite}
+@keyframes utic-hero-light-sweep{0%,18%{transform:translateX(-48%);opacity:0}28%{opacity:1}72%{opacity:.72}88%,100%{transform:translateX(48%);opacity:0}}
+@keyframes utic-focus-pulse{0%,100%{box-shadow:0 0 0 7px #b5f0d31c,0 0 18px #c3ffdf88}50%{box-shadow:0 0 0 13px #b5f0d32e,0 0 34px #c3ffdf}}
+@keyframes utic-node-pulse{0%,100%{box-shadow:0 0 0 5px #d39b5e25}50%{box-shadow:0 0 0 10px #d39b5e3d}}
+@media(prefers-reduced-motion:reduce){
+ .hero-image-grid:after,.hero-focus-ring i,.hero-focus-ring b{animation:none}
+ .hero-slide img{will-change:auto}
+}
 </style>
 </head>
 <body>
@@ -319,17 +348,17 @@ html{scroll-behavior:smooth}
    <div class="hero-assurance"><div class="assurance-item"><svg class="icon"><use href="#i-shield"/></svg><span data-en="Independent assessment" data-ar="تقييم مستقل">Independent assessment</span></div><div class="assurance-item"><svg class="icon"><use href="#i-check"/></svg><span data-en="Evidence-led reports" data-ar="تقارير قائمة على الأدلة">Evidence-led reports</span></div><div class="assurance-item"><svg class="icon"><use href="#i-scale"/></svg><span data-en="Defined scope" data-ar="نطاق محدد">Defined scope</span></div></div>
   </div>
   <div class="hero-visual" aria-label="UTIC technical inspection image gallery">
-   <div class="hero-photo hero-slideshow" id="heroSlideshow">
+   <div class="hero-photo hero-slideshow" id="heroSlideshow" role="region" aria-roledescription="carousel" aria-label="UTIC visual highlights">
     <div class="hero-slides" id="heroSlides">
-     <figure class="hero-slide is-active" data-slide="0" aria-hidden="false">
+     <figure class="hero-slide is-active" data-slide="0" data-scene="inspection" aria-hidden="false">
       <img src="https://utic-sa.com/wp-content/uploads/2026/06/Gemini_Generated_Image_vbm8u9vbm8u9vbm8.png" alt="Industrial inspection scene and technical equipment" data-alt-en="Industrial inspection scene and technical equipment" data-alt-ar="مشهد تفتيش صناعي ومعدات فنية" fetchpriority="high" decoding="async">
       <figcaption class="photo-tag"><span class="tag-icon"><svg class="icon"><use href="#i-inspect"/></svg></span><span><small data-en="01 / Field inspection" data-ar="01 / التفتيش الميداني">01 / Field inspection</small><strong data-en="Precision on every site" data-ar="دقة في كل موقع">Precision on every site</strong></span></figcaption>
      </figure>
-     <figure class="hero-slide" data-slide="1" aria-hidden="true">
+     <figure class="hero-slide" data-slide="1" data-scene="assurance" aria-hidden="true">
       <img src="https://utic-sa.com/wp-content/uploads/2026/06/Gemini_Generated_Image_btb1o8btb1o8btb1.png" alt="Technical quality assessment and industrial systems" data-alt-en="Technical quality assessment and industrial systems" data-alt-ar="تقييم الجودة الفنية والأنظمة الصناعية" loading="eager" decoding="async">
       <figcaption class="photo-tag"><span class="tag-icon"><svg class="icon"><use href="#i-shield"/></svg></span><span><small data-en="02 / Quality assurance" data-ar="02 / ضمان الجودة">02 / Quality assurance</small><strong data-en="Confidence by design" data-ar="ثقة تصنعها المنهجية">Confidence by design</strong></span></figcaption>
      </figure>
-     <figure class="hero-slide" data-slide="2" aria-hidden="true">
+     <figure class="hero-slide" data-slide="2" data-scene="laboratory" aria-hidden="true">
       <img src="https://utic-sa.com/wp-content/uploads/2026/06/Gemini_Generated_Image_s9spiqs9spiqs9sp.png" alt="Laboratory and measurement testing environment" data-alt-en="Laboratory and measurement testing environment" data-alt-ar="بيئة مختبرية لاختبارات القياس والفحص" loading="eager" decoding="async">
       <figcaption class="photo-tag"><span class="tag-icon"><svg class="icon"><use href="#i-calibrate"/></svg></span><span><small data-en="03 / Testing & calibration" data-ar="03 / الاختبار والمعايرة">03 / Testing & calibration</small><strong data-en="Evidence you can trust" data-ar="أدلة يمكنك الوثوق بها">Evidence you can trust</strong></span></figcaption>
      </figure>
@@ -551,6 +580,8 @@ if(heroRoot){
  var heroCounter=document.getElementById("heroSlideCount");
  var heroProgress=document.getElementById("heroSlideProgress");
  var heroIndex=0,heroTimer=null,heroDelay=3000;
+ var heroMotionPreference=window.matchMedia?window.matchMedia("(prefers-reduced-motion: reduce)"):null;
+ function heroMotionReduced(){return !!(heroMotionPreference&&heroMotionPreference.matches)}
  function showHeroSlide(next){
   heroIndex=(next+heroSlides.length)%heroSlides.length;
   heroSlides.forEach(function(slide,i){var active=i===heroIndex;slide.classList.toggle("is-active",active);slide.setAttribute("aria-hidden",String(!active))});
@@ -558,7 +589,12 @@ if(heroRoot){
   heroCounter.innerHTML=("0"+(heroIndex+1)).slice(-2)+' <i>/</i> 03';
   if(heroProgress){heroProgress.classList.remove("playing");void heroProgress.offsetWidth;heroProgress.classList.add("playing")}
  }
- function startHeroTimer(){if(heroTimer)clearInterval(heroTimer);heroTimer=setInterval(function(){showHeroSlide(heroIndex+1)},heroDelay)}
+ function startHeroTimer(){
+  if(heroTimer)clearInterval(heroTimer);
+  heroTimer=null;
+  if(heroMotionReduced()||document.hidden)return;
+  heroTimer=setInterval(function(){showHeroSlide(heroIndex+1)},heroDelay)
+ }
  heroDots.forEach(function(dot){dot.addEventListener("click",function(){showHeroSlide(Number(dot.getAttribute("data-slide-to"))||0);startHeroTimer()})});
  var prevHero=document.getElementById("heroPrev"),nextHero=document.getElementById("heroNext");
  if(prevHero)prevHero.addEventListener("click",function(){showHeroSlide(heroIndex-1);startHeroTimer()});
@@ -568,6 +604,11 @@ if(heroRoot){
  heroRoot.addEventListener("focusin",function(){if(heroTimer){clearInterval(heroTimer);heroTimer=null}});
  heroRoot.addEventListener("focusout",function(){if(!heroRoot.contains(document.activeElement)&&!heroTimer)startHeroTimer()});
  document.addEventListener("visibilitychange",function(){if(document.hidden){if(heroTimer){clearInterval(heroTimer);heroTimer=null}}else if(!heroTimer)startHeroTimer()});
+ if(heroMotionPreference){
+  var onHeroMotionChange=function(){if(heroMotionReduced()){if(heroTimer){clearInterval(heroTimer);heroTimer=null}}else if(!document.hidden&&!heroTimer)startHeroTimer()};
+  if(heroMotionPreference.addEventListener)heroMotionPreference.addEventListener("change",onHeroMotionChange);
+  else if(heroMotionPreference.addListener)heroMotionPreference.addListener(onHeroMotionChange);
+ }
  showHeroSlide(0);startHeroTimer();
 }
 
