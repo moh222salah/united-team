@@ -33,7 +33,7 @@
   en["cta.contact"] = "Contact UTIC"; en["close"] = "Close";
   en["foot.services"] = "Services"; en["foot.industries"] = "Industries"; en["foot.company"] = "Company"; en["foot.trust"] = "Trust"; en["foot.insights"] = "Insights"; en["foot.contact"] = "Contact";
   en["foot.about"] = "About Us"; en["foot.why"] = "Why UTIC"; en["foot.how"] = "How we work"; en["foot.careers"] = "Careers"; en["foot.partner"] = "Partner";
-  en["foot.acc"] = "Accreditations"; en["foot.imp"] = "Impartiality Statement"; en["foot.fees"] = "Fees & Pricing"; en["foot.compl"] = "Complaints & Appeals";
+  en["foot.acc"] = "SASO directory reference"; en["foot.imp"] = "Impartiality Statement"; en["foot.fees"] = "Fees & Pricing"; en["foot.compl"] = "Complaints & Appeals";
   en["nav"] = "Primary"; en["prev"] = "Previous"; en["next"] = "Next"; en["menu"] = "Menu"; en["theme"] = "Dark mode"; en["totop"] = "Back to top"; en["toc"] = "Page sections";
   en["svc.more"] = "Details"; en["svc.all"] = "All sub-services"; en["f.other"] = "Other";
   en["ver.ph"] = "UTIC-0000-0000"; en["meta.title"] = document.title;
@@ -150,9 +150,43 @@
   }
   function renderInsights() {
     $("#insightRows").innerHTML = D.insights.map(function (x, i) {
-      return '<li style="display:contents"><a class="row" style="--i:' + i + '" href="#contact" data-tab-go="contact"><span class="mono">' + String(i + 1).padStart(2, "0") + '</span><span class="tg">' + esc(tx(x.tag)) + "</span><div><h3>" + esc(tx(x.t)) + "</h3><p>" + esc(tx(x.p)) + "</p></div>" + ic("i-arrow-ur") + "</a></li>";
+      return '<li style="display:contents"><a class="row" style="--i:' + i + '" href="' + esc(x.href || "#contact") + '"><span class="mono">' + String(i + 1).padStart(2, "0") + '</span><span class="tg">' + esc(tx(x.tag)) + "</span><div><h3>" + esc(tx(x.t)) + "</h3><p>" + esc(tx(x.p)) + "</p></div>" + ic("i-arrow-ur") + "</a></li>";
     }).join("");
     observe($$("#insightRows .row"));
+  }
+  function renderCapabilities() {
+    var el = $("#capList"); if (!el) return;
+    el.innerHTML = D.capabilities.map(function (c, i) {
+      return '<li class="cp" style="--i:' + i + '"><span class="cn">' + esc(c.n) + "</span><h3>" + esc(tx(c.t)) + "</h3><p>" + esc(tx(c.p)) + "</p>" + ic("i-arrow-ur") + "</li>";
+    }).join("");
+    observe($$("#capList .cp"));
+  }
+  var fwI = 0, fwT = null;
+  function fwSet(i) {
+    fwI = i;
+    $$("#fwBox .fw-b").forEach(function (b, j) { b.classList.toggle("on", j === i); b.setAttribute("aria-selected", j === i); });
+    var st = $("#fwBox .fw-stage"); if (st) st.setAttribute("data-i", i);
+    $$("#fwBox .fw-p").forEach(function (b, j) { b.classList.toggle("on", j === i); });
+  }
+  function fwAuto() {
+    clearInterval(fwT);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    fwT = setInterval(function () { fwSet((fwI + 1) % D.framework.length); }, 4200);
+  }
+  function renderFramework() {
+    var box = $("#fwBox"); if (!box) return;
+    var n = D.framework.length;
+    box.innerHTML = '<div class="fw-list" role="tablist">' + D.framework.map(function (f, i) {
+      return '<button type="button" role="tab" class="fw-b" data-fw="' + i + '"><span class="fk">' + String(i + 1).padStart(2, "0") + "</span><span><b>" + esc(tx(f.k)) + "</b><small>" + esc(tx(f.t)) + "</small></span></button>";
+    }).join("") + '</div><div class="fw-stage" data-i="0"><svg class="fw-ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="86"/><circle cx="100" cy="100" r="58" class="d"/><circle cx="100" cy="100" r="30"/>' +
+      D.framework.map(function (f, i) { var a = (i / n) * Math.PI * 2 - Math.PI / 2; return '<circle class="nd" data-n="' + i + '" cx="' + (100 + 86 * Math.cos(a)).toFixed(1) + '" cy="' + (100 + 86 * Math.sin(a)).toFixed(1) + '" r="5"/>'; }).join("") +
+      '</svg><div class="fw-pn">' + D.framework.map(function (f) {
+        return '<div class="fw-p">' + ic(f.icon) + "<h3>" + esc(tx(f.t)) + "</h3><p>" + esc(tx(f.p)) + "</p></div>";
+      }).join("") + "</div></div>";
+    $$("#fwBox .fw-b").forEach(function (b) {
+      b.addEventListener("click", function () { fwSet(+b.getAttribute("data-fw")); fwAuto(); });
+    });
+    fwSet(Math.min(fwI, n - 1)); fwAuto();
   }
   function renderCommit() {
     var ids = ["impartiality", "fees", "complaints"];
@@ -311,7 +345,7 @@
 
   /* ---------- language ---------- */
   function renderAll() {
-    renderMenu(); renderSheet(); renderAbout(); renderBento(); renderStrips(); renderWhy(); renderSteps();
+    renderMenu(); renderSheet(); renderAbout(); renderBento(); renderStrips(); renderCapabilities(); renderWhy(); renderFramework(); renderSteps();
     renderInsights(); renderCommit(); renderDock(); renderFaq(); renderFooter(); renderSelects(); applyStatic(); renderRail(); applyConfig();
     $$("[data-count]").forEach(function () {});
     if (megaKey) openMega(megaKey);

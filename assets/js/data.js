@@ -84,27 +84,42 @@
     ],
 
     steps: [
-      { t: L("Choose the service area", "اختر مجال الخدمة"), p: L("Pick inspection, certification, calibration, testing, proficiency testing or training.", "اختر التفتيش أو الاعتماد أو المعايرة أو الاختبار أو اختبارات الكفاءة أو التدريب.") },
-      { t: L("Share the technical scope", "شارك النطاق الفني"), p: L("Tell us what must be assessed, where, and against which standard or requirement.", "أخبرنا بما يلزم تقييمه، وأين، ووفق أي معيار أو متطلب.") },
-      { t: L("Review & assignment", "المراجعة والإسناد"), p: L("Our technical team reviews feasibility and assigns the right competent team.", "يراجع فريقنا الفني الجدوى ويسند العمل للفريق الكفء المناسب.") },
-      { t: L("Receive a clear quotation", "استلم عرض سعر واضحًا"), p: L("A quotation based on your actual scope, with timeline and next steps.", "عرض سعر مبني على نطاقك الفعلي مع الجدول الزمني والخطوات التالية.") }
+      { t: L("Understand", "فهم الاحتياج"), p: L("Discuss the item, location, objective and applicable requirements.", "مناقشة العنصر والموقع والهدف والمتطلبات المطبقة.") },
+      { t: L("Define", "تحديد النطاق"), p: L("Confirm scope, method, information and any prerequisites.", "تأكيد النطاق والمنهج والمعلومات والمتطلبات المسبقة.") },
+      { t: L("Coordinate", "التنسيق"), p: L("Align timing, access, contacts and required documentation.", "تنسيق المواعيد وإمكانية الوصول وجهات الاتصال والمستندات المطلوبة.") },
+      { t: L("Evaluate", "التقييم الفني"), p: L("Perform the agreed technical activities and record relevant evidence.", "تنفيذ الأنشطة الفنية المتفق عليها وتسجيل الأدلة ذات الصلة.") },
+      { t: L("Report", "إصدار النتائج"), p: L("Communicate the outcome, scope and applicable limitations.", "توضيح النتيجة والنطاق والحدود المطبقة.") }
     ],
 
     insights: [
-      { tag: L("Guide", "دليل"), t: L("Inspection, testing or certification: which do you need?", "تفتيش أم اختبار أم اعتماد: أيها تحتاج؟"), p: L("What each one proves, and when to choose it.", "ما الذي يثبته كل منها ومتى تختاره.") },
-      { tag: L("Checklist", "قائمة تحقق"), t: L("Preparing for your first ISO management-system audit", "الاستعداد لأول تدقيق على نظام إدارة ISO"), p: L("Documents, records and people to have ready.", "المستندات والسجلات والأشخاص الذين يجب أن يكونوا جاهزين.") },
-      { tag: L("Explainer", "شرح"), t: L("Why traceable calibration protects your results", "لماذا تحمي المعايرة القابلة للتتبع نتائجك"), p: L("How an unbroken chain of comparisons becomes evidence.", "كيف تتحول سلسلة غير منقطعة من المقارنات إلى دليل.") },
-      { tag: L("Trust", "ثقة"), t: L("How impartiality is kept in practice", "كيف يُحفظ الحياد عمليًا"), p: L("Separation of assessment and decision, explained.", "الفصل بين التقييم والقرار، موضّحًا.") }
+      { tag: L("Guide", "دليل"), href: "#faq", t: L("Inspection, testing or certification: which route do you need?", "التفتيش أم الاختبار أم التصديق: أي مسار تحتاج؟"), p: L("Understand what each activity demonstrates and how to define your requirement.", "افهم ما الذي يثبته كل نشاط وكيف تحدد متطلباتك بدقة.") },
+      { tag: L("Preparation", "الاستعداد"), href: "#process", t: L("Preparing for a product certification evaluation", "الاستعداد لتقييم تصديق المنتجات"), p: L("Bring the product details, applicable regulation, technical file and relevant test information together.", "جهّز بيانات المنتج واللائحة المطبقة والملف الفني ومعلومات الاختبارات ذات الصلة.") },
+      { tag: L("Technical note", "معلومة فنية"), href: "#contact", t: L("Why traceability matters in measurement", "لماذا تهم قابلية التتبّع في القياس؟"), p: L("Clear records and traceable calibration strengthen confidence in measurement results.", "السجلات الواضحة والمعايرة القابلة للتتبّع تعززان الثقة في نتائج القياس.") },
+      { tag: L("Trust", "ثقة"), href: "#commitments", t: L("How impartiality is kept in practice", "كيف يُحفظ الحياد عمليًا"), p: L("Separation of assessment and decision, explained.", "الفصل بين التقييم والقرار، موضحًا.") }
+    ],
+
+    capabilities: [
+      { n: "01–04", t: L("Lifting & access equipment", "معدات الرفع والوصول"), p: L("Lifting equipment, lifting accessories, lifting appliances and earth-moving equipment.", "معدات الرفع وملحقات الرفع وأجهزة الرفع ومعدات تحريك التربة.") },
+      { n: "05–08", t: L("Structures & pressure systems", "المنشآت وأنظمة الضغط"), p: L("Scaffolding, pressure equipment, racking systems and related installation checks.", "السقالات ومعدات الضغط وأنظمة الأرفف وفحوصات التركيبات ذات الصلة.") },
+      { n: "09–12", t: L("Testing & diagnostics", "الاختبارات والتشخيص الفني"), p: L("Non-destructive testing, portable appliance testing, pull-out testing and thermography.", "الاختبارات غير الإتلافية واختبارات الأجهزة المحمولة واختبارات الاقتلاع والتصوير الحراري.") },
+      { n: "ISO", t: L("Management-system standards", "معايير أنظمة الإدارة"), p: L("ISO 9001, 14001, 45001, 50001, 13485, 14064 and 14067 are referenced in UTIC's published service information.", "تشير معلومات خدمات UTIC المنشورة إلى ISO 9001 و14001 و45001 و50001 و13485 و14064 و14067.") }
+    ],
+
+    framework: [
+      { k: L("Scope", "النطاق"), icon: "i-target", t: L("Defined requirements", "متطلبات محددة"), p: L("Clarify the applicable criteria, boundaries, locations and intended use before work begins.", "تحديد المعايير المطبقة والحدود والمواقع والغرض من الخدمة قبل بدء العمل.") },
+      { k: L("Method", "المنهج"), icon: "i-gauge", t: L("Suitable methods", "منهجيات مناسبة"), p: L("Select an appropriate technical route and evaluation method for the specific scope.", "اختيار المسار الفني وطريقة التقييم المناسبة لنطاق العمل المحدد.") },
+      { k: L("Evidence", "الدليل"), icon: "i-doc", t: L("Traceable evidence", "أدلة قابلة للتتبع"), p: L("Maintain clear records, observations and technical information that support the outcome.", "الحفاظ على سجلات وملاحظات ومعلومات فنية واضحة تدعم النتيجة.") },
+      { k: L("Outcome", "النتيجة"), icon: "i-check", t: L("Clear conclusions", "استنتاجات واضحة"), p: L("Communicate results and any limitations in a structured, understandable way.", "عرض النتائج وأي حدود أو تحفظات بطريقة منظمة وسهلة الفهم.") }
     ],
 
     faq: [
-      { q: L("How do I request a quotation?", "كيف أطلب عرض سعر؟"), a: L("Use the contact form, Quotation tab. Describe the service, scope and standard involved and our technical team replies with a quotation based on your actual scope.", "استخدم نموذج التواصل في تبويب عرض السعر وصف الخدمة والنطاق والمعيار، وسيرد فريقنا الفني بعرض سعر مبني على نطاقك الفعلي.") },
-      { q: L("What is the difference between inspection and certification?", "ما الفرق بين التفتيش والاعتماد؟"), a: L("Inspection examines a specific item, installation or activity against requirements at a point in time. Certification confirms that a product, process, service or management system conforms to a standard and keeps conforming, usually through periodic surveillance.", "التفتيش يفحص عنصرًا أو تركيبًا أو نشاطًا محددًا وفق المتطلبات في لحظة معينة، أما الاعتماد فيؤكد مطابقة منتج أو عملية أو خدمة أو نظام إدارة لمعيار واستمرار ذلك، عادةً بمتابعة دورية.") },
-      { q: L("Which ISO management-system standards can you certify?", "ما معايير ISO لأنظمة الإدارة التي يمكنكم اعتمادها؟"), a: L("ISO 9001, 14001, 45001, 50001, 13485, 14064 and 14067.", "ISO 9001 و14001 و45001 و50001 و13485 و14064 و14067.") },
-      { q: L("How can I check that a certificate is genuine?", "كيف أتأكد أن الشهادة أصلية؟"), a: L("Enter the certificate number in the verification box. If it cannot be confirmed, contact us and we will check it for you.", "أدخل رقم الشهادة في مربع التحقق. وإن تعذّر التأكد منها فتواصل معنا وسنتحقق لك.") },
+      { q: L("How do I start a service request?", "كيف أبدأ طلب خدمة؟"), a: L("Contact UTIC with the service you need, the item or activity to be assessed, its location, relevant requirements and any available technical documents. The team can then review the request and clarify next steps.", "تواصل مع UTIC وحدد الخدمة المطلوبة والعنصر أو النشاط المراد تقييمه وموقعه والمتطلبات ذات الصلة وأي مستندات فنية متاحة. بعد ذلك يمكن للفريق مراجعة الطلب وتوضيح الخطوات التالية.") },
+      { q: L("What is the difference between inspection and certification?", "ما الفرق بين التفتيش والتصديق؟"), a: L("Inspection evaluates a defined item, installation or activity against specified requirements. Certification is a formal attestation that a product, process, service or management system meets applicable certification requirements within a defined scope.", "يقيّم التفتيش عنصرًا أو تركيبًا أو نشاطًا محددًا في ضوء متطلبات معلومة. أما التصديق فهو إقرار رسمي بأن منتجًا أو عملية أو خدمة أو نظام إدارة يستوفي متطلبات التصديق المطبقة ضمن نطاق محدد.") },
+      { q: L("Does the INSP 0131 listing cover every UTIC service?", "هل يشمل تسجيل INSP 0131 جميع خدمات UTIC؟"), a: L("No. The published SASO directory entry displays specific service classifications. A directory reference must not be read as blanket authorization or accreditation for every service. Please consult the official record and contact UTIC about the exact scope you require.", "لا. يعرض قيد الهيئة السعودية للمواصفات تصنيفات خدمية محددة. ولا ينبغي تفسير مرجع التسجيل باعتباره تفويضًا أو اعتمادًا شاملًا لكل الخدمات. يرجى الرجوع إلى السجل الرسمي والتواصل مع UTIC بشأن النطاق المطلوب تحديدًا.") },
+      { q: L("How can I request certificate confirmation?", "كيف أطلب تأكيد صحة شهادة؟"), a: L("Email the certificate number and a copy of the document to quality@utic-sa.com. The team can review the details and advise on the appropriate confirmation route.", "أرسل رقم الشهادة ونسخة من المستند إلى quality@utic-sa.com. يمكن للفريق مراجعة البيانات وإرشادك إلى طريقة التأكيد المناسبة.") },
+      { q: L("Which ISO standards are referenced in UTIC service information?", "ما معايير ISO المذكورة في معلومات خدمات UTIC؟"), a: L("UTIC's published service information references ISO 9001, ISO 14001, ISO 45001, ISO 50001, ISO 13485, ISO 14064 and ISO 14067. The applicable scope and certification route should be confirmed for each request.", "تشير معلومات خدمات UTIC المنشورة إلى ISO 9001 وISO 14001 وISO 45001 وISO 50001 وISO 13485 وISO 14064 وISO 14067. ويجب تأكيد النطاق ومسار التصديق المطبق لكل طلب.") },
       { q: L("Can you train my team?", "هل تدرّبون فريقي؟"), a: L("Yes. We run courses on standards, auditing, inspection and laboratory practice. Tell us your team's level and goals and we will propose a programme.", "نعم، نقدّم دورات في المواصفات والتدقيق والتفتيش وممارسات المختبرات. أخبرنا بمستوى فريقك وأهدافه وسنقترح برنامجًا.") }
     ],
-
     nav: [
       { id: "home", href: "#home", t: L("Home", "الرئيسية") },
       { id: "about", href: "#about", t: L("About Us", "من نحن"), blurb: L("Explore UTIC's purpose, values, impartiality and transparent fee principles.", "تعرّف على غاية UTIC وقيمها وحيادها ومبادئ الرسوم الشفافة."), mega: "about" },
@@ -158,6 +173,68 @@
     "meta.desc": "تقدّم UTIC خدمات التفتيش واعتماد المنتجات واعتماد أنظمة إدارة ISO والمعايرة والاختبار واختبارات الكفاءة والتدريب وفق أعلى المعايير الدولية."
   };
 
+  Object.assign(window.UTIC_AR, {
+    "acc.t1": "جهات التفتيش", "acc.t2": "تصديق المنتجات والعمليات والخدمات", "acc.t3": "مختبرات الاختبار والمعايرة", "foot.acc": "مرجع دليل الهيئة السعودية للمواصفات",
+    "meta.title": "UTIC | هندسة الثقة. وإثباتها بالدليل.",
+    "hero.k": "ضمان مستقل · ثقة فنية",
+    "hero.h1a": "ما وراء الامتثال.",
+    "hero.h1b": "ثقة",
+    "hero.h1c": "تُبنى بالدليل.",
+    "hero.lead": "خدمات مستقلة للتفتيش وتصديق المنتجات والمعايرة والاختبارات؛ تستند إلى الأدلة الفنية، وتُنفذ بنزاهة، لتمنح كل قرار وضوحًا وثقة.",
+    "hero.cta1": "ناقش متطلباتك",
+    "hero.cta2": "اكتشف قدراتنا",
+    "hero.t1": "تقييم مستقل",
+    "hero.t2": "تقارير قائمة على الأدلة",
+    "hero.t3": "نطاق محدد",
+    "about.h": "الثقة تُبنى ولا تُفترض.",
+    "about.p": "يعمل الفريق المتحد للتفتيش والتصديق (UTIC) في تقييم المطابقة والضمان الفني، ويدعم المؤسسات التي تحتاج إلى وضوح بشأن المنتجات والمعدات والأنظمة والعمليات.",
+    "cap.k": "العمق الفني",
+    "cap.h": "التفاصيل التي تصنع نتيجة يمكن الاعتماد عليها.",
+    "cap.p": "يتحدد المسار الفني المناسب وفق الأصل أو المنتج أو النشاط والمتطلبات المطبقة. ويعرض موقع UTIC مجموعة واسعة من مسارات التفتيش والتصديق.",
+    "cap.note": "يجب دائمًا تأكيد نطاق الخدمة الدقيق والمعيار المطبق وحالة الموافقة الحالية قبل إصدار الطلب.",
+    "acc.k": "التسجيل والنطاق",
+    "acc.h": "مرجع يمكن التحقق منه ونطاق محدد.",
+    "acc.p": "تظهر UTIC في دليل الهيئة السعودية للمواصفات والمقاييس والجودة للشركات المسجلة في مجال التفتيش والتصديق تحت المرجع INSP 0131. ويتضمن القيد المنشور تصنيفات خدمية محددة، ولا ينبغي تفسيره باعتباره اعتمادًا شاملًا لكل خدمات UTIC.",
+    "acc.lab": "المواصفات السعودية · مرجع السجل المنشور",
+    "acc.org": "الفريق المتحد للتفتيش والتصديق",
+    "acc.c1": "تصنيف مراكز صيانة وإصلاح المركبات",
+    "acc.c2": "المقطورات ونصف المقطورات",
+    "acc.date": "المرجع الظاهر في وثيقة سجل الهيئة · 23 نوفمبر 2026",
+    "acc.view": "عرض السجل الرسمي",
+    "acc.confirm": "تحقق من النطاق الحالي لدى الجهة المختصة.",
+    "acc.std": "المعايير التي تؤطر خطوط خدماتنا",
+    "why.k": "قيم UTIC",
+    "why.h": "الثقة ممارسة وليست مجرد شعار.",
+    "why.p": "مبادئ توجه العمل الفني وعلاقات العملاء وكل قرار مهني.",
+    "fw.k": "منظومة ضمان الجودة لدى UTIC",
+    "fw.h": "الثقة تُبنى من خلال منهج فني منضبط.",
+    "fw.p": "يساعد الإطار الواضح على إبقاء كل مهمة مركزة على المتطلبات والأدلة والتقييم المحايد والنتائج المفيدة.",
+    "pr.k": "تجربة تعاون واضحة",
+    "pr.h": "من أول تواصل إلى نتيجة موثقة.",
+    "pr.p": "تسلسل عملي يساعد على وضوح المسؤوليات والنطاق والتواصل في كل مرحلة.",
+    "ins.k": "المعرفة والإرشاد",
+    "ins.h": "القرارات الفنية الجيدة تبدأ بالوضوح.",
+    "ins.p": "نقاط بداية عملية للمؤسسات التي تستعد للتفتيش أو الاختبار أو التصديق.",
+    "faq.h": "مزيد من الوضوح.",
+    "vb.k": "الاستفسار عن الشهادات",
+    "vb.h": "هل ترغب في التحقق من شهادة UTIC؟",
+    "vb.p": "أرسل رقم الشهادة إلى فريقنا لطلب التحقق منها يدويًا. لا تنفّذ هذه الصفحة تحققًا فوريًا مباشرًا من الشهادات.",
+    "vb.btn": "اطلب التحقق",
+    "ct.h": "أخبرنا بما يحتاج إلى التقييم.",
+    "ct.p": "شاركنا متطلباتك، وسيساعدك فريقنا في تحديد مسار الخدمة المناسب والمعلومات اللازمة لصياغة نطاق واضح.",
+    "ct.loc": "الموقع المسجل",
+    "ct.locv": "نجران، المملكة العربية السعودية",
+    "ct.note": "تجهّز هذه الصفحة الثابتة رسالة بريد إلى UTIC، ولا تخزّن بيانات النموذج أو ترسلها إلى خادم من تلقاء نفسها.",
+    "next.h": "الخدمة الفنية المناسبة تبدأ بمحادثة صحيحة.",
+    "next.p": "سواء كنت تجهز ملف منتج أو تخطط لعملية تفتيش أو تبحث عن فهم أوضح للمتطلبات المطبقة، يمكن لفريق UTIC مساعدتك في تحديد المعلومات اللازمة للخطوة التالية.",
+    "next.b": "استكشف الخدمات",
+    "foot.p": "تفتيش مستقل وتقييم للمطابقة. دقة في الإجراءات، وثقة في النتائج.",
+    "foot.acc": "مرجع سجل المواصفات",
+    "foot.loc": "نجران، المملكة العربية السعودية",
+    "fw.live": "تسلسل التحكم",
+    "fw.stage": "بيئة خاضعة للتحكم"
+  });
+
   window.UTIC_MSG = {
     en: {
       required: "Please fill in your name, a valid email and your message.",
@@ -166,7 +243,7 @@
       failed: "We couldn't send your request. Please try again or email us directly.",
       certEmpty: "Enter a certificate number to verify.", certChecking: "Checking…",
       certValid: "Verified: this certificate number is valid.", certInvalid: "No valid certificate was found for this number. Check it, or contact us.",
-      certOffline: "Online verification isn't connected yet. Send us the number through the contact form and we will confirm it."
+      certOffline: "Live validation isn't available on this page. Email the certificate number to quality@utic-sa.com and our team will confirm it manually."
     },
     ar: {
       required: "يرجى إدخال الاسم وبريد إلكتروني صحيح ورسالتك.",
@@ -175,7 +252,7 @@
       failed: "تعذّر إرسال طلبك. حاول مرة أخرى أو راسلنا مباشرة.",
       certEmpty: "أدخل رقم الشهادة للتحقق.", certChecking: "جارٍ التحقق…",
       certValid: "تم التحقق: رقم الشهادة صحيح.", certInvalid: "لم يتم العثور على شهادة سارية بهذا الرقم. راجعه أو تواصل معنا.",
-      certOffline: "التحقق الإلكتروني غير مفعّل بعد. أرسل لنا الرقم عبر نموذج التواصل وسنؤكده لك."
+      certOffline: "التحقق الفوري غير متاح في هذه الصفحة. أرسل رقم الشهادة إلى quality@utic-sa.com وسيؤكدها فريقنا يدويًا."
     }
   };
 })();
