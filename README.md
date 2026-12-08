@@ -24,9 +24,9 @@ Home · About (+6 sub-pages) · Services (6 lines, 25 sub-services) · Industrie
 Public: `GET certificates/verify/{no}`, `GET articles[/{slug}]`, `POST forms/{quotation|contact|partner|career}` (honeypot + throttling).
 Admin (Bearer): `auth/login|me|logout`, `admin/stats`, `admin/submissions`, `admin/certificates`, `admin/articles`.
 
-## Before go-live (TODO)
-- Replace placeholder phone/email/address in `apps/web/src/lib/site.ts` (or `NEXT_PUBLIC_PHONE` / `NEXT_PUBLIC_EMAIL`).
-- Add real accreditation body/certificate details in `accreditations/page.tsx`.
+## Before go-live (
+- Confirm phone/email/address in `apps/web/src/lib/site.ts` (or `NEXT_PUBLIC_PHONE` / `NEXT_PUBLIC_EMAIL`).
+- Confirm SASO INSP 0131 classifications against the official directory before launch.
 - Replace DEMO certificates in `DatabaseSeeder.php` with real data from the dashboard.
 - Run `npm install` once and commit `package-lock.json`; run `composer install` and commit `composer.lock`.
 
