@@ -8,6 +8,9 @@ Bilingual (AR/EN, RTL/LTR), light/dark corporate site + admin dashboard for **Un
 | API | Laravel 13 REST + Sanctum tokens, PostgreSQL |
 | Infra | Docker Compose, GitHub Actions CI |
 
+## Design
+"Obsidian Emerald" (teal / emerald / gold, Fraunces + Instrument Sans + Noto Kufi Arabic, light/dark, AR/EN). Applied to both the static `index.html` (no build step, edit `assets/js/config.js` for contact settings) and the Next.js app in `apps/web`.
+
 ## Run
 ```bash
 cp .env.example .env
