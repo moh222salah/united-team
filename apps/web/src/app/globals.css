@@ -242,3 +242,5 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 .card h3 { font-weight: 600; }
 .reg > *, .fw > *, .uh-in > * { min-width: 0; }
 .reg-card { max-width: 100%; }
+.card.hover:hover { background-image: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), #19c9a222, transparent 60%); background-repeat: no-repeat; }
+.card.hover:hover { border-color: var(--gold); }

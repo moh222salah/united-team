@@ -17,8 +17,8 @@ export default async function Services({ params }: { params: Promise<{ locale: s
           <Reveal key={s.slug} delay={i * 40}>
             <div className="card marks grid gap-8 p-8 lg:grid-cols-[260px_1fr]">
               <div>
-                <span className="font-mono text-5xl font-bold text-brand/30">{s.code}</span>
-                <p className="mt-2 font-mono text-xs text-accent">{s.std}</p>
+                <span className="chead"><span className="ico">{s.code}</span></span>
+                <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-accent" dir="ltr">{s.std}</p>
               </div>
               <div>
                 <h2 className="text-2xl font-extrabold"><Link href={`/${locale}/services/${s.slug}`} className="hover:text-brand">{s.title[locale]}</Link></h2>

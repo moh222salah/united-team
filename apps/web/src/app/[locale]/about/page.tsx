@@ -16,8 +16,7 @@ export default async function About({ params }: { params: Promise<{ locale: stri
         {aboutPages.map((a, i) => (
           <Reveal key={a.slug} delay={i * 60}>
             <Link href={`/${locale}/about/${a.slug}`} className="card marks hover group block h-full p-7">
-              <span className="font-mono text-sm text-accent">0{i + 1}</span>
-              <h2 className="mt-4 text-xl font-bold">{a.title[locale]}</h2>
+              <div className="chead"><span className="ico">0{i + 1}</span><h2 className="text-xl">{a.title[locale]}</h2></div>
               <p className="mt-3 line-clamp-3 leading-7 text-muted">{a.body[0][locale]}</p>
               <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand">{t("learnMore", locale)} <Arrow /></span>
             </Link>
