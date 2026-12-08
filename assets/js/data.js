@@ -125,7 +125,7 @@
       { id: "about", href: "#about", t: L("About Us", "من نحن"), blurb: L("Explore UTIC's purpose, values, impartiality and transparent fee principles.", "تعرّف على غاية UTIC وقيمها وحيادها ومبادئ الرسوم الشفافة."), mega: "about" },
       { id: "services", href: "#services", t: L("Services", "الخدمات"), mega: "services" },
       { id: "industries", href: "#industries", t: L("Industries", "القطاعات"), mega: "industries" },
-      { id: "accreditation", href: "#accreditation", t: L("Accreditations", "الاعتمادات") },
+      { id: "accreditation", href: "#accreditation", t: L("Registration", "التسجيل") },
       { id: "insights", href: "#insights", t: L("Insights", "رؤى ومعرفة") },
       { id: "contact", href: "#contact", t: L("Contact Us", "تواصل معنا"), mega: "contact", blurb: L("Request a quotation, partner with us or join the team.", "اطلب عرض سعر أو كن شريكًا أو انضم إلى الفريق.") }
     ],
