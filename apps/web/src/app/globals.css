@@ -137,7 +137,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 .hero-deep { background: radial-gradient(90% 120% at 80% -20%, #0b5a52, transparent 60%), linear-gradient(120deg, #031f1e, #06403d 55%, #031f1e); color: #eef6f3; }
 .hero-deep .eyebrow { color: #f1c768; } .hero-deep p { color: #cfe0db; }
 .hero-deep .blueprint { --grid: rgba(255, 255, 255, 0.07); }
-.site-hd { background: linear-gradient(100deg, #04302fe6, #052624e6 60%, #06403de6); color: #eef6f3; border-bottom: 1px solid #ffffff1c; backdrop-filter: blur(16px) saturate(1.3); }
+.site-hd { --ink: #eef6f3; --line: #ffffff2e; --muted: #cfe0db; --brand-soft: #ffffff14; background: linear-gradient(100deg, #04302fe6, #052624e6 60%, #06403de6); color: #eef6f3; border-bottom: 1px solid #ffffff1c; backdrop-filter: blur(16px) saturate(1.3); }
 .site-hd .navlink { color: #eef6f3; opacity: 0.88; } .site-hd .navlink:hover { background: #ffffff14; color: #f6dd9c; opacity: 1; }
 .site-ft { background: linear-gradient(180deg, #031f1e, #021615); color: #cfe0db; border-top: 1px solid #e3b24c55; }
 .site-ft h3 { color: #f1c768; font-family: var(--font-sans); }
