@@ -5,7 +5,10 @@ import { Seal, Arrow } from "@/components/Seal";
 import { SectionHead, Container } from "@/components/Section";
 import { VerifyBox } from "@/components/VerifyBox";
 import { Faq } from "@/components/Faq";
-import { industries, principles, services, steps, fallbackArticles, type Article } from "@/lib/content";
+import { HeroSlider } from "@/components/HeroSlider";
+import { Framework } from "@/components/Framework";
+import { capabilities, journey } from "@/lib/home";
+import { industries, principles, services, fallbackArticles, type Article } from "@/lib/content";
 import { apiGet } from "@/lib/api";
 import { isLocale, t } from "@/lib/i18n";
 
@@ -16,57 +19,14 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const ar = locale === "ar";
   const articles = ((await apiGet<Article[]>("articles")) ?? fallbackArticles).slice(0, 3);
 
-  const stats = [
-    { n: "6", l: ar ? "خطوط خدمة" : "Service lines" },
-    { n: "25+", l: ar ? "خدمة فرعية" : "Specialised services" },
-    { n: "5", l: ar ? "قطاعات صناعية" : "Industry sectors" },
-    { n: "4", l: ar ? "مبادئ حاكمة" : "Governing principles" },
-  ];
   const standards = ["ISO/IEC 17020", "ISO/IEC 17065", "ISO/IEC 17025", "ISO/IEC 17021", "ISO 9001", "ISO 14001", "ISO 45001", "ISO 50001", "ISO 13485", "ISO 14064", "ISO 14067"];
 
   return (
     <>
-      {/* HERO */}
-      <section className="relative overflow-hidden border-b border-line">
-        <div className="blueprint absolute inset-0" />
-        <div className="glow absolute inset-0" />
-        <Container className="relative grid items-center gap-14 py-20 lg:grid-cols-[1.15fr_0.85fr] lg:py-28">
-          <div>
-            <span className="eyebrow">{ar ? "خدمات تقييم المطابقة والتأكيد" : "Conformity Assessment & Assurance"}</span>
-            <h1 className="mt-6 text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
-              {ar ? (<>الدقة في الجودة،<br /><span className="text-brand">والثقة في النتائج.</span></>) : (<>Precision in quality.<br /><span className="text-brand">Confidence in results.</span></>)}
-            </h1>
-            <p className="mt-7 max-w-xl text-lg leading-8 text-muted">
-              {ar
-                ? "نقدّم خدمات الفحص واعتماد المنتجات وشهادات ISO والمعايرة والاختبار واختبارات الكفاءة والتدريب وفق أعلى المعايير الدولية."
-                : "We provide inspection, product certification, ISO certification, calibration, testing, proficiency testing and training according to the highest international standards."}
-            </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link href={`${p}/request-quotation`} className="btn btn-primary">{t("quote", locale)} <Arrow /></Link>
-              <Link href={`${p}/contact`} className="btn btn-ghost">{ar ? "تواصل مع UTIC" : "Contact UTIC"}</Link>
-            </div>
-            <dl className="mt-14 grid grid-cols-2 gap-6 border-t border-line pt-8 sm:grid-cols-4">
-              {stats.map((s) => (
-                <div key={s.l}>
-                  <dt className="font-mono text-3xl font-bold text-brand">{s.n}</dt>
-                  <dd className="mt-1 text-xs text-muted">{s.l}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          <Reveal className="relative">
-            <div className="absolute -top-10 end-0 hidden opacity-90 sm:block"><Seal size={180} /></div>
-            <div className="relative pt-16 sm:pt-24">
-              <p className="eyebrow mb-3">{t("verify", locale)}</p>
-              <VerifyBox locale={locale} compact />
-              <p className="mt-3 text-xs text-muted">{ar ? "أدخل رقم الشهادة للتأكد من صلاحيتها لحظيًا." : "Enter a certificate number to confirm its validity instantly."}</p>
-            </div>
-          </Reveal>
-        </Container>
-      </section>
+      <HeroSlider locale={locale} />
 
       {/* STANDARDS MARQUEE */}
-      <section className="border-b border-line bg-bg2 py-5" aria-label="Standards">
+      <section className="border-b border-line bg-bg2 py-4" aria-label="Standards">
         <Container className="flex flex-wrap items-center justify-center gap-x-8 gap-y-2 font-mono text-xs text-muted">
           {standards.map((s) => <span key={s} className="whitespace-nowrap">◆ {s}</span>)}
         </Container>
@@ -79,17 +39,28 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {services.map((s, i) => (
               <Reveal key={s.slug} delay={i * 60}>
-                <Link href={`${p}/services/${s.slug}`} className="card marks hover group flex h-full flex-col p-7">
-                  <div className="flex items-center justify-between font-mono text-xs text-muted">
-                    <span className="text-3xl font-bold text-brand/90">{s.code}</span><span>{s.std}</span>
-                  </div>
-                  <h3 className="mt-6 text-xl font-bold">{s.title[locale]}</h3>
+                <Link href={`${p}/services/${s.slug}`} className="card marks hover spot group flex h-full flex-col p-7">
+                  <div className="chead"><span className="ico">{s.code}</span><h3 className="text-xl">{s.title[locale]}</h3></div>
+                  <p className="mt-3 text-[11px] font-semibold uppercase tracking-wider text-ink/70" dir="ltr">{s.std}</p>
                   <p className="mt-3 flex-1 leading-7 text-muted">{s.summary[locale]}</p>
                   <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand">{t("learnMore", locale)} <Arrow className="transition group-hover:translate-x-1" /></span>
                 </Link>
               </Reveal>
             ))}
           </div>
+        </Container>
+      </section>
+
+      {/* CAPABILITIES */}
+      <section className="deep py-24">
+        <Container>
+          <Reveal className="max-w-3xl">
+            <span className="eyebrow">{ar ? "العمق الفني" : "Technical depth"}</span>
+            <h2 className="mt-4 text-3xl leading-tight sm:text-4xl lg:text-5xl">{ar ? "التفاصيل التي تصنع نتيجة يمكن الاعتماد عليها." : "The details behind a dependable result."}</h2>
+            <p className="mt-4 text-lg leading-8">{ar ? "يتحدد المسار الفني المناسب وفق الأصل أو المنتج أو النشاط والمتطلبات المطبقة." : "The right technical route depends on the asset, product, activity and applicable requirements."}</p>
+            <p className="mt-5 rounded-2xl border border-[#e3b24c55] bg-[#e3b24c12] p-4 text-sm leading-7">{ar ? "يجب دائمًا تأكيد نطاق الخدمة الدقيق والمعيار المطبق وحالة الموافقة الحالية قبل إصدار الطلب." : "Always confirm the exact service scope, applicable standard and current approval status before placing an order."}</p>
+          </Reveal>
+          <Reveal><ul className="caps">{capabilities.map((c) => (<li key={c.n}><span className="cn">{c.n}</span><h3>{c.t[locale]}</h3><p>{c.p[locale]}</p></li>))}</ul></Reveal>
         </Container>
       </section>
 
@@ -100,7 +71,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {industries.map((x, i) => (
               <Reveal key={x.slug} delay={i * 50}>
-                <Link href={`${p}/industries/${x.slug}`} className="card hover group block h-full p-6">
+                <Link href={`${p}/industries/${x.slug}`} className="card hover spot group block h-full p-6">
                   <div className="mb-5 h-1 w-10 rounded bg-accent transition-all group-hover:w-20" />
                   <h3 className="text-lg font-bold">{x.title[locale]}</h3>
                   <p className="mt-2 text-sm leading-7 text-muted">{x.summary[locale]}</p>
@@ -108,7 +79,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               </Reveal>
             ))}
             <Reveal delay={250}>
-              <Link href={`${p}/request-quotation`} className="card hover flex h-full flex-col justify-between bg-brand p-6 !text-brandink" style={{ background: "var(--brand)" }}>
+              <Link href={`${p}/request-quotation`} className="card hover flex h-full flex-col justify-between p-6 !text-white" style={{ background: "linear-gradient(135deg,#06403d,#0b7a68)" }}>
                 <h3 className="text-lg font-bold">{ar ? "قطاع آخر؟" : "Another sector?"}</h3>
                 <p className="mt-2 text-sm opacity-90">{ar ? "شاركنا قطاعك ونطاق الخدمة للمراجعة الفنية." : "Share your sector and service scope for technical review."}</p>
                 <span className="mt-6 inline-flex items-center gap-2 text-sm font-bold">{t("quote", locale)} <Arrow /></span>
@@ -118,18 +89,24 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </Container>
       </section>
 
-      {/* ACCREDITATION */}
-      <section className="py-24">
-        <Container className="grid items-center gap-14 lg:grid-cols-2">
-          <Reveal>
-            <span className="eyebrow">{t("accreditations", locale)}</span>
-            <h2 className="mt-4 text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">{ar ? "ثقة معتمدة للتأكيد الفني" : "Accredited confidence for technical assurance"}</h2>
-            <p className="mt-5 text-lg leading-8 text-muted">{ar ? "تدعم الاعتمادات المعترف بها خدمات تقييم المطابقة في UTIC، وتعزّز الحياد والكفاءة الفنية وموثوقية الأداء." : "Recognised accreditation supports UTIC’s conformity assessment services, reinforcing impartiality, technical competence and dependable delivery."}</p>
-            <Link href={`${p}/accreditations`} className="btn btn-ghost mt-8">{t("viewAll", locale)} <Arrow /></Link>
+      {/* REGISTRATION */}
+      <section className="deep py-24">
+        <Container className="reg">
+          <Reveal className="reg-card">
+            <span className="text-xs uppercase tracking-[0.16em] text-[#f6dd9c]">{ar ? "المواصفات السعودية · مرجع السجل المنشور" : "SASO · Published directory reference"}</span>
+            <b className="reg-no">0131</b>
+            <span className="text-sm">United Team for Inspection &amp; Certification</span>
           </Reveal>
-          <Reveal delay={120} className="card marks relative grid place-items-center overflow-hidden p-10">
-            <div className="blueprint absolute inset-0 opacity-70" />
-            <Seal size={260} className="relative" />
+          <Reveal delay={100}>
+            <span className="eyebrow">{ar ? "التسجيل والنطاق" : "Registration & scope"}</span>
+            <h2 className="mt-4 text-3xl leading-tight sm:text-4xl lg:text-5xl">{ar ? "مرجع يمكن التحقق منه ونطاق محدد." : "A verifiable reference. A defined scope."}</h2>
+            <p className="mt-5 text-lg leading-8">{ar ? "تظهر UTIC في دليل الهيئة السعودية للمواصفات للشركات المسجلة في مجال التفتيش والتصديق تحت المرجع INSP 0131. ويتضمن القيد المنشور تصنيفات خدمية محددة، ولا ينبغي تفسيره باعتباره اعتمادًا شاملًا لكل خدمات UTIC." : "UTIC appears in the Saudi Standards (SASO) directory of registered inspection and certification companies under reference INSP 0131. The published entry displays specific service classifications. It should not be interpreted as blanket accreditation for every service offered by UTIC."}</p>
+            <ul className="reg-chips"><li>{ar ? "تصنيف مراكز صيانة وإصلاح المركبات" : "Classification of vehicle maintenance and repair centres"}</li><li>{ar ? "المقطورات ونصف المقطورات" : "Trailers and semi-trailers"}</li></ul>
+            <div className="mt-7 flex flex-wrap items-center gap-4">
+              <a href="https://saso.gov.sa/en/about/sectors/product-safety/Documents/Inspection-and-Examination-EN.pdf#page=44" target="_blank" rel="noopener noreferrer" className="btn btn-primary">{ar ? "عرض السجل الرسمي" : "View official directory"} <Arrow /></a>
+              <Link href={`${p}/accreditations`} className="btn uh-glass">{t("viewAll", locale)}</Link>
+            </div>
+            <p className="mt-3 text-sm opacity-75">{ar ? "تحقق من النطاق الحالي لدى الجهة المختصة." : "Confirm current scope with the relevant authority."}</p>
           </Reveal>
         </Container>
       </section>
@@ -141,10 +118,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {principles.map((x, i) => (
               <Reveal key={i} delay={i * 70}>
-                <div className="card h-full p-7">
-                  <span className="font-mono text-sm text-accent">0{i + 1}</span>
-                  <h3 className="mt-4 text-xl font-bold">{x.title[locale]}</h3>
-                  <p className="mt-2 leading-7 text-muted">{x.text[locale]}</p>
+                <div className="card spot h-full p-7">
+                  <div className="chead"><span className="ico">0{i + 1}</span><h3 className="text-xl">{x.title[locale]}</h3></div>
+                  <p className="mt-4 leading-7 text-muted">{x.text[locale]}</p>
                 </div>
               </Reveal>
             ))}
@@ -152,20 +128,21 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </Container>
       </section>
 
+      {/* FRAMEWORK */}
+      <section className="py-24">
+        <Container>
+          <SectionHead eyebrow={ar ? "إطار UTIC للتأكيد" : "The UTIC assurance framework"} title={ar ? "الثقة تُبنى من خلال منهج فني منضبط." : "Confidence is built through a disciplined technical approach."} text={ar ? "يساعد الإطار الواضح على إبقاء كل مهمة مركزة على المتطلبات والأدلة والتقييم المحايد والنتائج المفيدة." : "A clear framework helps every engagement stay focused on requirements, evidence, impartial evaluation and useful outcomes."} />
+          <Reveal><Framework locale={locale} /></Reveal>
+        </Container>
+      </section>
+
       {/* PROCESS */}
       <section className="py-24">
         <Container>
-          <SectionHead eyebrow={ar ? "كيف نعمل" : "How it works"} title={ar ? "ابدأ طلبك" : "Start your request"} text={ar ? "اختر الخدمة وسيقدّم فريقنا عرض السعر." : "Choose the required service and our team will provide a quotation."} />
-          <ol className="grid gap-5 md:grid-cols-4">
-            {steps.map((s, i) => (
-              <Reveal key={i} delay={i * 90}>
-                <li className="relative border-t-2 border-brand pt-6">
-                  <span className="absolute -top-[9px] start-0 h-4 w-4 rounded-full border-2 border-brand bg-bg" />
-                  <span className="font-mono text-4xl font-bold text-brand/30">0{i + 1}</span>
-                  <h3 className="mt-3 text-lg font-bold">{s.title[locale]}</h3>
-                  <p className="mt-2 text-sm leading-7 text-muted">{s.text[locale]}</p>
-                </li>
-              </Reveal>
+          <SectionHead eyebrow={ar ? "تعاقد شفاف" : "A transparent engagement"} title={ar ? "من أول تواصل إلى نتيجة موثقة." : "From first conversation to documented result."} text={ar ? "تسلسل عملي يساعد على وضوح المسؤوليات والنطاق والتواصل في كل مرحلة." : "A practical sequence designed to keep responsibilities, scope and communication clear."} />
+          <ol className="jr">
+            {journey.map((s, i) => (
+              <Reveal key={i} delay={i * 80}><li><span className="jn">{i + 1}</span><h3>{s.t[locale]}</h3><p>{s.p[locale]}</p></li></Reveal>
             ))}
           </ol>
         </Container>
@@ -198,14 +175,14 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <section className="pb-4">
         <Container>
           <Reveal className="relative overflow-hidden rounded-[28px] border border-line p-10 sm:p-16" >
-            <div className="absolute inset-0" style={{ background: "var(--brand)" }} />
+            <div className="deep absolute inset-0" />
             <div className="blueprint absolute inset-0 opacity-30" />
-            <div className="relative grid items-center gap-8 text-brandink md:grid-cols-[1fr_auto]">
+            <div className="relative grid items-center gap-8 text-white md:grid-cols-[1fr_auto]">
               <div>
-                <h2 className="text-3xl font-extrabold sm:text-5xl">{ar ? "اطلب عرض سعر وفق نطاق خدمتك الفعلي" : "Request a quotation based on your actual scope"}</h2>
+                <h2 className="text-3xl font-extrabold sm:text-5xl">{ar ? "الخدمة الفنية المناسبة تبدأ بمحادثة صحيحة." : "The right technical service begins with the right conversation."}</h2>
                 <p className="mt-4 max-w-2xl opacity-90">{ar ? "أخبرنا بنوع الخدمة والنطاق والتعقيد والمواقع والمتطلبات الفنية لنراجع طلبك ونقدّم عرضًا واضحًا." : "Share your service type, scope, complexity, sites and technical requirements so UTIC can review and provide a clear quotation."}</p>
               </div>
-              <Link href={`${p}/request-quotation`} className="btn btn-accent">{t("quote", locale)} <Arrow /></Link>
+              <Link href={`${p}/request-quotation`} className="btn btn-primary">{ar ? "ناقش متطلباتك" : "Discuss your requirements"} <Arrow /></Link>
             </div>
           </Reveal>
         </Container>

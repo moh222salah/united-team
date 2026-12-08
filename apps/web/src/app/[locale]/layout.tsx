@@ -4,6 +4,7 @@ import "../fonts.css";
 import "../globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { Spotlight } from "@/components/Spotlight";
 import { dirOf, isLocale, locales, t } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
@@ -42,6 +43,7 @@ export default async function RootLayout({ children, params }: { children: React
         <Header locale={locale} />
         <main id="main">{children}</main>
         <Footer locale={locale} />
+        <Spotlight />
       </body>
     </html>
   );

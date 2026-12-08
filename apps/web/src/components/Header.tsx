@@ -65,7 +65,7 @@ export function Header({ locale }: { locale: Locale }) {
           <LangSwitch locale={locale} />
           <ThemeToggle locale={locale} />
           <Link href={`${p}/verify`} className="hidden whitespace-nowrap rounded-full border border-white/25 px-3 py-1.5 text-xs font-semibold hover:bg-white/10 min-[1100px]:inline-flex">{t("verifyShort", locale)}</Link>
-          <Link href={`${p}/request-quotation`} className="btn btn-primary hidden whitespace-nowrap !px-4 !py-1.5 !text-[13px] min-[1100px]:inline-flex">{t("quote", locale)} <Arrow /></Link>
+          <Link href={`${p}/request-quotation`} className="btn btn-primary max-[1099px]:!hidden whitespace-nowrap !px-4 !py-1.5 !text-[13px]">{t("quote", locale)} <Arrow /></Link>
           <button onClick={() => setOpen(true)} aria-label={t("menu", locale)} className="grid h-9 w-9 place-items-center rounded-xl border border-white/25 bg-white/10 min-[880px]:hidden">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M3 7h18M3 12h18M3 17h18" /></svg>
           </button>
