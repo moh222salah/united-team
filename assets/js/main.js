@@ -30,6 +30,13 @@
       var a = p.split(":"); if (!(a[1] in en)) en[a[1]] = el.getAttribute(a[0]) || en[a[1]];
     });
   });
+  en["vm.t"] = "Certificate verification"; en["vm.s1"] = "Number"; en["vm.s2"] = "Checking"; en["vm.s3"] = "Result"; en["vm.lab"] = "Certificate number"; en["vm.go"] = "Verify now";
+  en["vm.hint0"] = "Type the number exactly as printed on the certificate."; en["vm.hintbad"] = "Use letters, digits and dashes (at least 6 characters)."; en["vm.hintok"] = "Looks right. Press Enter to verify.";
+  en["vm.c1"] = "Checking number format"; en["vm.c2"] = "Searching the UTIC record"; en["vm.c3"] = "Preparing your result";
+  en["vm.badt"] = "That number doesn't look right"; en["vm.badp"] = "A certificate number uses letters, digits and dashes and has at least 6 characters. Please check it and try again.";
+  en["vm.mant"] = "Manual confirmation needed"; en["vm.manp"] = "This website has no live certificate registry connected, so it can't confirm validity itself. Send the number to our team and they will confirm it for you.";
+  en["vm.validt"] = "Certificate confirmed"; en["vm.invt"] = "No match found"; en["vm.failt"] = "Service unavailable";
+  en["vm.mail"] = "Email verification request"; en["vm.copy"] = "Copy number"; en["vm.copied"] = "Copied"; en["vm.again"] = "Check another"; en["vm.close"] = "Close";
   en["cta.contact"] = "Contact UTIC"; en["close"] = "Close";
   en["foot.services"] = "Services"; en["foot.industries"] = "Industries"; en["foot.company"] = "Company"; en["foot.trust"] = "Trust"; en["foot.insights"] = "Insights"; en["foot.contact"] = "Contact";
   en["foot.about"] = "About Us"; en["foot.why"] = "Why UTIC"; en["foot.how"] = "How we work"; en["foot.careers"] = "Careers"; en["foot.partner"] = "Partner";
@@ -372,19 +379,95 @@
   /* ---------- forms ---------- */
   var say = function (el, kind, text) { el.className = "msg show " + kind; el.textContent = text; };
   var m = function (k) { return MSG[lang][k]; };
-  $$(".verify-form").forEach(function (f) {
-    var out = $(".msg", f), input = $("input[name=cert]", f);
-    f.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var v = input.value.trim();
-      if (!v) { say(out, "err", m("certEmpty")); input.focus(); return; }
-      if (!CFG.verifyEndpoint) { say(out, "info", m("certOffline")); return; }
-      say(out, "info", m("certChecking"));
-      fetch(CFG.verifyEndpoint + (CFG.verifyEndpoint.indexOf("?") > -1 ? "&" : "?") + "cert=" + encodeURIComponent(v), { headers: { Accept: "application/json" } })
-        .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-        .then(function (j) { j && j.valid ? say(out, "ok", m("certValid")) : say(out, "err", m("certInvalid")); })
-        .catch(function () { say(out, "err", m("failed")); });
+  /* ---------- certificate verification dialog ---------- */
+  var vm = null, vmLast = null, vmSrc = null, vmBusy = 0;
+  var CERT_RE = /^[A-Z0-9][A-Z0-9\-\/ ]{5,39}$/i;
+  function vmBuild() {
+    var d = document.createElement("div"); d.className = "vm"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-labelledby", "vmT");
+    d.innerHTML = '<div class="vm-card"><button type="button" class="vm-x" data-vm="close"></button><h2 class="vm-h" id="vmT">' + ic("i-fingerprint") + '<span data-v="vm.t"></span></h2>' +
+      '<ol class="vm-steps"><li data-s="1" data-v="vm.s1"></li><li data-s="2" data-v="vm.s2"></li><li data-s="3" data-v="vm.s3"></li></ol>' +
+      '<div class="vm-st" data-st="1"><label class="vm-lab" for="vmIn" data-v="vm.lab"></label><input id="vmIn" class="vm-in" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="UTIC-0000-0000"><p class="vm-hint" aria-live="polite"></p><button type="button" class="btn gold lg vm-go" data-vm="go" data-v="vm.go"></button></div>' +
+      '<div class="vm-st" data-st="2"><ul class="vm-chk"><li><i class="dot2"></i><span data-v="vm.c1"></span></li><li><i class="dot2"></i><span data-v="vm.c2"></span></li><li><i class="dot2"></i><span data-v="vm.c3"></span></li></ul></div>' +
+      '<div class="vm-st" data-st="3"><div class="vm-res"></div></div></div>';
+    document.body.appendChild(d);
+    d.addEventListener("mousedown", function (e) { if (e.target === d) vmClose(); });
+    d.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-vm]"); if (!b) return; var a = b.getAttribute("data-vm");
+      if (a === "close") vmClose(); else if (a === "go") vmRun(); else if (a === "again") { $("#vmIn").value = ""; vmStage(1); vmHint(); $("#vmIn").focus(); }
+      else if (a === "copy") { var n = $(".vm-num", d); try { navigator.clipboard.writeText(n.textContent); b.textContent = ui("vm.copied"); } catch (x) {} }
     });
+    $("#vmIn", d).addEventListener("input", function () { this.value = this.value.toUpperCase(); vmHint(); });
+    d.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && e.target.id === "vmIn") { e.preventDefault(); vmRun(); }
+      else if (e.key === "Tab") { var f = $$("button:not([disabled]),input", d).filter(function (x) { return x.offsetParent; }); if (!f.length) return; var a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+    });
+    return d;
+  }
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && vm && vm.classList.contains("open")) vmClose(); });
+  function vmText() {
+    $$("[data-v]", vm).forEach(function (el) { el.textContent = ui(el.getAttribute("data-v")); });
+    $(".vm-x", vm).textContent = "×"; $(".vm-x", vm).setAttribute("aria-label", ui("close"));
+  }
+  function vmHint() {
+    var v = $("#vmIn", vm).value.trim(), h = $(".vm-hint", vm);
+    if (!v) { h.className = "vm-hint"; h.textContent = ui("vm.hint0"); return; }
+    var ok = CERT_RE.test(v); h.className = "vm-hint " + (ok ? "ok" : (v.length > 5 ? "bad" : "")); h.textContent = ok ? ui("vm.hintok") : (v.length > 5 ? ui("vm.hintbad") : ui("vm.hint0"));
+  }
+  function vmStage(n) {
+    $$(".vm-st", vm).forEach(function (el) { el.classList.toggle("on", el.getAttribute("data-st") == n); });
+    $$(".vm-steps li", vm).forEach(function (li) { var k = +li.getAttribute("data-s"); li.classList.toggle("on", k === n); li.classList.toggle("done", k < n); });
+  }
+  function vmOpen(src, val) {
+    if (!vm) vm = vmBuild();
+    vmSrc = src; vmLast = document.activeElement; vmBusy++; vmText();
+    $("#vmIn", vm).value = (val || "").toUpperCase(); vmStage(1); vmHint();
+    var r = src.getBoundingClientRect(), card = $(".vm-card", vm);
+    card.style.transformOrigin = (r.left + r.width / 2) + "px " + (r.top + r.height / 2 - card.getBoundingClientRect().top) + "px";
+    document.body.classList.add("vm-lock"); vm.classList.add("open");
+    var i = $("#vmIn", vm); i.focus(); var L = i.value.length; try { i.setSelectionRange(L, L); } catch (x) {}
+  }
+  function vmClose() {
+    if (!vm) return; vmBusy++; vm.classList.remove("open"); document.body.classList.remove("vm-lock");
+    if (vmSrc) { var i = $("input[name=cert]", vmSrc); if (i) i.value = ""; var o = $(".msg", vmSrc); if (o) o.className = "msg"; }
+    if (vmLast && vmLast.focus) vmLast.focus();
+  }
+  function vmResult(kind, title, text, num) {
+    var res = $(".vm-res", vm), mailBody = encodeURIComponent((lang === "ar" ? "طلب تأكيد صحة شهادة\nرقم الشهادة: " : "Certificate verification request\nCertificate number: ") + num);
+    var em = (CFG.email || "quality@utic-sa.com");
+    res.className = "vm-res " + kind;
+    res.innerHTML = '<div class="vm-badge">' + (kind === "ok" ? "✓" : kind === "bad" ? "!" : "✉") + "</div><h3>" + esc(title) + "</h3><p>" + esc(text) + '</p><div class="vm-num">' + esc(num) + '</div><div class="vm-act">' +
+      (kind === "man" ? '<a class="btn gold" href="mailto:' + em + "?subject=" + encodeURIComponent(lang === "ar" ? "طلب تأكيد شهادة" : "Certificate verification request") + "&body=" + mailBody + '">' + esc(ui("vm.mail")) + "</a>" : "") +
+      '<button type="button" class="btn glass" data-vm="copy">' + esc(ui("vm.copy")) + '</button><button type="button" class="btn glass" data-vm="again">' + esc(ui("vm.again")) + "</button></div>";
+    vmStage(3);
+  }
+  function vmRun() {
+    var v = $("#vmIn", vm).value.trim(), my = ++vmBusy;
+    if (!CERT_RE.test(v)) { vmHint(); $("#vmIn", vm).focus(); return; }
+    vmStage(2);
+    var li = $$(".vm-chk li", vm); li.forEach(function (x) { x.className = ""; });
+    var reducedT = reduce ? 0 : 1, gap = 320 * reducedT, remote = null, done = false;
+    function tick(i) {
+      if (my !== vmBusy) return;
+      if (i > 0) li[i - 1].className = "ok";
+      if (i === 3) {
+        if (!CFG.verifyEndpoint) return vmResult("man", ui("vm.mant"), ui("vm.manp"), v);
+        if (remote) return remote.then(finish); return;
+      }
+      li[i].className = "run"; setTimeout(function () { tick(i + 1); }, gap);
+    }
+    function finish(j) {
+      if (my !== vmBusy) return;
+      if (j === "err") vmResult("bad", ui("vm.failt"), MSG[lang].failed, v);
+      else if (j && j.valid) vmResult("ok", ui("vm.validt"), MSG[lang].certValid, v);
+      else vmResult("bad", ui("vm.invt"), MSG[lang].certInvalid, v);
+    }
+    if (CFG.verifyEndpoint) remote = fetch(CFG.verifyEndpoint + (CFG.verifyEndpoint.indexOf("?") > -1 ? "&" : "?") + "cert=" + encodeURIComponent(v), { headers: { Accept: "application/json" } }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function () { return "err"; });
+    tick(0);
+  }
+  $$(".verify-form").forEach(function (f) {
+    var inp = $("input[name=cert]", f);
+    inp.addEventListener("input", function () { if (inp.value.trim()) vmOpen(f, inp.value.trim()); });
+    f.addEventListener("submit", function (e) { e.preventDefault(); vmOpen(f, inp.value.trim()); });
   });
   var qf = $("#quoteForm"), qm = $("#formMsg");
   qf.addEventListener("submit", function (e) {
@@ -440,10 +523,10 @@
   /* golden dust */
   (function () {
     var cv = $("#dust"); if (!cv || reduce) return;
-    var cx = cv.getContext("2d"), W = 0, H = 0, ps = [], vis = true, dpr = Math.min(devicePixelRatio || 1, 2);
+    var cx = cv.getContext("2d"), W = 0, H = 0, ps = [], vis = true, dpr = innerWidth < 760 ? 1 : Math.min(devicePixelRatio || 1, 1.5);
     function size() { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); }
     function mk() { return { x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.8 + .4, v: Math.random() * .35 + .1, d: Math.random() * 2 - 1, a: Math.random() * .6 + .2, t: Math.random() * 6.28 }; }
-    size(); for (var i = 0; i < Math.min(70, Math.round(innerWidth / 22)); i++) ps.push(mk());
+    size(); for (var i = 0; i < Math.min(innerWidth < 760 ? 22 : 46, Math.round(innerWidth / 26)); i++) ps.push(mk());
     addEventListener("resize", size);
     if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }).observe(cv);
     (function loop() {
@@ -452,9 +535,8 @@
         ps.forEach(function (p) {
           p.y -= p.v; p.x += Math.sin(p.t += .01) * .3 + p.d * .1;
           if (p.y < -5) { p.y = H + 5; p.x = Math.random() * W; }
-          var g = cx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
-          g.addColorStop(0, "rgba(255,226,150," + p.a + ")"); g.addColorStop(1, "rgba(255,226,150,0)");
-          cx.fillStyle = g; cx.beginPath(); cx.arc(p.x, p.y, p.r * 4, 0, 6.283); cx.fill();
+          cx.fillStyle = "rgba(255,226,150," + (p.a * .35).toFixed(2) + ")"; cx.beginPath(); cx.arc(p.x, p.y, p.r * 3, 0, 6.283); cx.fill();
+          cx.fillStyle = "rgba(255,236,190," + p.a.toFixed(2) + ")"; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.283); cx.fill();
         });
       }
       requestAnimationFrame(loop);

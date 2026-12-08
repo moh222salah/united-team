@@ -15,6 +15,8 @@
 <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
 <link rel="preload" as="image" href="assets/img/hero-1.svg">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/fraunces-latin-wght-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/instrument-sans-latin-wght-normal.woff2">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
 <link rel="stylesheet" href="assets/css/styles.css">
 <script>
 /* Runs before first paint so the stored or system theme/language never flashes. */
@@ -420,7 +422,6 @@ d.dataset.theme=t;d.lang=l;d.dir=l==="ar"?"rtl":"ltr";d.classList.add("js")})();
       </form>
     </div>
     <div class="foot-cols" id="footCols"></div>
-    <div class="foot-mark" aria-hidden="true">UTIC</div>
     <div class="foot-legal">
       <span>© <span id="year">2026</span> United Team for Inspection and Certification (UTIC). <span data-t="foot.rights">All rights reserved.</span></span>
       <button class="totop" id="toTop" type="button" aria-label="Back to top" data-ta="aria-label:totop"><svg class="ic"><use href="#i-up"/></svg></button>
@@ -432,8 +433,8 @@ d.dataset.theme=t;d.lang=l;d.dir=l==="ar"?"rtl":"ltr";d.classList.add("js")})();
   <div class="dlg-in" id="svcDlgBody"></div>
 </dialog>
 
-<script src="assets/js/config.js"></script>
-<script src="assets/js/data.js"></script>
-<script src="assets/js/main.js"></script>
+<script defer src="assets/js/config.js"></script>
+<script defer src="assets/js/data.js"></script>
+<script defer src="assets/js/main.js"></script>
 </body>
 </html>
