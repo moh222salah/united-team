@@ -36,7 +36,7 @@ export function VerifyBox({ locale }: { locale: Locale; compact?: boolean }) {
     const k = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
     addEventListener("keydown", k);
     return () => { document.body.style.overflow = ""; removeEventListener("keydown", k); };
-  }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [open]);
 
   useEffect(() => { if (stage === "input") { const i = inp.current; if (i) { i.focus(); const n = i.value.length; i.setSelectionRange(n, n); } } }, [stage]);
 

@@ -4,6 +4,7 @@ import type { Locale } from "@/lib/i18n";
 
 export function ThemeToggle({ locale }: { locale: Locale }) {
   const [dark, setDark] = useState(false);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- read the theme the inline script set before hydration
   useEffect(() => setDark(document.documentElement.dataset.theme === "dark"), []);
   const toggle = () => {
     const next = dark ? "light" : "dark";

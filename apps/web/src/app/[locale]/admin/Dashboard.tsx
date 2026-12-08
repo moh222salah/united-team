@@ -28,6 +28,7 @@ export function Dashboard({ locale }: { locale: Locale }) {
     setAuthed(true);
   }, []);
 
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- fetch data on tab change
   useEffect(() => { load(tab); }, [tab, load]);
 
   async function login(e: React.FormEvent<HTMLFormElement>) {
