@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="620" viewBox="0 0 1440 620" role="img" aria-labelledby="title desc">
+<title id="title">UTIC platform architecture</title>
+<desc id="desc">A system diagram showing the browser, Next.js application, secure BFF, Laravel REST API and PostgreSQL, with a separate static website edition and Docker Compose infrastructure.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#041b19"/><stop offset="1" stop-color="#082f2b"/></linearGradient>
+ <linearGradient id="card" x2="1" y2="1"><stop stop-color="#10473f"/><stop offset="1" stop-color="#082722"/></linearGradient>
+ <linearGradient id="gold" x2="1"><stop stop-color="#fff0bf"/><stop offset=".5" stop-color="#e3b24c"/><stop offset="1" stop-color="#9e742b"/></linearGradient>
+ <linearGradient id="mint" x2="1"><stop stop-color="#55e5c3"/><stop offset="1" stop-color="#12a98b"/></linearGradient>
+ <filter id="shadow" x="-20%" y="-30%" width="140%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="9"/><feOffset dy="9"/><feComponentTransfer><feFuncA type="linear" slope=".35"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#d9b96c"/></marker>
+ <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#c6dfd3" stroke-opacity=".045"/></pattern>
+</defs>
+<rect width="1440" height="620" rx="24" fill="url(#bg)"/><rect width="1440" height="620" rx="24" fill="url(#grid)"/>
+<text x="72" y="72" fill="#f4eddb" font-family="Arial,sans-serif" font-size="30" font-weight="700" letter-spacing="2">A CONNECTED ASSURANCE PLATFORM</text>
+<text x="74" y="105" fill="#91b7a9" font-family="Arial,sans-serif" font-size="16">Localized experience · Secure application layer · Governed API · Structured data</text>
+<g font-family="Arial,sans-serif" filter="url(#shadow)">
+ <g transform="translate(60 188)">
+  <path d="M0 14 18 0H228L210 14Z" fill="#ffffff" fill-opacity=".12" stroke="#2c8f7b" stroke-opacity=".7"/>
+  <rect x="0" y="14" width="210" height="188" rx="15" fill="url(#card)" stroke="#2c8f7b" stroke-width="1.5"/>
+  <path d="M210 29 228 14V188L210 202Z" fill="#031c1a" stroke="#2c8f7b" stroke-opacity=".65"/>
+  <circle cx="28" cy="44" r="13" fill="#2c8f7b" fill-opacity=".35" stroke="#2c8f7b"/>
+  <text x="28" y="48" fill="#f5edda" text-anchor="middle" font-size="10" font-weight="700">01</text>
+  <text x="22" y="91" fill="#f8eed7" font-size="18" font-weight="700">CLIENT</text>
+  <text x="22" y="125" fill="#d1e3d8" font-size="14">Browser experience</text>
+  <text x="22" y="151" fill="#a5c8b8" font-size="13">AR / EN · RTL / LTR</text>
+  <text x="22" y="173" fill="#a5c8b8" font-size="13">light + dark UI</text>
+ </g><g transform="translate(336 188)">
+  <path d="M0 14 18 0H228L210 14Z" fill="#ffffff" fill-opacity=".12" stroke="#256d66" stroke-opacity=".7"/>
+  <rect x="0" y="14" width="210" height="188" rx="15" fill="url(#card)" stroke="#256d66" stroke-width="1.5"/>
+  <path d="M210 29 228 14V188L210 202Z" fill="#031c1a" stroke="#256d66" stroke-opacity=".65"/>
+  <circle cx="28" cy="44" r="13" fill="#256d66" fill-opacity=".35" stroke="#256d66"/>
+  <text x="28" y="48" fill="#f5edda" text-anchor="middle" font-size="10" font-weight="700">02</text>
+  <text x="22" y="91" fill="#f8eed7" font-size="18" font-weight="700">NEXT.JS 16</text>
+  <text x="22" y="125" fill="#d1e3d8" font-size="14">Web application</text>
+  <text x="22" y="151" fill="#a5c8b8" font-size="13">React 19 · App Router</text>
+  <text x="22" y="173" fill="#a5c8b8" font-size="13">localized routes</text>
+ </g><g transform="translate(612 188)">
+  <path d="M0 14 18 0H228L210 14Z" fill="#ffffff" fill-opacity=".12" stroke="#236a62" stroke-opacity=".7"/>
+  <rect x="0" y="14" width="210" height="188" rx="15" fill="url(#card)" stroke="#236a62" stroke-width="1.5"/>
+  <path d="M210 29 228 14V188L210 202Z" fill="#031c1a" stroke="#236a62" stroke-opacity=".65"/>
+  <circle cx="28" cy="44" r="13" fill="#236a62" fill-opacity=".35" stroke="#236a62"/>
+  <text x="28" y="48" fill="#f5edda" text-anchor="middle" font-size="10" font-weight="700">03</text>
+  <text x="22" y="91" fill="#f8eed7" font-size="18" font-weight="700">SECURE BFF</text>
+  <text x="22" y="125" fill="#d1e3d8" font-size="14">Route handlers</text>
+  <text x="22" y="151" fill="#a5c8b8" font-size="13">HttpOnly cookie</text>
+  <text x="22" y="173" fill="#a5c8b8" font-size="13">token forwarding</text>
+ </g><g transform="translate(888 188)">
+  <path d="M0 14 18 0H228L210 14Z" fill="#ffffff" fill-opacity=".12" stroke="#8a6a36" stroke-opacity=".7"/>
+  <rect x="0" y="14" width="210" height="188" rx="15" fill="url(#card)" stroke="#8a6a36" stroke-width="1.5"/>
+  <path d="M210 29 228 14V188L210 202Z" fill="#031c1a" stroke="#8a6a36" stroke-opacity=".65"/>
+  <circle cx="28" cy="44" r="13" fill="#8a6a36" fill-opacity=".35" stroke="#8a6a36"/>
+  <text x="28" y="48" fill="#f5edda" text-anchor="middle" font-size="10" font-weight="700">04</text>
+  <text x="22" y="91" fill="#f8eed7" font-size="18" font-weight="700">LARAVEL 13</text>
+  <text x="22" y="125" fill="#d1e3d8" font-size="14">REST API · Sanctum</text>
+  <text x="22" y="151" fill="#a5c8b8" font-size="13">public + admin routes</text>
+  <text x="22" y="173" fill="#a5c8b8" font-size="13">validation · rate limits</text>
+ </g><g transform="translate(1164 188)">
+  <path d="M0 14 18 0H228L210 14Z" fill="#ffffff" fill-opacity=".12" stroke="#376c62" stroke-opacity=".7"/>
+  <rect x="0" y="14" width="210" height="188" rx="15" fill="url(#card)" stroke="#376c62" stroke-width="1.5"/>
+  <path d="M210 29 228 14V188L210 202Z" fill="#031c1a" stroke="#376c62" stroke-opacity=".65"/>
+  <circle cx="28" cy="44" r="13" fill="#376c62" fill-opacity=".35" stroke="#376c62"/>
+  <text x="28" y="48" fill="#f5edda" text-anchor="middle" font-size="10" font-weight="700">05</text>
+  <text x="22" y="91" fill="#f8eed7" font-size="18" font-weight="700">POSTGRESQL 16</text>
+  <text x="22" y="125" fill="#d1e3d8" font-size="14">Relational storage</text>
+  <text x="22" y="151" fill="#a5c8b8" font-size="13">certificates · articles</text>
+  <text x="22" y="173" fill="#a5c8b8" font-size="13">submissions · users</text>
+ </g>
+</g>
+<g fill="none" stroke="url(#gold)" stroke-width="3" marker-end="url(#arrow)">
+ <path d="M276 285H326"/><path d="M552 285H602"/><path d="M828 285H878"/><path d="M1104 285H1154"/>
+</g>
+<g fill="#fff0bd">
+ <circle cx="301" cy="285" r="5"><animate attributeName="r" values="3;7;3" dur="1.7s" repeatCount="indefinite"/><animate attributeName="opacity" values=".4;1;.4" dur="1.7s" repeatCount="indefinite"/></circle><circle cx="577" cy="285" r="5"><animate attributeName="r" values="3;7;3" dur="1.7s" repeatCount="indefinite"/><animate attributeName="opacity" values=".4;1;.4" dur="1.7s" repeatCount="indefinite"/></circle><circle cx="853" cy="285" r="5"><animate attributeName="r" values="3;7;3" dur="1.7s" repeatCount="indefinite"/><animate attributeName="opacity" values=".4;1;.4" dur="1.7s" repeatCount="indefinite"/></circle><circle cx="1129" cy="285" r="5"><animate attributeName="r" values="3;7;3" dur="1.7s" repeatCount="indefinite"/><animate attributeName="opacity" values=".4;1;.4" dur="1.7s" repeatCount="indefinite"/></circle>
+</g>
+<g font-family="Arial,sans-serif">
+ <rect x="336" y="444" width="504" height="105" rx="15" fill="#0b3933" stroke="#25b99a" stroke-opacity=".8"/>
+ <path d="M354 459 365 450H822L811 459Z" fill="#ffffff" fill-opacity=".1"/>
+ <text x="364" y="483" fill="#e7c678" font-size="13" font-weight="700" letter-spacing="1.5">PARALLEL PRESENTATION LAYER</text>
+ <text x="364" y="514" fill="#f8f2e5" font-size="20" font-weight="700">Static edition · index.html + assets/</text>
+ <text x="364" y="536" fill="#a7c8b9" font-size="13">No build step · hosted independently on GitHub Pages</text>
+ <path d="M164 390V496H326" fill="none" stroke="#24c7a4" stroke-width="2.5" stroke-dasharray="8 8"><animate attributeName="stroke-dashoffset" values="0;32" dur="2s" repeatCount="indefinite"/></path>
+ <rect x="888" y="444" width="492" height="105" rx="15" fill="#0b3933" stroke="#d8b45a" stroke-opacity=".8"/>
+ <text x="916" y="483" fill="#e7c678" font-size="13" font-weight="700" letter-spacing="1.5">CONTAINER ORCHESTRATION</text>
+ <text x="916" y="514" fill="#f8f2e5" font-size="20" font-weight="700">Docker Compose</text>
+ <text x="916" y="536" fill="#a7c8b9" font-size="13">Web · API · PostgreSQL · persistent database volume</text>
+ <path d="M994 391V430" stroke="#d9b96c" stroke-width="2.5" stroke-dasharray="4 7"><animate attributeName="stroke-dashoffset" values="0;22" dur="2s" repeatCount="indefinite"/></path>
+</g>
+<text x="72" y="590" fill="#779b8d" font-family="Arial,sans-serif" font-size="12" letter-spacing="1.5">UTIC · UNITED TEAM FOR INSPECTION AND CERTIFICATION</text>
+</svg>
