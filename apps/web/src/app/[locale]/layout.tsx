@@ -23,8 +23,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       locale === "ar"
         ? "خدمات الفحص والتفتيش واعتماد المنتجات وشهادات ISO والمعايرة والتدريب وفق أعلى المعايير الدولية."
         : "Inspection, product certification, ISO certification, calibration, testing and training to the highest international standards.",
-    alternates: { languages: { ar: "/ar", en: "/en" } },
-    openGraph: { title, siteName: site.short, locale: locale === "ar" ? "ar_SA" : "en_US", type: "website" },
+    alternates: { canonical: `/${locale}`, languages: { ar: "/ar", en: "/en" } },
+    openGraph: { title, description: locale === "ar" ? "ضمان مستقل وثقة فنية." : "Independent assurance. Technical confidence.", siteName: site.short, locale: locale === "ar" ? "ar_SA" : "en_US", type: "website" },
   };
 }
 
@@ -37,6 +37,9 @@ export default async function RootLayout({ children, params }: { children: React
     <html lang={locale} dir={dirOf(locale)} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <link rel="preload" as="font" type="font/woff2" crossOrigin="anonymous" href="/fonts/fraunces-latin-wght-normal.woff2" />
+        <link rel="preload" as="font" type="font/woff2" crossOrigin="anonymous" href="/fonts/instrument-sans-latin-wght-normal.woff2" />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", name: site.name.en, alternateName: ["UTIC", site.name.ar], url: site.url, email: site.email, telephone: site.phone.replace(/\s/g, ""), address: { "@type": "PostalAddress", addressLocality: "Najran", addressCountry: "SA" }, sameAs: site.socials.map((x) => x.href) }) }} />
       </head>
       <body>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-brandink">{t("skip", locale)}</a>
