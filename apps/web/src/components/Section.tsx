@@ -12,13 +12,12 @@ export function SectionHead({ eyebrow, title, text, center = false }: { eyebrow:
 
 export function PageHero({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) {
   return (
-    <section className="relative overflow-hidden border-b border-line">
+    <section className="hero-deep relative overflow-hidden">
       <div className="blueprint absolute inset-0" />
-      <div className="glow absolute inset-0" />
-      <div className="relative mx-auto max-w-7xl px-6 py-20 lg:py-28">
+      <div className="relative mx-auto max-w-7xl px-6 py-20 lg:py-24">
         <span className="eyebrow">{eyebrow}</span>
         <h1 className="mt-5 max-w-4xl text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">{title}</h1>
-        {text && <p className="mt-6 max-w-2xl text-lg leading-8 text-muted">{text}</p>}
+        {text && <p className="mt-6 max-w-2xl text-lg leading-8">{text}</p>}
       </div>
     </section>
   );

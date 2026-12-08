@@ -31,38 +31,28 @@ export function Header({ locale }: { locale: Locale }) {
   ];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-bg/80 backdrop-blur-xl">
-      <div className="hidden border-b border-line bg-bg2 text-xs text-muted lg:block">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-1.5">
-          <span className="font-mono tracking-wide">ISO/IEC 17020 · 17065 · 17025 · 17021</span>
-          <div className="flex items-center gap-5">
-            <a href={`tel:${site.phone.replace(/\s/g, "")}`} dir="ltr" className="hover:text-brand">{site.phone}</a>
-            <Link href={`${p}/verify`} className="font-semibold text-brand hover:underline">{t("verify", locale)}</Link>
-            <Link href={`${p}/admin`} className="hover:text-brand">{t("login", locale)}</Link>
-          </div>
-        </div>
-      </div>
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-3">
+    <header className="site-hd sticky top-0 z-50">
+      <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6">
         <Link href={p} className="flex items-center gap-3" aria-label={site.name[locale]}>
           <Logo />
           <span className="leading-tight">
-            <span className="block text-lg font-extrabold tracking-tight">{site.short}</span>
-            <span className="hidden text-[11px] text-muted sm:block">{locale === "ar" ? "التفتيش والمطابقة" : "Inspection & Certification"}</span>
+            <span className="block font-[family-name:var(--font-display)] text-xl font-bold tracking-wide">{site.short}</span>
+            <span className="hidden text-[9px] uppercase tracking-[0.16em] opacity-65 xl:block">{locale === "ar" ? "التفتيش والمطابقة" : "Inspection & Certification"}</span>
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
+        <nav className="mx-auto hidden items-center min-[880px]:flex" aria-label="Main">
           {nav.map((n) => (
             <div key={n.href} className="group relative">
-              <Link href={n.href} className="flex items-center whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-medium text-ink/80 transition hover:bg-brandsoft hover:text-brand">
+              <Link href={n.href} className="navlink flex items-center whitespace-nowrap rounded-lg px-2 py-2 text-[13px] font-medium transition xl:px-3 xl:text-sm">
                 {n.label}
                 {n.children && <span className="ms-1 text-[10px] opacity-60">▾</span>}
               </Link>
               {n.children && (
                 <div className="invisible absolute start-0 top-full w-72 translate-y-2 pt-2 opacity-0 transition group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
-                  <div className="card marks p-2">
+                  <div className="card marks p-2 !bg-[#052d2c] !border-white/15 text-[#eef6f3]">
                     {n.children.map((c) => (
-                      <Link key={c.href} href={c.href} className="block rounded-lg px-3 py-2 text-sm hover:bg-brandsoft hover:text-brand">{c.label}</Link>
+                      <Link key={c.href} href={c.href} className="block rounded-lg px-3 py-2 text-sm hover:bg-white/10 hover:text-[#f6dd9c]">{c.label}</Link>
                     ))}
                   </div>
                 </div>
@@ -74,15 +64,16 @@ export function Header({ locale }: { locale: Locale }) {
         <div className="flex items-center gap-2">
           <LangSwitch locale={locale} />
           <ThemeToggle locale={locale} />
-          <Link href={`${p}/request-quotation`} className="btn btn-primary hidden whitespace-nowrap !py-2.5 md:inline-flex">{t("quote", locale)} <Arrow /></Link>
-          <button onClick={() => setOpen(true)} aria-label={t("menu", locale)} className="grid h-10 w-10 place-items-center rounded-full border border-line lg:hidden">
+          <Link href={`${p}/verify`} className="hidden whitespace-nowrap rounded-full border border-white/25 px-3 py-1.5 text-xs font-semibold hover:bg-white/10 min-[1100px]:inline-flex">{t("verifyShort", locale)}</Link>
+          <Link href={`${p}/request-quotation`} className="btn btn-primary hidden whitespace-nowrap !px-4 !py-1.5 !text-[13px] min-[1100px]:inline-flex">{t("quote", locale)} <Arrow /></Link>
+          <button onClick={() => setOpen(true)} aria-label={t("menu", locale)} className="grid h-9 w-9 place-items-center rounded-xl border border-white/25 bg-white/10 min-[880px]:hidden">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M3 7h18M3 12h18M3 17h18" /></svg>
           </button>
         </div>
       </div>
 
       {open && (
-        <div className="fixed inset-0 z-[60] overflow-y-auto bg-bg lg:hidden" role="dialog" aria-modal="true">
+        <div className="fixed inset-0 z-[60] overflow-y-auto bg-bg text-ink min-[880px]:hidden" role="dialog" aria-modal="true">
           <div className="flex items-center justify-between border-b border-line px-6 py-4">
             <span className="flex items-center gap-3 font-extrabold"><Logo />{site.short}</span>
             <button onClick={() => setOpen(false)} aria-label={t("close", locale)} className="grid h-10 w-10 place-items-center rounded-full border border-line">✕</button>
