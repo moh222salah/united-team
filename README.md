@@ -24,6 +24,52 @@
 
 ---
 
+## Live deployment
+
+| | |
+|---|---|
+| Live site | https://united-team-psi.vercel.app |
+| Host | Vercel project `united-team`, root directory `apps/web` |
+| Database | Neon Postgres attached through the Vercel Marketplace (`DATABASE_URL`) |
+| Console | `/ar/admin` or `/en/admin` |
+| Certificate verification | `/ar/verify` or `/en/verify` (try `UTIC-DEMO-0001`) |
+
+The deployed application is the Next.js app in `apps/web`. It reads and writes Postgres directly
+(`pg` pool in `apps/web/src/lib/db.ts`), creates its own tables and seed on first request
+(`apps/web/src/lib/schema.ts`), and keeps the administrator session in a signed HttpOnly cookie
+with scrypt password hashes. The seeded owner row is created once and is never overwritten, so a
+rotated password survives every deployment.
+
+Environment for a Vercel deployment:
+
+```text
+DATABASE_URL    Postgres connection string (Neon provides it)
+SESSION_SECRET  long random string used to sign the session cookie
+```
+
+**The Laravel API in `apps/api` is not used by the deployed application.** It remains in the
+repository for the Docker Compose stack described below, and the Next.js route handlers now cover
+everything the deployed app needs. Nothing in the live site calls PHP.
+
+### What works, and what does not
+
+| Area | State |
+|---|---|
+| Bilingual public site (Arabic RTL, English LTR, light and dark) | Works |
+| Certificate verification against Postgres | Works |
+| Enquiry forms (quotation, contact, partner, career) with validation and honeypot | Works, rows land in the console |
+| Admin console: requests, status changes, certificates, articles, statistics | Works |
+| Change the console password from the dashboard | Works, and signs every session out |
+| Password reset by email | Not built |
+| File uploads on the careers form | Not built; the CV field takes a URL |
+| Transactional email on a new enquiry | Not built; a new enquiry appears in the console only |
+| Rate limiting on the public forms | Not built; validation and the honeypot only |
+| The Laravel API and the Docker Compose stack | Present and tested locally, not part of the Vercel deployment |
+| Static edition on GitHub Pages | Unchanged, still served separately from the live app |
+| Seeded content | Two certificates marked `UTIC-DEMO-` and four short articles, meant to be replaced from the console |
+
+---
+
 ## The platform
 
 **UTIC (United Team for Inspection and Certification)** is a bilingual digital platform for presenting conformity-assessment services and managing the workflows behind them. The repository contains two presentation experiences, a Laravel API, an authenticated administration area, and a Docker-based local stack.
@@ -80,7 +126,7 @@ The repository keeps the public experience, server-side session boundary, API an
 | Web application | Next.js App Router, React, TypeScript, Tailwind CSS v4 | Localized public pages and admin interface |
 | Locale routing | `apps/web/src/proxy.ts` | Routes visitors to `/ar` or `/en` |
 | BFF / session boundary | Next.js route handlers | Forwards approved API requests and keeps the Sanctum token in an HttpOnly cookie |
-| API | Laravel 13 REST + Sanctum | Validation, certificate lookup, articles, forms and protected admin resources |
+| API | Laravel 13 REST + Sanctum (Docker stack only) | Validation, certificate lookup, articles, forms and protected admin resources. The Vercel deployment does not call it; Next.js route handlers talk to Postgres instead. |
 | Database | PostgreSQL 16 | Users, submissions, certificates and articles |
 | Containers | Docker Compose | Runs web, API and database services together |
 
