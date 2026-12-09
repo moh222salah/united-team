@@ -12,6 +12,8 @@ import { industries, principles, services, fallbackArticles, type Article } from
 import { apiGet } from "@/lib/api";
 import { isLocale, t } from "@/lib/i18n";
 
+export const dynamic = "force-dynamic";
+
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();

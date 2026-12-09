@@ -6,6 +6,8 @@ import { apiGet } from "@/lib/api";
 import { getLocale } from "@/lib/page";
 import { t } from "@/lib/i18n";
 
+export const dynamic = "force-dynamic";
+
 export default async function Insights({ params }: { params: Promise<{ locale: string }> }) {
   const locale = await getLocale(params);
   const ar = locale === "ar";

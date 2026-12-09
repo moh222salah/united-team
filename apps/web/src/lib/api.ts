@@ -1,13 +1,19 @@
-const base = process.env.API_URL ?? "http://localhost:8000";
+import { getArticle, listArticles } from "./store";
 
-export async function apiGet<T>(path: string, revalidate = 60): Promise<T | null> {
+/**
+ * Server-side reads for the public pages. The pages were written against a REST API;
+ * they now read the same records straight from Postgres, so a failed query falls back
+ * to the bundled content instead of an empty section.
+ */
+export async function apiGet<T>(path: string, _revalidate = 60): Promise<T | null> {
   try {
-    const res = await fetch(`${base}/api/v1/${path}`, { next: { revalidate }, headers: { Accept: "application/json" } });
-    if (!res.ok) return null;
-    return (await res.json()) as T;
+    if (path === "articles") return (await listArticles()) as unknown as T;
+    const single = /^articles\/(.+)$/.exec(path);
+    if (single) return ((await getArticle(decodeURIComponent(single[1]))) as unknown as T) ?? null;
+    return null;
   } catch {
     return null;
   }
 }
 
-export const apiBase = base;
+export const apiBase = "postgres";

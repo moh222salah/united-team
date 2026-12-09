@@ -75,7 +75,10 @@ export function Dashboard({ locale }: { locale: Locale }) {
     <div className="space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-3xl font-extrabold">{ar ? "لوحة التحكم" : "Dashboard"}</h1>
-        <button onClick={logout} className="btn btn-ghost !py-2">{ar ? "خروج" : "Sign out"}</button>
+        <div className="flex items-center gap-3">
+          <a href={`/${locale}/admin/password`} className="text-sm text-muted underline">{ar ? "كلمة المرور" : "Password"}</a>
+          <button onClick={logout} className="btn btn-ghost !py-2">{ar ? "خروج" : "Sign out"}</button>
+        </div>
       </div>
 
       {stats && (
