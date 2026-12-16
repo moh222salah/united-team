@@ -1,0 +1,116 @@
+(function () {
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var cfg = window.UTIC_CONFIG || {};
+  var nav = $(".nav"), bar = $(".progress"), burger = $(".burger"), menu = $("#menu"), drop = $(".drop");
+
+  function onScroll() {
+    var max = document.documentElement.scrollHeight - innerHeight;
+    nav.classList.toggle("stuck", scrollY > 8);
+    bar.style.transform = "scaleX(" + (max > 0 ? scrollY / max : 0) + ")";
+  }
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  function toggle(btn, box) {
+    btn.setAttribute("aria-expanded", box.classList.toggle("open"));
+  }
+  burger.addEventListener("click", function () { toggle(burger, menu); });
+  $("button", drop).addEventListener("click", function () { toggle(this, drop); });
+  addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    menu.classList.remove("open");
+    drop.classList.remove("open");
+    burger.setAttribute("aria-expanded", "false");
+    if (document.activeElement) document.activeElement.blur();
+  });
+
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (list) {
+      list.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } });
+    }, { threshold: 0.15 });
+    $$(".st, .fs").forEach(function (el, i) { el.classList.add("rise"); el.style.transitionDelay = (i % 7) * 90 + "ms"; io.observe(el); });
+  }
+
+  if (document.body.dataset.page === "inspection") {
+    var items = $$("main .sc"), grid = items[0].parentNode;
+    var input = document.createElement("input");
+    input.type = "search";
+    input.className = "fd-input filter";
+    input.placeholder = "Search equipment, e.g. crane";
+    input.setAttribute("aria-label", "Search the inspection scope");
+    var none = document.createElement("p");
+    none.className = "status";
+    none.setAttribute("role", "status");
+    grid.before(input, none);
+    input.addEventListener("input", function () {
+      var q = input.value.trim().toLowerCase(), shown = 0;
+      items.forEach(function (el) {
+        el.hidden = el.textContent.toLowerCase().indexOf(q) < 0;
+        if (!el.hidden) shown++;
+      });
+      none.textContent = shown ? "" : "No match in this list. Ask our team whether it is within scope.";
+    });
+  }
+
+  var service = $("select[name=service]");
+  var from = document.referrer.match(/\/(inspection|product-certification|management-systems|training)\.html/);
+  if (service && !service.value && from) service.selectedIndex = ["inspection", "product-certification", "management-systems", "training"].indexOf(from[1]) + 1;
+
+  var upload = $(".upload");
+  if (upload) {
+    var file = $("input", upload), label = $("span", upload), hint = label.textContent;
+    var show = function () { label.textContent = file.files[0] ? file.files[0].name : hint; };
+    file.addEventListener("change", show);
+    ["dragover", "dragleave", "drop"].forEach(function (type) {
+      upload.addEventListener(type, function (e) {
+        e.preventDefault();
+        upload.classList.toggle("over", type === "dragover");
+        if (type === "drop") { file.files = e.dataTransfer.files; show(); }
+      });
+    });
+  }
+
+  function mail(to, subject, lines) {
+    return "mailto:" + to + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
+  }
+
+  function say(box, text, href, label) {
+    box.textContent = text + " ";
+    if (!href) return;
+    var a = document.createElement("a");
+    a.href = href;
+    a.textContent = label;
+    box.appendChild(a);
+  }
+
+  $$("form[data-form]").forEach(function (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var kind = form.dataset.form, data = new FormData(form), box = $(".status", form);
+      var lines = [];
+      data.forEach(function (v, k) { if (typeof v === "string" && v) lines.push(k + ": " + v); });
+
+      if (kind === "verify") {
+        var cert = String(data.get("cert")).trim();
+        var ask = mail(cfg.email || "quality@utic-sa.com", "Certificate verification: " + cert, lines);
+        if (!cfg.verifyEndpoint) return say(box, "Online lookup is not connected yet. Send us the number and we will confirm it:", ask, "Email verification request");
+        say(box, "Checking…");
+        fetch(cfg.verifyEndpoint + "?cert=" + encodeURIComponent(cert))
+          .then(function (r) { if (!r.ok) throw r; return r.json(); })
+          .then(function (r) { say(box, r.valid ? "Certificate " + cert + " is valid." : "No valid certificate found for " + cert + ".", r.valid ? "" : ask, "Ask our team"); })
+          .catch(function () { say(box, "The register could not be reached.", ask, "Email us instead"); });
+        return;
+      }
+
+      var url = mail("info@utic-sa.com", kind === "quote" ? "Quotation request" : "Complaint or appeal", lines);
+      var note = data.get("file") && data.get("file").name ? "Attach " + data.get("file").name + " to the email before sending." : "";
+      var send = function () { location.href = url; say(box, "Your email app should open with the message ready. " + note, url, "Open it again"); };
+      if (!cfg.formEndpoint) return send();
+      say(box, "Sending…");
+      fetch(cfg.formEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" } })
+        .then(function (r) { if (!r.ok) throw r; form.reset(); say(box, "Sent. We will reply by email."); })
+        .catch(send);
+    });
+  });
+})();
