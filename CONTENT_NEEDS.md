@@ -18,3 +18,5 @@ Everything on this list is real business content that only the owner can supply.
 
 - Nothing on this list has a placeholder value in the build. If a page needs the item to be meaningful, the page ships with an explicit empty state instead.
 - Numbers, years, addresses, coordinates, certifications, client names and results are never estimated to fill a layout.
+
+Also to be reviewed by the owner: the Privacy, Terms, Accreditations and Insights page wording, which has no approved design.

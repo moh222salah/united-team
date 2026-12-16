@@ -7,3 +7,6 @@ All notable project changes are documented here. This file is maintained chronol
 - Added `docs/PROJECT_BLUEPRINT.md` as the initial project scope and acceptance-criteria scaffold.
 - No application source code, database records, production configuration or deployment target was changed by this documentation commit.
 - Competitor research, complete technical audit and production verification remain separate work items unless supported by later evidence.
+
+## 2026-12-17
+- Rebuilt the static site from the approved UTIC designs: multi-page, responsive, self-hosted fonts, services menu, inspection scope search, working email forms. Previous Arabic edition kept under `ar/`.

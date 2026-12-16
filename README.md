@@ -1,3 +1,14 @@
+## Static site (GitHub Pages)
+
+The pages in the repository root are generated from the approved Doop designs in `design/`. Do not edit them by hand: edit `design/`, `tools/build.py` or `tools/extra.css`, then run `python3 tools/build.py` (needs `beautifulsoup4` and Node). Settings live in `assets/js/config.js`. `ar/` holds the previous Arabic edition until the new Arabic pages are built.
+
+| Feature | Status |
+| --- | --- |
+| English pages in the new identity | IMPLEMENTED |
+| Quotation and complaint forms | IMPLEMENTED, opens the visitor's email app until `formEndpoint` is set |
+| Online certificate lookup | BLOCKED, needs `verifyEndpoint` |
+| Arabic pages in the new identity | NOT STARTED |
+
 <div align="center">
   <img src="assets/readme/utic-3d-showcase.svg" alt="UTIC — Engineered for Trust, animated 3D assurance emblem" width="100%" />
   <br />
