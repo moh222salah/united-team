@@ -255,3 +255,38 @@ for css, name in styles.items():
 rules = "".join(f".{n}{{{c}}}\n" for c, n in styles.items())
 (ROOT / "assets/css/site.css").write_text("\n".join([fonts, tokens, design, rules, (ROOT / "tools/extra.css").read_text(),
     "@media(max-width:1024px){" + "".join(mobile_t) + "}", "@media(max-width:600px){" + "".join(mobile_s) + "}"]))
+
+ROUTES = {"index": "", "about": "/about", "inspection": "/services/inspection", "product-certification": "/services/product-certification",
+    "management-systems": "/services/iso-certification-management-system", "training": "/services/training", "industries": "/industries",
+    "contact": "/request-quotation", "verify": "/verify", "impartiality": "/about/impartiality-statement", "fees": "/about/fees-pricing-policy",
+    "complaints": "/about/complaints-and-appeals-process", "accreditations": "/accreditations", "insights": "/insights", "privacy": "/privacy", "terms": "/terms"}
+
+def portable(html, loc):
+    def fix(m):
+        attr, url = m.groups()
+        if re.match(r"(\.\./)?assets/", url):
+            return f'{attr}="/site/assets/' + re.sub(r"^(\.\./)?assets/", "", url) + '"'
+        hit = re.fullmatch(r"(ar/|\.\./)?(\w[\w-]*)\.html", url)
+        if not hit:
+            return m.group(0)
+        to = {"ar/": "ar", "../": "en"}.get(hit[1], loc)
+        return f'{attr}="/{to}{ROUTES[hit[2]]}"'
+    return re.sub(r'(href|src)="([^"]+)"', fix, html)
+
+export = {}
+for loc in ("en", "ar"):
+    export[loc] = {}
+    for slug in ROUTES:
+        soup = BeautifulSoup((ROOT / ("ar" if loc == "ar" else "") / f"{slug}.html").read_text(), "html.parser")
+        for tag in soup.body.find_all("script"):
+            tag.decompose()
+        body = portable(f'<div data-page="{slug}">' + soup.body.decode_contents() + "</div>", loc)
+        export[loc][slug] = {"title": soup.title.get_text(), "description": soup.find("meta", attrs={"name": "description"})["content"], "html": body}
+gen = ROOT / "apps/web/src/generated"
+gen.mkdir(exist_ok=True)
+(gen / "pages.ts").write_text("export const routes: Record<string, string> = " + json.dumps(ROUTES) + ";\nexport const pages: Record<string, Record<string, { title: string; description: string; html: string }>> = " + json.dumps(export, ensure_ascii=False) + ";\n")
+pub = ROOT / "apps/web/public/site"
+subprocess.check_call(["rm", "-rf", str(pub)])
+subprocess.check_call(["mkdir", "-p", str(pub)])
+subprocess.check_call(["cp", "-r", str(ROOT / "assets"), str(pub / "assets")])
+subprocess.check_call(["rm", "-f", str(pub / "assets/js/config.js")])

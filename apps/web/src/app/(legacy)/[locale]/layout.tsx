@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import "../fonts.css";
-import "../globals.css";
+import "../../fonts.css";
+import "../../globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Spotlight } from "@/components/Spotlight";

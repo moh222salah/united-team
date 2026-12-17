@@ -16,6 +16,7 @@
     "Your email app should open with the message ready.": "سيفتح تطبيق البريد والرسالة جاهزة.",
     "Open it again": "افتحه مرة أخرى",
     "Sending…": "جارٍ الإرسال…",
+    "Could not send. Please email us instead.": "تعذر الإرسال. يرجى مراسلتنا بالبريد.",
     "Sent. We will reply by email.": "تم الإرسال، وسنرد بالبريد."
   };
   var t = function (s) { return rtl && AR[s] || s; };
@@ -49,7 +50,7 @@
     $$(".st, .fs").forEach(function (el, i) { el.classList.add("rise"); el.style.transitionDelay = (i % 7) * 90 + "ms"; io.observe(el); });
   }
 
-  if (document.body.dataset.page === "inspection") {
+  if ($("[data-page=inspection]")) {
     var items = $$("main .sc"), grid = items[0].parentNode;
     var input = document.createElement("input");
     input.type = "search";
@@ -101,10 +102,38 @@
     box.appendChild(a);
   }
 
+  function api(form, kind, data, box) {
+    var mailto = "mailto:" + (cfg.email || "quality@utic-sa.com");
+    var fail = function () { say(box, kind === "verify" ? "The register could not be reached." : "Could not send. Please email us instead.", mailto, "Email us instead"); };
+    if (kind === "verify") {
+      var cert = String(data.get("cert")).trim();
+      say(box, "Checking…");
+      return fetch(cfg.api + "/certificates/verify/" + encodeURIComponent(cert))
+        .then(function (r) { return r.status === 404 ? { valid: false } : r.ok ? r.json() : Promise.reject(r); })
+        .then(function (r) {
+          if (!r.valid) return say(box, rtl ? "لا توجد شهادة سارية بالرقم " + cert : "No valid certificate found for " + cert + ".", mailto, "Ask our team");
+          var name = rtl && r.holder_name_ar || r.holder_name, scope = rtl && r.scope_ar || r.scope;
+          say(box, [rtl ? "سارية" : "Valid", r.number, name, r.standard, scope, r.expires_at && (rtl ? "حتى " : "until ") + r.expires_at].filter(Boolean).join(" · "));
+        }).catch(fail);
+    }
+    var message = String(data.get("scope") || "");
+    if (kind === "complaint") message = "[" + data.get("type") + "] " + (data.get("cert") ? "Ref " + data.get("cert") + ". " : "") + message;
+    var body = { name: data.get("name"), email: data.get("email"), phone: data.get("phone") || "", company: data.get("company") || "", message: message, service: data.get("service") || "", sites: data.get("site") || "", locale: rtl ? "ar" : "en", website: "" };
+    say(box, "Sending…");
+    return fetch(cfg.api + "/forms/" + (kind === "quote" ? "quotation" : "contact"), { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) {
+        if (r.status === 422) return r.json().then(function (j) { say(box, Object.keys(j.errors || {}).map(function (k) { return j.errors[k][0]; }).join(" ")); });
+        if (!r.ok) throw r;
+        form.reset();
+        say(box, "Sent. We will reply by email.");
+      }).catch(fail);
+  }
+
   $$("form[data-form]").forEach(function (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var kind = form.dataset.form, data = new FormData(form), box = $(".status", form);
+      if (cfg.api) return api(form, kind, data, box);
       var lines = [];
       data.forEach(function (v, k) { if (typeof v === "string" && v) lines.push(k + ": " + v); });
 
