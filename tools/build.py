@@ -17,7 +17,7 @@ FIELDS = {"Full name": ("name", "text", "name"), "Company": ("company", "text", 
 SELECTS = {"Service": ("service", [t for _, t in SERVICES]), "Certificate type": ("type", ["Product certification", "Management system certification", "Inspection", "Training"])}
 REQUIRED = {"name", "email", "service", "cert", "scope"}
 
-AR_PAGES = ["index", "inspection", "industries", "contact", "verify"]
+AR_PAGES = PAGES
 
 def logo(tone):
     return f'<a class="logo" data-tone="{tone}" href="index.html"><span class="logo-mark" aria-hidden="true"></span><span class="logo-words"><span class="logo-name">UNITED TEAM</span><span class="logo-sub">for Inspection and Certification</span></span></a>'
@@ -208,8 +208,13 @@ for slug in AR_PAGES:
     soup.html["lang"], soup.html["dir"] = "ar", "rtl"
     for node in soup.find_all(string=True):
         key = " ".join(node.split())
-        if key in ar and node.parent.name != "script":
+        if key == "Certification" and slug == "management-systems":
+            node.replace_with("الإدارة")
+        elif key in ar and node.parent.name != "script":
             node.replace_with((" " if node[:1].isspace() else "") + ar[key] + (" " if node[-1:].isspace() else ""))
+    if slug == "training":
+        soup.h1.contents[0].replace_with("تدريب ")
+        soup.h1.span.string = "ISO"
     for el in soup.select("[placeholder]"):
         el["placeholder"] = ar.get(el["placeholder"], el["placeholder"])
     soup.title.string = f"{soup.h1.get_text(' ', strip=True)} | الفريق المتحد"
