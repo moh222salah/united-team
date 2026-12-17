@@ -17,7 +17,7 @@ FIELDS = {"Full name": ("name", "text", "name"), "Company": ("company", "text", 
 SELECTS = {"Service": ("service", [t for _, t in SERVICES]), "Certificate type": ("type", ["Product certification", "Management system certification", "Inspection", "Training"])}
 REQUIRED = {"name", "email", "service", "cert", "scope"}
 
-AR_PAGES = PAGES
+AR_PAGES = PAGES + ["impartiality", "fees", "complaints", "accreditations", "insights", "privacy", "terms"]
 
 def logo(tone):
     return f'<a class="logo" data-tone="{tone}" href="index.html"><span class="logo-mark" aria-hidden="true"></span><span class="logo-words"><span class="logo-name">UNITED TEAM</span><span class="logo-sub">for Inspection and Certification</span></span></a>'
@@ -202,6 +202,10 @@ inner("404", "Page not found", "Page <span class=ph-accent>not found</span>", "T
 
 en = json.loads((ROOT / "tools/en.json").read_text())
 ar = {en[int(i)]: t for i, t in (l.split("|", 1) for l in (ROOT / "tools/ar.txt").read_text().splitlines())}
+en2 = json.loads((ROOT / "tools/en2.json").read_text())
+ar.update({en2[int(i)]: t for i, t in (l.split("|", 1) for l in (ROOT / "tools/ar2.txt").read_text().splitlines())})
+for v in [a["p"] for a in data["about"]] + [f[k] for f in data["faq"] for k in ("q", "a")]:
+    ar.setdefault(" ".join(v["en"].split()), v["ar"])
 (ROOT / "ar").mkdir(exist_ok=True)
 for slug in AR_PAGES:
     soup = BeautifulSoup((ROOT / f"{slug}.html").read_text(), "html.parser")

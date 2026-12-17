@@ -76,3 +76,4 @@ textarea.fa-input{resize:vertical}
 [dir=rtl] .progress{transform-origin:right}
 [dir=rtl] a[href^="tel:"]{text-align:right}
 @media(max-width:1180px){[dir=rtl] .menu{margin:0}[dir=rtl] .drop-menu{border-left:0;border-right:3px solid var(--color-accent)}}
+[dir=rtl] .fs-track::before{left:50%;right:-50%}

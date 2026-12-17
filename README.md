@@ -7,8 +7,7 @@ The pages in the repository root are generated from the approved Doop designs in
 | English pages in the new identity | IMPLEMENTED |
 | Quotation and complaint forms | IMPLEMENTED, opens the visitor's email app until `formEndpoint` is set |
 | Online certificate lookup | BLOCKED, needs `verifyEndpoint` |
-| Arabic pages for the nine designed pages | IMPLEMENTED |
-| Arabic policy, accreditations and insights pages | NOT STARTED |
+| Arabic pages | IMPLEMENTED |
 
 <div align="center">
   <img src="assets/readme/utic-3d-showcase.svg" alt="UTIC — Engineered for Trust, animated 3D assurance emblem" width="100%" />
