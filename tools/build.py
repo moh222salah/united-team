@@ -17,6 +17,8 @@ FIELDS = {"Full name": ("name", "text", "name"), "Company": ("company", "text", 
 SELECTS = {"Service": ("service", [t for _, t in SERVICES]), "Certificate type": ("type", ["Product certification", "Management system certification", "Inspection", "Training"])}
 REQUIRED = {"name", "email", "service", "cert", "scope"}
 
+AR_PAGES = ["index", "inspection", "industries", "contact", "verify"]
+
 def logo(tone):
     return f'<a class="logo" data-tone="{tone}" href="index.html"><span class="logo-mark" aria-hidden="true"></span><span class="logo-words"><span class="logo-name">UNITED TEAM</span><span class="logo-sub">for Inspection and Certification</span></span></a>'
 
@@ -31,7 +33,7 @@ def header(cur):
             items.append(f'<div class="drop"><button type="button" aria-expanded="false">{t}</button><div class="drop-menu">{sub}</div></div>')
     return f'''<a class="skip" href="#main">Skip to content</a><div class="progress" aria-hidden="true"></div>
 <header class="nav">{logo("color")}<button type="button" class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
-<div class="menu" id="menu"><nav class="nav-links">{"".join(items)}</nav><div class="nav-end"><a class="nav-lang" href="ar/index.html" lang="ar">العربية</a><a class="btn" data-variant="primary" href="contact.html">Request a Quotation</a></div></div></header>'''
+<div class="menu" id="menu"><nav class="nav-links">{"".join(items)}</nav><div class="nav-end"><a class="nav-lang" href="ar/{cur if cur in AR_PAGES else "index"}.html" lang="ar">العربية</a><a class="btn" data-variant="primary" href="contact.html">Request a Quotation</a></div></div></header>'''
 
 def footer():
     col = lambda h, links: f'<div class="ft-col"><h2>{h}</h2>' + "".join(f'<a href="{u}">{t}</a>' for t, u in links) + "</div>"
@@ -169,7 +171,7 @@ def inner(slug, label, title, intro, blocks):
 <div><button class="btn" data-variant="primary" type="submit">Send</button></div><p class="status" role="status"></p></form></section>'''
     (ROOT / f"{slug}.html").write_text(page(slug, label, intro, main))
 
-data = json.loads(subprocess.check_output(["node", "-e", "global.window={};require(process.argv[1]);process.stdout.write(JSON.stringify(window.UTIC_DATA))", str(ROOT / "ar/assets/js/data.js")]))
+data = json.loads(subprocess.check_output(["node", "-e", "global.window={};require(process.argv[1]);process.stdout.write(JSON.stringify(window.UTIC_DATA))", str(ROOT / "tools/data.js")]))
 about = {a["id"]: a["p"]["en"] for a in data["about"]}
 faq = [(f["q"]["en"], f["a"]["en"]) for f in data["faq"]]
 ask = ("Questions?", "Write to quality@utic-sa.com and our team will reply.", "Email us", "mailto:quality@utic-sa.com")
@@ -197,6 +199,32 @@ inner("terms", "Terms", "Website <span class=ph-accent>terms</span>", "Terms for
     ("Agreed service", "Scope, fees and conditions are those stated in your quotation and agreement.", "", ""),
     ("Certificates", "Confirm the status of any certificate with UTIC before relying on it.", "Verify a Certificate →", "verify.html")])
 inner("404", "Page not found", "Page <span class=ph-accent>not found</span>", "The page may have moved.", [("Start again", "Go back to the home page.", "Home →", "index.html")])
+
+en = json.loads((ROOT / "tools/en.json").read_text())
+ar = {en[int(i)]: t for i, t in (l.split("|", 1) for l in (ROOT / "tools/ar.txt").read_text().splitlines())}
+(ROOT / "ar").mkdir(exist_ok=True)
+for slug in AR_PAGES:
+    soup = BeautifulSoup((ROOT / f"{slug}.html").read_text(), "html.parser")
+    soup.html["lang"], soup.html["dir"] = "ar", "rtl"
+    for node in soup.find_all(string=True):
+        key = " ".join(node.split())
+        if key in ar and node.parent.name != "script":
+            node.replace_with((" " if node[:1].isspace() else "") + ar[key] + (" " if node[-1:].isspace() else ""))
+    for el in soup.select("[placeholder]"):
+        el["placeholder"] = ar.get(el["placeholder"], el["placeholder"])
+    soup.title.string = f"{soup.h1.get_text(' ', strip=True)} | الفريق المتحد"
+    lead = soup.select_one(".ph-intro") or soup.h1.find_next("p")
+    soup.find("meta", attrs={"name": "description"})["content"] = lead.get_text(" ", strip=True)
+    switch = soup.select_one(".nav-lang")
+    for a in soup.find_all("a", href=True):
+        url = a["href"]
+        if a is not switch and url.endswith(".html") and url[:-5] not in AR_PAGES:
+            a["href"] = "../" + url
+    switch["href"], switch["lang"], switch.string = f"../{slug}.html", "en", "English"
+    for el in soup.select('a[href^="tel:"], input[type=tel], input[type=email]'):
+        el["dir"] = "ltr"
+    out = re.sub(r'((?:href|src)=")assets/', r"\1../assets/", str(soup))
+    (ROOT / "ar" / f"{slug}.html").write_text(out)
 
 fonts = '''@font-face{font-family:Inter;src:url(../fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Noto Kufi Arabic";src:url(../fonts/noto-kufi-arabic-arabic-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF}

@@ -210,7 +210,7 @@ body{font-family:var(--font-sans);color:var(--color-ink);background:var(--color-
 html{scroll-behavior:smooth}
 img,svg{max-width:100%}
 .wrap,.ph-in,.qb-in{max-width:calc(var(--container-page) + 48px);padding-inline:24px}
-.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:60;background:#fff;padding:10px 16px}
+.skip{position:absolute;top:-999px;inset-inline-start:12px}.skip:focus{top:12px;z-index:60;background:#fff;padding:10px 16px}
 :focus-visible{outline:3px solid var(--color-accent-soft);outline-offset:2px}
 button{font:inherit;cursor:pointer}
 .progress{position:fixed;inset:0 0 auto;height:3px;background:var(--color-accent);transform-origin:left;transform:scaleX(0);z-index:50}
@@ -272,6 +272,19 @@ textarea.fa-input{resize:vertical}
 .logo[data-tone=white] .logo-name{color:var(--color-on-dark)}
 .ph-crumb a{color:inherit;text-decoration:none}.ph-crumb a:hover{color:var(--color-on-dark);text-decoration:underline}
 @media(max-width:1024px){main section div>img.hook-img[class]{position:static;display:block;width:100%;height:320px}}
+[dir=rtl] body *{letter-spacing:0!important}
+[dir=rtl] body{line-height:1.6}
+[dir=rtl] :is(h1,h2,h3,h4){line-height:1.45}
+[dir=rtl] .menu{margin-left:0;margin-right:40px}
+[dir=rtl] .drop-menu{left:auto;right:-20px}
+[dir=rtl] .ask{border-left:0;border-right:4px solid var(--color-accent)}
+[dir=rtl] .ask li{padding-left:0;padding-right:22px}[dir=rtl] .ask li::before{left:auto;right:0}
+[dir=rtl] .st{padding-right:0;padding-left:24px}
+[dir=rtl] .hero-img{right:auto;left:0}[dir=rtl] .hero-img+div{transform:scaleX(-1)}
+[dir=rtl] .svc-link svg{transform:scaleX(-1)}[dir=rtl] .svc:hover .svc-link svg{transform:translateX(-5px) scaleX(-1)}
+[dir=rtl] .progress{transform-origin:right}
+[dir=rtl] a[href^="tel:"]{text-align:right}
+@media(max-width:1180px){[dir=rtl] .menu{margin:0}[dir=rtl] .drop-menu{border-left:0;border-right:3px solid var(--color-accent)}}
 
 @media(max-width:1024px){.u14.u14{grid-template-columns:1fr;gap:32px}.u16.u16{grid-template-columns:1fr;gap:32px}.u22.u22{grid-template-columns:1fr;gap:32px}.u24.u24{grid-template-columns:1fr;gap:32px}.u27.u27{padding:64px 24px}.u30.u30{grid-template-columns:repeat(2,1fr);gap:32px}.u37.u37{grid-template-columns:1fr;gap:32px}.u40.u40{grid-template-columns:1fr;gap:32px}.u44.u44{grid-template-columns:repeat(2,1fr);gap:32px}.u45.u45{grid-template-columns:repeat(2,1fr);gap:32px}.u46.u46{grid-template-columns:1fr;gap:32px}.u47.u47{grid-template-columns:repeat(2,1fr);gap:32px}.u48.u48{grid-template-columns:repeat(2,1fr);gap:32px}.u49.u49{grid-template-columns:repeat(2,1fr);gap:32px}.u50.u50{grid-template-columns:repeat(2,1fr);gap:32px}.u52.u52{grid-template-columns:1fr;gap:32px}.u53.u53{grid-template-columns:repeat(2,1fr);gap:32px}.u54.u54{grid-template-columns:repeat(2,1fr);gap:32px}.u55.u55{grid-template-columns:1fr;gap:32px}.u56.u56{grid-template-columns:repeat(2,1fr);gap:32px}.u60.u60{grid-template-columns:1fr;gap:32px}.u62.u62{grid-template-columns:1fr;gap:32px}.u66.u66{grid-template-columns:1fr;gap:32px}.u79.u79{grid-template-columns:1fr;gap:32px}.u84.u84{grid-template-columns:1fr;gap:32px}}
 @media(max-width:600px){.u8.u8{flex-wrap:wrap}.u11.u11{flex-wrap:wrap}.u14.u14{grid-template-columns:1fr;gap:24px}.u16.u16{grid-template-columns:1fr;gap:24px}.u22.u22{grid-template-columns:1fr;gap:24px}.u24.u24{grid-template-columns:1fr;gap:24px}.u30.u30{grid-template-columns:1fr;gap:24px}.u34.u34{flex-wrap:wrap}.u37.u37{grid-template-columns:1fr;gap:24px}.u40.u40{grid-template-columns:1fr;gap:24px}.u44.u44{grid-template-columns:1fr;gap:24px}.u45.u45{grid-template-columns:1fr;gap:24px}.u46.u46{grid-template-columns:1fr;gap:24px}.u47.u47{grid-template-columns:1fr;gap:24px}.u48.u48{grid-template-columns:1fr;gap:24px}.u49.u49{grid-template-columns:1fr;gap:24px}.u50.u50{grid-template-columns:1fr;gap:24px}.u52.u52{grid-template-columns:1fr;gap:24px}.u53.u53{grid-template-columns:1fr;gap:24px}.u54.u54{grid-template-columns:1fr;gap:24px}.u55.u55{grid-template-columns:1fr;gap:24px}.u56.u56{grid-template-columns:1fr;gap:24px}.u60.u60{grid-template-columns:1fr;gap:24px}.u62.u62{grid-template-columns:1fr;gap:24px}.u66.u66{grid-template-columns:1fr;gap:24px}.u68.u68{flex-wrap:wrap}.u79.u79{grid-template-columns:1fr;gap:24px}.u81.u81{flex-wrap:wrap}.u84.u84{grid-template-columns:1fr;gap:24px}}

@@ -2,6 +2,23 @@
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var cfg = window.UTIC_CONFIG || {};
+  var rtl = document.documentElement.dir === "rtl";
+  var AR = {
+    "Search equipment, e.g. crane": "ابحث عن معدة، مثل الرافعات",
+    "Search the inspection scope": "ابحث في نطاق التفتيش",
+    "No match in this list. Ask our team whether it is within scope.": "لا توجد نتيجة. اسأل فريقنا إن كانت ضمن النطاق.",
+    "Online lookup is not connected yet. Send us the number and we will confirm it:": "البحث الإلكتروني غير متصل بعد. أرسل لنا الرقم وسنؤكده:",
+    "Email verification request": "أرسل طلب التحقق",
+    "Checking…": "جارٍ التحقق…",
+    "The register could not be reached.": "تعذر الوصول إلى السجل.",
+    "Email us instead": "راسلنا بالبريد",
+    "Ask our team": "اسأل فريقنا",
+    "Your email app should open with the message ready.": "سيفتح تطبيق البريد والرسالة جاهزة.",
+    "Open it again": "افتحه مرة أخرى",
+    "Sending…": "جارٍ الإرسال…",
+    "Sent. We will reply by email.": "تم الإرسال، وسنرد بالبريد."
+  };
+  var t = function (s) { return rtl && AR[s] || s; };
   var nav = $(".nav"), bar = $(".progress"), burger = $(".burger"), menu = $("#menu"), drop = $(".drop");
 
   function onScroll() {
@@ -37,8 +54,8 @@
     var input = document.createElement("input");
     input.type = "search";
     input.className = "fd-input filter";
-    input.placeholder = "Search equipment, e.g. crane";
-    input.setAttribute("aria-label", "Search the inspection scope");
+    input.placeholder = t("Search equipment, e.g. crane");
+    input.setAttribute("aria-label", t("Search the inspection scope"));
     var none = document.createElement("p");
     none.className = "status";
     none.setAttribute("role", "status");
@@ -49,7 +66,7 @@
         el.hidden = el.textContent.toLowerCase().indexOf(q) < 0;
         if (!el.hidden) shown++;
       });
-      none.textContent = shown ? "" : "No match in this list. Ask our team whether it is within scope.";
+      none.textContent = shown ? "" : t("No match in this list. Ask our team whether it is within scope.");
     });
   }
 
@@ -76,11 +93,11 @@
   }
 
   function say(box, text, href, label) {
-    box.textContent = text + " ";
+    box.textContent = t(text) + " ";
     if (!href) return;
     var a = document.createElement("a");
     a.href = href;
-    a.textContent = label;
+    a.textContent = t(label);
     box.appendChild(a);
   }
 
@@ -98,14 +115,14 @@
         say(box, "Checking…");
         fetch(cfg.verifyEndpoint + "?cert=" + encodeURIComponent(cert))
           .then(function (r) { if (!r.ok) throw r; return r.json(); })
-          .then(function (r) { say(box, r.valid ? "Certificate " + cert + " is valid." : "No valid certificate found for " + cert + ".", r.valid ? "" : ask, "Ask our team"); })
+          .then(function (r) { say(box, r.valid ? (rtl ? "الشهادة " + cert + " سارية." : "Certificate " + cert + " is valid.") : (rtl ? "لا توجد شهادة سارية بالرقم " + cert : "No valid certificate found for " + cert + "."), r.valid ? "" : ask, "Ask our team"); })
           .catch(function () { say(box, "The register could not be reached.", ask, "Email us instead"); });
         return;
       }
 
       var url = mail("info@utic-sa.com", kind === "quote" ? "Quotation request" : "Complaint or appeal", lines);
-      var note = data.get("file") && data.get("file").name ? "Attach " + data.get("file").name + " to the email before sending." : "";
-      var send = function () { location.href = url; say(box, "Your email app should open with the message ready. " + note, url, "Open it again"); };
+      var note = data.get("file") && data.get("file").name ? (rtl ? "أرفق الملف بالرسالة قبل الإرسال: " + data.get("file").name : "Attach " + data.get("file").name + " to the email before sending.") : "";
+      var send = function () { location.href = url; say(box, t("Your email app should open with the message ready.") + " " + note, url, "Open it again"); };
       if (!cfg.formEndpoint) return send();
       say(box, "Sending…");
       fetch(cfg.formEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" } })
