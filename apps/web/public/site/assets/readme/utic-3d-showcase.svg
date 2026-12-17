@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="460" viewBox="0 0 1440 460" role="img" aria-labelledby="title desc">
+<title id="title">UTIC — Engineered for Trust</title>
+<desc id="desc">An animated three-dimensional emerald shield with a gold verification mark, orbiting precision rings and a moving inspection light.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#031513"/><stop offset=".52" stop-color="#063b35"/><stop offset="1" stop-color="#021a19"/></linearGradient>
+  <radialGradient id="aura"><stop stop-color="#14c9a1" stop-opacity=".34"/><stop offset="1" stop-color="#14c9a1" stop-opacity="0"/></radialGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0bd"/><stop offset=".48" stop-color="#e4b34f"/><stop offset="1" stop-color="#9d7028"/></linearGradient>
+  <linearGradient id="shield" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#148b76"/><stop offset=".52" stop-color="#075347"/><stop offset="1" stop-color="#032d2a"/></linearGradient>
+  <linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#03201e"/><stop offset="1" stop-color="#0b5148"/></linearGradient>
+  <linearGradient id="beam"><stop stop-color="#e7bb62" stop-opacity="0"/><stop offset=".5" stop-color="#ffe8ad" stop-opacity=".22"/><stop offset="1" stop-color="#e7bb62" stop-opacity="0"/></linearGradient>
+  <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#9bd4c4" stroke-opacity=".075" stroke-width="1"/></pattern>
+  <filter id="blur"><feGaussianBlur stdDeviation="30"/></filter>
+  <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur in="SourceAlpha" stdDeviation="12"/><feOffset dy="15"/><feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="goldglow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <clipPath id="shieldClip"><path d="M0-142 111-101 102 22Q94 112 0 158-94 112-102 22L-111-101Z"/></clipPath>
+</defs>
+<rect width="1440" height="460" rx="30" fill="url(#bg)"/>
+<rect width="1440" height="460" rx="30" fill="url(#grid)"/>
+<ellipse cx="365" cy="226" rx="330" ry="250" fill="url(#aura)" filter="url(#blur)"/>
+<g opacity=".28" fill="none" stroke="#d5b46a"><path d="M36 38h46M36 38v46M1404 38h-46M1404 38v46M36 422h46M36 422v-46M1404 422h-46M1404 422v-46" stroke-width="2"/></g>
+<g fill="#d9bd7b">
+  <circle cx="106" cy="132" r="2"><animate attributeName="opacity" values=".2;1;.2" dur="2.8s" repeatCount="indefinite"/></circle>
+  <circle cx="520" cy="94" r="2"><animate attributeName="opacity" values="1;.2;1" dur="3.4s" repeatCount="indefinite"/></circle>
+  <circle cx="558" cy="339" r="1.8"><animate attributeName="opacity" values=".15;.9;.15" dur="2.3s" repeatCount="indefinite"/></circle>
+  <circle cx="190" cy="370" r="1.5"><animate attributeName="opacity" values=".2;.8;.2" dur="3s" repeatCount="indefinite"/></circle>
+</g>
+<!-- Scanning light -->
+<g opacity=".7"><path d="M0 0h120v460H0z" fill="url(#beam)"><animateTransform attributeName="transform" type="translate" values="-220 0;1560 0" dur="7s" repeatCount="indefinite"/></path></g>
+<!-- Precision orbit, rendered as a 3D elliptical track -->
+<g transform="translate(365 226)">
+  <ellipse rx="238" ry="88" fill="none" stroke="#d4af59" stroke-opacity=".25" stroke-width="2"/>
+  <ellipse rx="238" ry="88" fill="none" stroke="url(#gold)" stroke-width="5" stroke-dasharray="245 84 115 105" stroke-linecap="round">
+    <animateTransform attributeName="transform" type="rotate" values="0;360" dur="16s" repeatCount="indefinite"/>
+    <animate attributeName="stroke-dashoffset" values="0;-420" dur="16s" repeatCount="indefinite"/>
+  </ellipse>
+  <ellipse rx="202" ry="67" fill="none" stroke="#21c8a2" stroke-opacity=".32" stroke-width="1.5" stroke-dasharray="3 12">
+    <animateTransform attributeName="transform" type="rotate" values="360;0" dur="23s" repeatCount="indefinite"/>
+  </ellipse>
+  <circle cx="238" cy="0" r="8" fill="#fff0bd" filter="url(#goldglow)">
+    <animateMotion dur="5.5s" repeatCount="indefinite" rotate="auto"><mpath href="#orbitPath"/></animateMotion>
+  </circle>
+  <path id="orbitPath" d="M238 0A238 88 0 1 1 -238 0A238 88 0 1 1 238 0" fill="none"/>
+</g>
+<!-- Floating precision nodes -->
+<g fill="#20d1ac" stroke="#d8fff2" stroke-opacity=".7">
+  <circle cx="158" cy="202" r="5"><animate attributeName="r" values="4;7;4" dur="2s" repeatCount="indefinite"/></circle>
+  <circle cx="538" cy="255" r="4"><animate attributeName="r" values="3;6;3" dur="2.4s" repeatCount="indefinite"/></circle>
+  <circle cx="310" cy="89" r="3"><animate attributeName="opacity" values=".3;1;.3" dur="1.8s" repeatCount="indefinite"/></circle>
+</g>
+<!-- 3D extruded shield -->
+<g transform="translate(365 226)" filter="url(#shadow)">
+  <g transform="translate(15 12)"><path d="M0-142 111-101 102 22Q94 112 0 158-94 112-102 22L-111-101Z" fill="url(#side)" stroke="#936c2d" stroke-width="3"/></g>
+  <g>
+    <animateTransform attributeName="transform" type="scale" values="1 1;.83 1;1 1;.83 1;1 1" keyTimes="0;.25;.5;.75;1" dur="7s" repeatCount="indefinite"/>
+    <path d="M0-142 111-101 102 22Q94 112 0 158-94 112-102 22L-111-101Z" fill="url(#shield)" stroke="url(#gold)" stroke-width="5"/>
+    <path d="M0-118 91-84 83 19Q77 93 0 130-77 93-83 19L-91-84Z" fill="#063b35" stroke="#fff0bd" stroke-opacity=".48" stroke-width="2"/>
+    <g clip-path="url(#shieldClip)"><path d="M-120-160H-5L-95 180H-190Z" fill="#ffffff" opacity=".055"/></g>
+    <path d="m-48 5 33 34 67-79" fill="none" stroke="#fff0bd" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" filter="url(#goldglow)"/>
+    <path d="m-48 5 33 34 67-79" fill="none" stroke="url(#gold)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="170" stroke-dashoffset="170">
+      <animate attributeName="stroke-dashoffset" values="170;0;0;170" keyTimes="0;.25;.78;1" dur="5.2s" repeatCount="indefinite"/>
+    </path>
+  </g>
+</g>
+<!-- Copy block -->
+<g font-family="Inter,Segoe UI,Arial,sans-serif">
+  <text x="690" y="170" fill="#f8f4e9" font-size="88" font-weight="800" letter-spacing="5">UTIC</text>
+  <rect x="694" y="198" width="128" height="6" rx="3" fill="url(#gold)"/>
+  <text x="694" y="251" fill="#f4ead1" font-size="26" font-weight="600" letter-spacing="4">ENGINEERED FOR TRUST</text>
+  <text x="696" y="291" fill="#d8b766" font-size="15" font-weight="700" letter-spacing="3">INSPECTION  /  CERTIFICATION</text>
+  <text x="696" y="338" fill="#a9c7bc" font-size="15" letter-spacing="1.8">INDEPENDENT ASSESSMENT · EVIDENCE-LED RESULTS</text>
+  <path d="M696 372H1345" stroke="#ffffff" stroke-opacity=".22" stroke-width="2"/>
+  <path d="M696 372H696" stroke="url(#gold)" stroke-width="4" stroke-linecap="round">
+    <animate attributeName="d" values="M696 372H696;M696 372H1345;M696 372H696" dur="6s" repeatCount="indefinite"/>
+  </path>
+  <text x="696" y="410" fill="#85a99d" font-size="11" letter-spacing="2.4">PRECISION  •  IMPARTIALITY  •  CONFIDENCE</text>
+</g>
+<g transform="translate(1322 68)">
+  <circle r="13" fill="#13c9a1" fill-opacity=".12" stroke="#18d0a5" stroke-opacity=".7"/>
+  <circle r="5" fill="#18d0a5"><animate attributeName="opacity" values="1;.25;1" dur="2s" repeatCount="indefinite"/></circle>
+  <circle r="21" fill="none" stroke="#18d0a5" stroke-opacity=".38"><animate attributeName="r" values="13;25;13" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0;.7" dur="2s" repeatCount="indefinite"/></circle>
+</g>
+</svg>

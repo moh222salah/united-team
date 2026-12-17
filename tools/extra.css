@@ -77,3 +77,5 @@ textarea.fa-input{resize:vertical}
 [dir=rtl] a[href^="tel:"]{text-align:right}
 @media(max-width:1180px){[dir=rtl] .menu{margin:0}[dir=rtl] .drop-menu{border-left:0;border-right:3px solid var(--color-accent)}}
 [dir=rtl] .fs-track::before{left:50%;right:-50%}
+.ic-cat{font-size:var(--text-xs);letter-spacing:.1em;text-transform:uppercase;color:var(--color-accent);font-weight:600}
+.article{max-width:760px}.article p{margin:0 0 20px;font-size:18px;line-height:1.8;color:var(--color-ink)}

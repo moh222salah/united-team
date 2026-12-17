@@ -10,4 +10,4 @@ All notable project changes are documented here. This file is maintained chronol
 
 ## 2026-12-17
 - Rebuilt the static site from the approved UTIC designs: multi-page, responsive, self-hosted fonts, services menu, inspection scope search, working email forms. Previous Arabic edition kept under `ar/`.
-- Ported the new design into the Next.js app (`apps/web`): route groups `(site)` and `(legacy)`, redirects for old URLs, forms and certificate lookup connected to `/api/bff`. Articles added in the admin are not yet listed on the new Insights page.
+- Ported the new design into the Next.js app (`apps/web`): route groups `(site)` and `(legacy)`, redirects for old URLs, forms and certificate lookup connected to `/api/bff`. The new Insights pages list the articles from the admin and open them in the new design.
