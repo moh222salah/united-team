@@ -38,7 +38,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
 a { color: inherit; text-decoration: none; }
 img, svg { max-width: 100%; }
 button, input, select, textarea { font: inherit; color: inherit; }
-h1, h2, h3, h4, p, dl, dd, ol, ul, figure { margin: 0; padding: 0; }
+h1, h2, h3, p, dl, dd, ol, ul, figure { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 8px; }
@@ -108,7 +108,7 @@ html[data-theme="dark"] .sw .sun { color: #fff; } html[data-theme="dark"] .sw .m
 .mega-side p { font-size: 14px; opacity: .75; line-height: 1.7; }
 .mega-side .btn { margin-top: auto; align-self: flex-start; min-height: 40px; font-size: 14px; }
 .mega-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 4px 18px; padding: 14px 16px; align-content: start; }
-.mg h4 { margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid #ffffff1c; font: 600 11px var(--f-b); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.mg .mh { margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid #ffffff1c; font: 600 11px var(--f-b); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
 .mg a { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; margin-inline: -10px; border-radius: 9px; font-size: 14px; opacity: .85; transition: background .15s, padding .2s, opacity .2s; }
 .mg a .ic { width: 13px; height: 13px; opacity: 0; transition: opacity .2s; }
 .mg a:hover { background: #ffffff12; padding-inline-start: 16px; opacity: 1; }
@@ -427,7 +427,7 @@ html[data-theme="light"] .sec .msg.ok { color: #0b6b5a; } html[data-theme="light
 .foot .vcard { animation: none; }
 .foot .vcard p:not(.msg) { margin: -4px 0 12px; font-size: 14px; color: #a3bdb6; }
 .foot-cols { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 28px; padding-block: 56px; }
-.foot-cols h4 { margin-bottom: 16px; font: 600 11.5px var(--f-b); letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+.foot-cols h3 { margin-bottom: 16px; font: 600 11.5px var(--f-b); letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
 .foot-cols li { margin-bottom: 9px; }
 .foot-cols a { font-size: 14.5px; color: #b7cdc7; transition: color .2s, padding .25s; }
 .foot-cols a:hover { color: #fff; padding-inline-start: 6px; }

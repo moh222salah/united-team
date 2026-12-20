@@ -91,7 +91,7 @@
       (m.side.p ? "<p>" + esc(m.side.p) + "</p>" : "") +
       '<a class="btn lime" href="' + m.side.href + '"' + (m.side.tab ? ' data-tab-go="' + m.side.tab + '"' : "") + "><span>" + esc(ui("cta.contact") && key === "contact" ? ui("cta.quote") : ui("svc.more")) + "</span>" + ic("i-arrow", "arr") + "</a></div>" +
       '<div class="mega-cols">' + m.cols.map(function (c) {
-        return '<div class="mg"><h4>' + esc(c.h) + "</h4>" + c.l.map(function (l) { return '<a href="#" data-act="' + l.act + '"><span>' + esc(l.t) + "</span>" + ic("i-arrow") + "</a>"; }).join("") + "</div>";
+        return '<div class="mg"><p class="mh">' + esc(c.h) + "</p>" + c.l.map(function (l) { return '<a href="#" data-act="' + l.act + '"><span>' + esc(l.t) + "</span>" + ic("i-arrow") + "</a>"; }).join("") + "</div>";
       }).join("") + "</div></div>";
     megaEl.hidden = false; megaKey = key;
     $$(".mi-b").forEach(function (b) { b.setAttribute("aria-expanded", b.getAttribute("data-mega") === key ? "true" : "false"); });
@@ -214,7 +214,7 @@
     }).join("");
   }
   function renderFooter() {
-    var col = function (h, items) { return "<div><h4>" + esc(h) + "</h4><ul>" + items.map(function (i) { return '<li><a href="' + i.href + '"' + (i.act ? ' data-act="' + i.act + '"' : "") + ">" + esc(i.t) + "</a></li>"; }).join("") + "</ul></div>"; };
+    var col = function (h, items) { return "<div><h3>" + esc(h) + "</h3><ul>" + items.map(function (i) { return '<li><a href="' + i.href + '"' + (i.act ? ' data-act="' + i.act + '"' : "") + ">" + esc(i.t) + "</a></li>"; }).join("") + "</ul></div>"; };
     $("#footCols").innerHTML =
       col(ui("foot.services"), D.services.map(function (s) { return { t: tx(s.t), href: "#services", act: "svc:" + s.id }; })) +
       col(ui("foot.industries"), D.industries.slice(0, 5).map(function (s) { return { t: tx(s.t), href: "#industries", act: "ind:" + s.id }; })) +
@@ -354,7 +354,6 @@
   function renderAll() {
     renderMenu(); renderSheet(); renderAbout(); renderBento(); renderStrips(); renderCapabilities(); renderWhy(); renderFramework(); renderSteps();
     renderInsights(); renderCommit(); renderDock(); renderFaq(); renderFooter(); renderSelects(); applyStatic(); renderRail(); applyConfig();
-    $$("[data-count]").forEach(function () {});
     if (megaKey) openMega(megaKey);
   }
   function setLang(l, save) {

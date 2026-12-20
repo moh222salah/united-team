@@ -142,11 +142,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <section className="py-24">
         <Container>
           <SectionHead eyebrow={ar ? "تعاقد شفاف" : "A transparent engagement"} title={ar ? "من أول تواصل إلى نتيجة موثقة." : "From first conversation to documented result."} text={ar ? "تسلسل عملي يساعد على وضوح المسؤوليات والنطاق والتواصل في كل مرحلة." : "A practical sequence designed to keep responsibilities, scope and communication clear."} />
-          <ol className="jr">
+          <div className="jr">
             {journey.map((s, i) => (
-              <Reveal key={i} delay={i * 80}><li><span className="jn">{i + 1}</span><h3>{s.t[locale]}</h3><p>{s.p[locale]}</p></li></Reveal>
+              <Reveal key={i} delay={i * 80}><div className="jr-i"><span className="jn">{i + 1}</span><h3>{s.t[locale]}</h3><p>{s.p[locale]}</p></div></Reveal>
             ))}
-          </ol>
+          </div>
         </Container>
       </section>
 

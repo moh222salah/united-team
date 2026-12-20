@@ -33,7 +33,7 @@ export function Header({ locale }: { locale: Locale }) {
   return (
     <header className="site-hd sticky top-0 z-50">
       <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6">
-        <Link href={p} className="flex items-center gap-3" aria-label={site.name[locale]}>
+        <Link href={p} className="flex items-center gap-3">
           <Logo />
           <span className="leading-tight">
             <span className="block font-[family-name:var(--font-display)] text-xl font-bold tracking-wide">{site.short}</span>
