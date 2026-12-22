@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type KeyboardEvent } from "react";
 import { journey } from "@/lib/home";
 import type { Locale } from "@/lib/i18n";
 
@@ -68,7 +68,7 @@ export function ProcessExperience({ locale }: { locale: Locale }) {
   const stage = stageMeta[active];
   const copy = journey[active];
 
-  function handleTabKeyDown(event: React.KeyboardEvent<HTMLButtonElement>, index: number) {
+  function handleTabKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     const previousKeys = ["ArrowLeft", "ArrowUp"];
     const nextKeys = ["ArrowRight", "ArrowDown"];
     let next = index;
