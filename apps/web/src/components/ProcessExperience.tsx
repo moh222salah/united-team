@@ -69,8 +69,8 @@ export function ProcessExperience({ locale }: { locale: Locale }) {
   const copy = journey[active];
 
   function handleTabKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
-    const previousKeys = ["ArrowLeft", "ArrowUp"];
-    const nextKeys = ["ArrowRight", "ArrowDown"];
+    const previousKeys = ar ? ["ArrowRight", "ArrowUp"] : ["ArrowLeft", "ArrowUp"];
+    const nextKeys = ar ? ["ArrowLeft", "ArrowDown"] : ["ArrowRight", "ArrowDown"];
     let next = index;
 
     if (previousKeys.includes(event.key)) next = (index - 1 + stageMeta.length) % stageMeta.length;
