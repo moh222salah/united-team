@@ -5,11 +5,61 @@ import { journey } from "@/lib/home";
 import type { Locale } from "@/lib/i18n";
 
 const stageMeta = [
-  { number: "01", code: "DISCOVERY", glyph: "◎", en: "Understand the need", ar: "افهم الاحتياج" },
-  { number: "02", code: "SCOPE DESIGN", glyph: "⌗", en: "Define the scope", ar: "حدّد النطاق" },
-  { number: "03", code: "COORDINATION", glyph: "⇄", en: "Align the operation", ar: "نسّق التنفيذ" },
-  { number: "04", code: "ASSESSMENT", glyph: "⌁", en: "Evaluate with evidence", ar: "قيّم بالأدلة" },
-  { number: "05", code: "DELIVERY", glyph: "◇", en: "Deliver the outcome", ar: "سلّم النتيجة" },
+  {
+    number: "01",
+    code: "DISCOVERY",
+    glyph: "◎",
+    en: "Understand the need",
+    ar: "افهم الاحتياج",
+    output: {
+      en: "Request details, the item or activity, location and intended objective.",
+      ar: "تفاصيل الطلب والعنصر أو النشاط والموقع والهدف المطلوب.",
+    },
+  },
+  {
+    number: "02",
+    code: "SCOPE DESIGN",
+    glyph: "⌗",
+    en: "Define the scope",
+    ar: "حدّد النطاق",
+    output: {
+      en: "A clarified service scope, applicable criteria and proposed assessment route.",
+      ar: "نطاق خدمة واضح ومعايير مطبقة ومسار تقييم مقترح.",
+    },
+  },
+  {
+    number: "03",
+    code: "COORDINATION",
+    glyph: "⇄",
+    en: "Align the operation",
+    ar: "نسّق التنفيذ",
+    output: {
+      en: "Agreed access, timing, contacts and required documentation.",
+      ar: "ترتيبات الوصول والمواعيد وجهات الاتصال والمستندات المطلوبة.",
+    },
+  },
+  {
+    number: "04",
+    code: "ASSESSMENT",
+    glyph: "⌁",
+    en: "Evaluate with evidence",
+    ar: "قيّم بالأدلة",
+    output: {
+      en: "Recorded technical observations and evidence relevant to the agreed scope.",
+      ar: "ملاحظات فنية وأدلة مسجلة ومرتبطة بنطاق العمل المتفق عليه.",
+    },
+  },
+  {
+    number: "05",
+    code: "DELIVERY",
+    glyph: "◇",
+    en: "Deliver the outcome",
+    ar: "سلّم النتيجة",
+    output: {
+      en: "A structured report communicating the result, scope and applicable limitations.",
+      ar: "تقرير منظم يوضح النتيجة والنطاق والحدود المطبقة.",
+    },
+  },
 ];
 
 export function ProcessExperience({ locale }: { locale: Locale }) {
@@ -17,6 +67,23 @@ export function ProcessExperience({ locale }: { locale: Locale }) {
   const ar = locale === "ar";
   const stage = stageMeta[active];
   const copy = journey[active];
+
+  function handleTabKeyDown(event: React.KeyboardEvent<HTMLButtonElement>, index: number) {
+    const previousKeys = ["ArrowLeft", "ArrowUp"];
+    const nextKeys = ["ArrowRight", "ArrowDown"];
+    let next = index;
+
+    if (previousKeys.includes(event.key)) next = (index - 1 + stageMeta.length) % stageMeta.length;
+    else if (nextKeys.includes(event.key)) next = (index + 1) % stageMeta.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = stageMeta.length - 1;
+    else return;
+
+    event.preventDefault();
+    setActive(next);
+    const target = event.currentTarget.parentElement?.querySelector<HTMLButtonElement>(`#process-tab-${next}`);
+    target?.focus();
+  }
 
   return (
     <div className="process-experience" data-active={active}>
@@ -26,11 +93,13 @@ export function ProcessExperience({ locale }: { locale: Locale }) {
             key={item.number}
             type="button"
             role="tab"
+            tabIndex={active === index ? 0 : -1}
             aria-selected={active === index}
             aria-controls="process-stage-panel"
             id={`process-tab-${index}`}
             className={`process-tab ${active === index ? "is-active" : ""} ${index < active ? "is-complete" : ""}`}
             onClick={() => setActive(index)}
+            onKeyDown={(event) => handleTabKeyDown(event, index)}
           >
             <span className="process-tab-number">{item.number}</span>
             <span className="process-tab-label">{ar ? item.ar : item.en}</span>
@@ -39,7 +108,7 @@ export function ProcessExperience({ locale }: { locale: Locale }) {
         ))}
       </div>
 
-      <div className="process-stage" id="process-stage-panel" role="tabpanel" aria-labelledby={`process-tab-${active}`}>
+      <div className="process-stage" id="process-stage-panel" role="tabpanel" aria-labelledby={`process-tab-${active}`} aria-live="polite" tabIndex={0}>
         <div className="process-stage-copy" key={stage.number}>
           <span className="process-kicker"><i />{stage.code}<span> / 05</span></span>
           <div className="process-stage-title">
@@ -47,9 +116,13 @@ export function ProcessExperience({ locale }: { locale: Locale }) {
             <h3>{copy.t[locale]}</h3>
           </div>
           <p>{copy.p[locale]}</p>
+          <div className="process-stage-outcome">
+            <span className="process-stage-outcome-label">{ar ? "المخرج المتوقع" : "EXPECTED STAGE OUTPUT"}</span>
+            <p>{stage.output[locale]}</p>
+          </div>
           <div className="process-proof">
             <span className="process-proof-icon">✓</span>
-            <span>{ar ? "مخرج واضح وموثق لكل مرحلة" : "A clear, documented output at every stage"}</span>
+            <span>{ar ? "تُحدد التفاصيل وفق نطاق الخدمة المتفق عليه" : "Details are confirmed against the agreed service scope"}</span>
           </div>
           <div className="process-controls">
             <button type="button" className="process-next" onClick={() => setActive((active + 1) % journey.length)}>
@@ -76,7 +149,17 @@ export function ProcessExperience({ locale }: { locale: Locale }) {
           <span className="process-orbit-caption">{ar ? "منهج مترابط · نتيجة قابلة للتتبع" : "Connected method · Traceable outcome"}</span>
         </div>
       </div>
-      <div className="process-progress" aria-hidden="true"><span style={{ width: `${((active + 1) / journey.length) * 100}%` }} /></div>
+      <div
+        className="process-progress"
+        role="progressbar"
+        aria-label={ar ? "التقدم خلال مراحل العمل" : "Progress through engagement stages"}
+        aria-valuemin={1}
+        aria-valuemax={journey.length}
+        aria-valuenow={active + 1}
+        aria-valuetext={ar ? `المرحلة ${active + 1} من ${journey.length}` : `Stage ${active + 1} of ${journey.length}`}
+      >
+        <span style={{ width: `${((active + 1) / journey.length) * 100}%` }} />
+      </div>
     </div>
   );
 }
