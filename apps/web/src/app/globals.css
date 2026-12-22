@@ -348,3 +348,43 @@ body { background-image: radial-gradient(ellipse at 12% 0%, color-mix(in srgb, v
 @media (max-width: 980px) { .process-experience { grid-template-columns: 1fr; } .process-rail { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; } .process-tab { grid-template-columns: 1fr; justify-items: center; gap: 7px; min-height: 88px; padding: 10px 6px; text-align: center; } .process-tab-label { font-size: 11px; } .process-tab-state { display: none; } .process-stage { grid-template-columns: 1fr 1fr; min-height: 420px; } .process-orbit { min-height: 360px; } }
 @media (max-width: 640px) { .uh { min-height: 850px; border-radius: 0 0 28px 28px; } .uh-in { padding: 116px 22px 120px; gap: 28px; } .uh-h { font-size: clamp(2.65rem, 12vw, 4.3rem); } .uh-verify { width: 100%; } .standards-band { align-items: flex-start; flex-direction: column; gap: 10px; padding: 16px 22px; } .standards-band-track { gap: 22px; } .process-experience { padding: 8px; border-radius: 23px; } .process-rail { gap: 4px; padding: 4px; } .process-tab { min-height: 76px; border-radius: 14px; } .process-tab-number { width: 32px; height: 32px; border-radius: 10px; font-size: 11px; } .process-tab-label { font-size: 9px; line-height: 1.35; } .process-stage { grid-template-columns: 1fr; } .process-stage-copy { padding: 28px 22px 12px; } .process-stage-title { gap: 10px; } .process-stage-title h3 { font-size: 28px; } .process-stage-copy > p { font-size: 14px; } .process-controls { margin-top: 25px; } .process-orbit { min-height: 280px; } .process-orbit-ring { width: 66%; } .process-orbit-core { width: 112px; border-radius: 30px; } .process-core-glyph { font-size: 38px; } .process-orbit-caption { bottom: 4%; } .node-a { top: 10%; inset-inline-start: 9%; } .node-b { top: 18%; inset-inline-end: 5%; } .node-c { bottom: 13%; inset-inline-end: 8%; } }
 @media (prefers-reduced-motion: reduce) { .standards-band-track, .ring-one, .ring-two, .ring-three, .process-orbit-core { animation: none; } .process-stage-copy { animation: none; } .process-tab, .process-next, .process-progress span { transition: none; } }
+
+
+/* Process journey: accessible focus and stage-specific outcome */
+.process-tab:focus-visible,
+.process-next:focus-visible,
+.process-stage:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+.process-stage-outcome {
+  max-width: 500px;
+  margin-top: 24px;
+  padding: 16px 18px;
+  border: 1px solid color-mix(in srgb, var(--gold) 42%, var(--line));
+  border-inline-start: 3px solid var(--gold);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--gold) 7%, var(--surface));
+}
+.process-stage-outcome-label {
+  display: block;
+  color: var(--accent);
+  font: 800 9px "Instrument Sans Variable", sans-serif;
+  letter-spacing: .16em;
+}
+:lang(ar) .process-stage-outcome-label { letter-spacing: 0; }
+.process-stage-outcome p {
+  margin: 8px 0 0;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.8;
+}
+@media (max-width: 640px) {
+  .process-stage-outcome { margin-top: 18px; padding: 13px 14px; }
+  .process-stage-outcome p { font-size: 12px; }
+}
+@media (forced-colors: active) {
+  .process-tab:focus-visible,
+  .process-next:focus-visible,
+  .process-stage:focus-visible { outline: 2px solid Highlight; }
+}
