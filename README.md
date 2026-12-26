@@ -1,3 +1,18 @@
+## Public site on Vercel (apps/web)
+
+`python3 tools/build.py` also writes `apps/web/src/generated/pages.ts` and `apps/web/public/site/`. The Next.js route group `(site)` serves those pages for `/ar` and `/en` (one catch-all page); `(legacy)` keeps the admin, careers, partner and article pages. Forms and certificate lookup use `/api/bff`. Re-run the build script after editing `design/` and commit the generated files.
+
+## Static site (GitHub Pages)
+
+The pages in the repository root are generated from the approved Doop designs in `design/`. Do not edit them by hand: edit `design/`, `tools/build.py` or `tools/extra.css`, then run `python3 tools/build.py` (needs `beautifulsoup4` and Node). Settings live in `assets/js/config.js`. `ar/` is generated from the English pages with `tools/ar.txt`.
+
+| Feature | Status |
+| --- | --- |
+| English pages in the new identity | IMPLEMENTED |
+| Quotation and complaint forms | IMPLEMENTED, opens the visitor's email app until `formEndpoint` is set |
+| Online certificate lookup | BLOCKED, needs `verifyEndpoint` |
+| Arabic pages | IMPLEMENTED |
+
 <div align="center">
   <img src="assets/readme/utic-3d-showcase.svg" alt="UTIC — Engineered for Trust, animated 3D assurance emblem" width="100%" />
   <br />
