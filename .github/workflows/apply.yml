@@ -1,0 +1,18 @@
+name: apply-redesign
+on:
+  push:
+    branches: [apply-redesign]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          curl -fL -o b.bundle "https://drive.google.com/uc?export=download&id=1WEfLN8wZvMLA6PS-keiZVv9TCxQrRLej"
+          git bundle verify b.bundle
+          git fetch b.bundle redesign-utic-identity:refs/heads/redesign-utic-identity
+          git push -f origin redesign-utic-identity
