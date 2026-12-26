@@ -233,7 +233,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 .fw-pn { position: relative; width: 62%; display: grid; } .fw-p { grid-area: 1 / 1; text-align: center; opacity: 0; transform: translateY(12px); transition: opacity 0.5s, transform 0.6s; pointer-events: none; }
 .fw-p.on { opacity: 1; transform: none; } .fw-p h3 { font-size: clamp(18px, 2vw, 24px); margin: 0 0 8px; } .fw-p p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
 .jr { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin: 0; padding: 0; list-style: none; counter-reset: s; }
-.jr li { position: relative; padding: 26px 22px 28px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); transition: transform 0.45s, border-color 0.3s; } .jr li:hover { transform: translateY(-8px); border-color: var(--gold); }
+.jr-i { position: relative; padding: 26px 22px 28px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); transition: transform 0.45s, border-color 0.3s; } .jr-i:hover { transform: translateY(-8px); border-color: var(--gold); }
 .jr .jn { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 14px; border: 1px solid var(--gold); border-radius: 50%; font: italic 600 16px var(--font-display); color: var(--accent); }
 .jr h3 { font-size: 21px; margin: 0; } .jr p { margin: 10px 0 0; color: var(--muted); line-height: 1.7; font-size: 15px; }
 @media (max-width: 1180px) { .caps { grid-template-columns: repeat(2, 1fr); } .jr { grid-template-columns: repeat(3, 1fr); } }
