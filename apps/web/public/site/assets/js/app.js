@@ -71,6 +71,50 @@
     });
   }
 
+  var anim = $$("[data-anim]");
+  if (anim.length) {
+    if (!("IntersectionObserver" in window)) anim.forEach(function (e) { e.classList.add("go"); });
+    else {
+      var seen = new IntersectionObserver(function (list) {
+        list.forEach(function (x) { if (x.isIntersecting) { x.target.classList.remove("pre"); x.target.classList.add("go"); seen.unobserve(x.target); } });
+      }, { threshold: 0.15 });
+      anim.forEach(function (el) { if (el.getBoundingClientRect().top > innerHeight) el.classList.add("pre"); seen.observe(el); });
+    }
+  }
+
+  $$(".panel").forEach(function (p) {
+    p.addEventListener("click", function (e) {
+      if (matchMedia("(hover: none)").matches && !p.classList.contains("open")) {
+        e.preventDefault();
+        $$(".panel").forEach(function (x) { x.classList.toggle("open", x === p); });
+      }
+    });
+  });
+
+  var clip = $("video[data-src]");
+  var calm = matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection && navigator.connection.saveData);
+  if (clip && !calm && matchMedia("(min-width: 1024px)").matches) {
+    clip.src = clip.dataset.src;
+    clip.play().catch(function () {});
+  }
+
+  var play = $(".play");
+  if (play && clip) {
+    play.addEventListener("click", function (e) {
+      e.preventDefault();
+      var box = document.createElement("div");
+      box.className = "lightbox";
+      box.innerHTML = '<button type="button" aria-label="Close">×</button><video controls autoplay playsinline></video>';
+      $("video", box).src = clip.dataset.src;
+      box.addEventListener("click", function (ev) { if (ev.target !== $("video", box)) box.remove(); });
+      document.body.appendChild(box);
+    });
+  }
+
+  var certInput = $("input[name=cert]", $("form[data-form=verify]") || document);
+  var asked = new URLSearchParams(location.search).get("cert");
+  if (asked && $("form[data-form=verify]")) certInput.value = asked;
+
   var service = $("select[name=service]");
   var from = document.referrer.match(/\/(inspection|product-certification|management-systems|training)\.html/);
   if (service && !service.value && from) service.selectedIndex = ["inspection", "product-certification", "management-systems", "training"].indexOf(from[1]) + 1;

@@ -156,6 +156,17 @@ def convert(path, slug):
 for slug, path in zip(PAGES, sorted(glob.glob(str(ROOT / "design/*.html")))):
     (ROOT / f"{slug}.html").write_text(convert(path, slug))
 
+def dynamic(slug, src, title, desc):
+    soup = BeautifulSoup((ROOT / "tools" / src).read_text(), "html.parser")
+    mq = soup.select_one(".marq")
+    cells = "".join(f'<span class="mq">{t}</span><span class="dia">◆</span>' for t in mq["data-items"].split("|"))
+    del mq["data-items"]
+    mq.append(BeautifulSoup(cells + cells.replace('class="mq"', 'class="mq" aria-hidden="true"'), "html.parser"))
+    classify(soup)
+    (ROOT / f"{slug}.html").write_text(page(slug, title, desc, soup.decode()))
+
+dynamic("index", "home.html", "Precision in Quality, Confidence in Results", "Independent third-party inspection, product certification and ISO management system certification for manufacturers, importers and project owners in Saudi Arabia and Egypt.")
+
 def inner(slug, label, title, intro, blocks):
     cards = "".join(f'<div class="ic"><h2 class="ic-title">{h}</h2><p class="ic-text">{t}</p>' + (f'<a class="ic-link" href="{u}"{" target=_blank rel=noopener" if u.startswith("http") else ""}>{a}</a>' if u else "") + "</div>" for h, t, a, u in blocks)
     main = f'''<section class="ph"><div class="ph-in"><div class="ph-crumb"><a href="index.html">Home</a><span class="ph-sep">/</span><span class="ph-here">{label}</span></div>
@@ -206,6 +217,7 @@ en2 = json.loads((ROOT / "tools/en2.json").read_text())
 ar.update({en2[int(i)]: t for i, t in (l.split("|", 1) for l in (ROOT / "tools/ar2.txt").read_text().splitlines())})
 for v in [a["p"] for a in data["about"]] + [f[k] for f in data["faq"] for k in ("q", "a")]:
     ar.setdefault(" ".join(v["en"].split()), v["ar"])
+ar.update(dict(l.split("|", 1) for l in (ROOT / "tools/ar4.txt").read_text().splitlines()))
 (ROOT / "ar").mkdir(exist_ok=True)
 for slug in AR_PAGES:
     soup = BeautifulSoup((ROOT / f"{slug}.html").read_text(), "html.parser")
@@ -271,7 +283,7 @@ def portable(html, loc):
             return m.group(0)
         to = {"ar/": "ar", "../": "en"}.get(hit[1], loc)
         return f'{attr}="/{to}{ROUTES[hit[2]]}"'
-    return re.sub(r'(href|src)="([^"]+)"', fix, html)
+    return re.sub(r'(href|src|action)="([^"]+)"', fix, html)
 
 export = {}
 for loc in ("en", "ar"):
