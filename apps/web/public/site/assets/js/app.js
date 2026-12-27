@@ -210,12 +210,12 @@
   if (window.top !== window || window.uticQuote || !window.HTMLDialogElement) return;
   window.uticQuote = true;
 
-  var css = "#quote-win{position:fixed;inset:0;margin:auto;width:70vw;height:70vh;max-width:none;max-height:none;padding:0;border:0;border-top:4px solid #008080;background:#fff;box-shadow:0 40px 100px -20px #00244499;overflow:hidden}" +
-    "#quote-win[open]{display:flex;flex-direction:column;animation:quote-in .3s both}#quote-win::backdrop{background:#002444b3;backdrop-filter:blur(4px)}" +
+  var css = "#quote-win{position:fixed;inset:auto;left:50%;top:50%;translate:-50% -50%;margin:0;width:1750px;height:928px;max-width:none;max-height:none;padding:0;border:0;border-top:4px solid #008080;background:#fff;box-shadow:0 40px 100px -20px #00244499;overflow:hidden}" +
+    "#quote-win[open]{display:flex;flex-direction:column;animation:quote-in .3s}#quote-win::backdrop{background:#002444b3;backdrop-filter:blur(4px)}" +
     "#quote-win header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 24px;background:#002444;color:#fff;font-weight:700}" +
     "#quote-win button{width:40px;height:40px;border:0;background:none;color:#fff;font-size:28px;cursor:pointer}#quote-win button:focus-visible{outline:3px solid #33a1a1}" +
-    "#quote-win iframe{flex:1;width:100%;border:0}html.quote-open{overflow:hidden}@keyframes quote-in{from{opacity:0;translate:0 24px}}" +
-    "@media(max-width:768px){#quote-win{width:96vw;height:90vh}}@media(prefers-reduced-motion:reduce){#quote-win[open]{animation:none}}";
+    "#quote-win iframe{flex:1;width:100%;border:0}html.quote-open{overflow:hidden}@keyframes quote-in{from{opacity:0}}" +
+    "@media(max-width:768px){#quote-win{width:96vw;height:90vh;scale:none!important}}@media(prefers-reduced-motion:reduce){#quote-win[open]{animation:none}}";
   // Inside the window only the form and contact details are shown.
   var embed = ".skip,header,footer,main section:first-of-type{display:none!important}main section+section{margin-top:0!important;padding-block:24px!important}";
 
@@ -246,6 +246,11 @@
       frame.style.visibility = "";
     });
     frame.src = url.pathname + url.search;
+    // One fixed layout, scaled to the screen, so it looks the same at every size and zoom.
+    var fit = function () { win.style.scale = Math.min(innerWidth * 0.73 / 1750, innerHeight * 0.715 / 928); };
+    fit();
+    addEventListener("resize", fit);
+    win.addEventListener("close", function () { removeEventListener("resize", fit); });
     win.querySelector("button").addEventListener("click", close);
     win.addEventListener("click", function (e) { if (e.target === win) close(); });
     win.addEventListener("close", function () {
