@@ -22,3 +22,5 @@
 .steps li:last-child b{background:#008080;color:#fff}.steps h3{font-size:18px!important;margin-bottom:8px!important}
 @media(max-width:960px){.split,.cols{grid-template-columns:1fr;gap:40px}.tiles,.steps{grid-template-columns:1fr 1fr}.panels{display:grid;height:auto}.panels article{min-height:320px}}
 @media(max-width:520px){.tiles,.steps{grid-template-columns:1fr}}
+.track{display:flex;width:max-content;direction:ltr;white-space:nowrap;animation:run 44s linear infinite}.track span{flex:none;padding-inline-end:56px}
+@keyframes run{to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){.track{animation:none}}
