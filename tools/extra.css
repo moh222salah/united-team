@@ -130,4 +130,4 @@ textarea.fa-input{resize:vertical}
 [dir=rtl] .hero-shade{transform:scaleX(-1)}[dir=rtl] .vcard{justify-self:start}[dir=rtl] .mail span,[dir=rtl] .plink{display:inline-block;transform:scaleX(-1)}
 .logo,.mail,.tap{min-height:44px;align-items:center}
 .tap{display:inline-flex}
-@media(max-width:600px){.facts.facts{grid-template-columns:repeat(2,1fr);gap:0 16px}.facts .fact-b{padding-inline:16px 0}}
+@media(max-width:600px){.facts.facts[data-anim]{grid-template-columns:repeat(2,1fr);gap:0}.facts.facts>div{padding:24px 16px 0}}
