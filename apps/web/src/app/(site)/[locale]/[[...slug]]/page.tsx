@@ -5,8 +5,9 @@ import { isLocale, locales } from "@/lib/i18n";
 import About from "@/components/v2/About";
 import Inspection from "@/components/v2/Inspection";
 import Product from "@/components/v2/Product";
+import Management from "@/components/v2/Management";
 
-const redesigned = { about: About, inspection: Inspection, "product-certification": Product };
+const redesigned = { about: About, inspection: Inspection, "product-certification": Product, "management-systems": Management };
 
 type Props = { params: Promise<{ locale: string; slug?: string[] }> };
 
