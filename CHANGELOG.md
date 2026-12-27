@@ -2,6 +2,11 @@
 
 All notable project changes are documented here. This file is maintained chronologically; newest entries go first.
 
+## 2026-12-27 — Home page accessibility and mobile fixes
+- Video dialog closes with Escape, keeps focus inside and returns it to the play button.
+- Menu button, logo and home text links are at least 44px tall; the Arabic menu button has an Arabic label.
+- Home facts show two per row on phones.
+
 ## 2026-12-11 — Project foundation documentation
 - Added a repository-specific `CLAUDE.md` with execution principles, domain constraints, quality gates and delivery instructions.
 - Added `docs/PROJECT_BLUEPRINT.md` as the initial project scope and acceptance-criteria scaffold.

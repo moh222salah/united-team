@@ -236,6 +236,8 @@ for slug in AR_PAGES:
     soup.title.string = f"{soup.h1.get_text(' ', strip=True)} | الفريق المتحد"
     lead = soup.select_one(".ph-intro") or soup.h1.find_next("p")
     soup.find("meta", attrs={"name": "description"})["content"] = lead.get_text(" ", strip=True)
+    if soup.select_one(".burger"):
+        soup.select_one(".burger")["aria-label"] = "القائمة"
     switch = soup.select_one(".nav-lang")
     for a in soup.find_all("a", href=True):
         url = a["href"]

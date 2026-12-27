@@ -41,6 +41,7 @@ textarea.fa-input{resize:vertical}
 .js .rise.in{opacity:1;transform:none;transition:opacity .5s ease,transform .5s ease}
 @media(max-width:1180px){
 .burger{display:grid;gap:5px;border:0;background:none;padding:12px}.burger i{width:24px;height:2px;background:var(--color-primary)}
+.burger{min-width:48px;min-height:44px;place-content:center}
 .menu{display:none;position:absolute;inset:100% 0 auto;margin:0;flex-direction:column;align-items:stretch;gap:20px;padding:20px 24px 28px;background:#fff;box-shadow:0 20px 40px rgba(0,34,68,.14);max-height:calc(100dvh - 80px);overflow:auto}
 .menu.open{display:flex}
 .nav-links{flex-direction:column;align-items:flex-start;gap:16px;margin:0}
@@ -127,3 +128,6 @@ textarea.fa-input{resize:vertical}
 @media(max-width:1024px){.panels{flex-direction:column;height:auto}.panel,.panels:hover .panel,.panels .panel:hover{flex:none;min-height:380px}.panel .more{opacity:1;transform:none}.scroll-cue{display:none}.stmt{line-height:1.25}.hero-shade{background:linear-gradient(180deg,rgba(0,34,68,.9),rgba(0,34,68,.7))}}
 @media(max-width:600px){.fact-b{padding:24px 16px 0}.vals{padding:28px}}
 [dir=rtl] .hero-shade{transform:scaleX(-1)}[dir=rtl] .vcard{justify-self:start}[dir=rtl] .mail span,[dir=rtl] .plink{display:inline-block;transform:scaleX(-1)}
+.logo,.mail,.tap{min-height:44px;align-items:center}
+.tap{display:inline-flex}
+@media(max-width:600px){.facts.facts{grid-template-columns:repeat(2,1fr);gap:0 16px}.facts .fact-b{padding-inline:16px 0}}

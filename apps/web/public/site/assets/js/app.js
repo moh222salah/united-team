@@ -36,7 +36,7 @@
   burger.addEventListener("click", function () { toggle(burger, menu); });
   $("button", drop).addEventListener("click", function () { toggle(this, drop); });
   addEventListener("keydown", function (e) {
-    if (e.key !== "Escape") return;
+    if (e.key !== "Escape" || $(".lightbox")) return;
     menu.classList.remove("open");
     drop.classList.remove("open");
     burger.setAttribute("aria-expanded", "false");
@@ -104,10 +104,24 @@
       e.preventDefault();
       var box = document.createElement("div");
       box.className = "lightbox";
-      box.innerHTML = '<button type="button" aria-label="Close">×</button><video controls autoplay playsinline></video>';
-      $("video", box).src = clip.dataset.src;
-      box.addEventListener("click", function (ev) { if (ev.target !== $("video", box)) box.remove(); });
+      box.setAttribute("role", "dialog");
+      box.setAttribute("aria-modal", "true");
+      box.setAttribute("aria-label", rtl ? "فيديو التفتيش" : "Inspection video");
+      box.innerHTML = '<button type="button"></button><video controls autoplay playsinline></video>';
+      var close = $("button", box), video = $("video", box);
+      close.textContent = "×";
+      close.setAttribute("aria-label", rtl ? "إغلاق" : "Close");
+      video.src = clip.dataset.src;
+      var keys = function (ev) {
+        if (ev.key === "Escape") shut();
+        // Two controls only: Tab moves between them and stays inside the dialog.
+        if (ev.key === "Tab") { ev.preventDefault(); (document.activeElement === close ? video : close).focus(); }
+      };
+      var shut = function () { box.remove(); removeEventListener("keydown", keys, true); play.focus(); };
+      box.addEventListener("click", function (ev) { if (ev.target !== video) shut(); });
+      addEventListener("keydown", keys, true);
       document.body.appendChild(box);
+      close.focus();
     });
   }
 
