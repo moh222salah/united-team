@@ -204,3 +204,67 @@
     });
   });
 })();
+
+/* Quotation window: request-quotation links open over the current page. */
+(function () {
+  if (window.top !== window || window.uticQuote || !window.HTMLDialogElement) return;
+  window.uticQuote = true;
+
+  var css = "#quote-win{position:fixed;inset:0;margin:auto;width:70vw;height:70vh;max-width:none;max-height:none;padding:0;border:0;border-top:4px solid #008080;background:#fff;box-shadow:0 40px 100px -20px #00244499;overflow:hidden}" +
+    "#quote-win[open]{display:flex;flex-direction:column;animation:quote-in .3s both}#quote-win::backdrop{background:#002444b3;backdrop-filter:blur(4px)}" +
+    "#quote-win header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 24px;background:#002444;color:#fff;font-weight:700}" +
+    "#quote-win button{width:40px;height:40px;border:0;background:none;color:#fff;font-size:28px;cursor:pointer}#quote-win button:focus-visible{outline:3px solid #33a1a1}" +
+    "#quote-win iframe{flex:1;width:100%;border:0}html.quote-open{overflow:hidden}@keyframes quote-in{from{opacity:0;translate:0 24px}}" +
+    "@media(max-width:768px){#quote-win{width:96vw;height:90vh}}@media(prefers-reduced-motion:reduce){#quote-win[open]{animation:none}}";
+  // Inside the window only the form and contact details are shown.
+  var embed = ".skip,header,footer,main section:first-of-type{display:none!important}main section+section{margin-top:0!important;padding-block:24px!important}";
+
+  function add(doc, text) {
+    var style = doc.createElement("style");
+    style.textContent = text;
+    doc.head.appendChild(style);
+  }
+
+  function open(url) {
+    var ar = url.pathname.indexOf("/ar/") === 0;
+    var title = ar ? "اطلب عرض سعر" : "Request a Quotation";
+    var win = document.createElement("dialog");
+    win.id = "quote-win";
+    win.dir = ar ? "rtl" : "ltr";
+    win.setAttribute("aria-label", title);
+    win.innerHTML = "<header><span>" + title + "</span><button type=\"button\" aria-label=\"" + (ar ? "إغلاق" : "Close") + "\">×</button></header><iframe title=\"" + title + "\"></iframe>";
+    var close = function () { win.close(); };
+    var frame = win.querySelector("iframe");
+    frame.style.visibility = "hidden";
+    frame.addEventListener("load", function () {
+      var doc = frame.contentDocument;
+      var base = doc.createElement("base");
+      base.target = "_top";
+      doc.head.appendChild(base);
+      add(doc, embed);
+      doc.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+      frame.style.visibility = "";
+    });
+    frame.src = url.pathname + url.search;
+    win.querySelector("button").addEventListener("click", close);
+    win.addEventListener("click", function (e) { if (e.target === win) close(); });
+    win.addEventListener("close", function () {
+      document.documentElement.classList.remove("quote-open");
+      win.remove();
+    });
+    document.body.appendChild(win);
+    document.documentElement.classList.add("quote-open");
+    win.showModal();
+  }
+
+  add(document, css);
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest && e.target.closest("a[href]");
+    if (!link || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    var url = new URL(link.href);
+    if (url.origin !== location.origin || !/^\/(en|ar)\/request-quotation\/?$/.test(url.pathname)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    open(url);
+  }, true);
+})();
