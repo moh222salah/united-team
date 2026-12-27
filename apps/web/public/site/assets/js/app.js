@@ -94,8 +94,22 @@
   var clip = $("video[data-src]");
   var calm = matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection && navigator.connection.saveData);
   if (clip && !calm && matchMedia("(min-width: 1024px)").matches) {
+    // Still image for 3 seconds, then the whole video, then the image again.
+    var still = function () {
+      clip.style.opacity = 0;
+      setTimeout(function () {
+        clip.currentTime = 0;
+        clip.play().catch(function () {});
+      }, 3000);
+    };
+    clip.loop = false;
+    clip.muted = true;
+    clip.preload = "auto";
+    clip.style.transition = "opacity .6s";
+    clip.addEventListener("playing", function () { clip.style.opacity = 1; });
+    clip.addEventListener("ended", still);
     clip.src = clip.dataset.src;
-    clip.play().catch(function () {});
+    still();
   }
 
   var play = $(".play");
