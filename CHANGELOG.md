@@ -2,6 +2,11 @@
 
 All notable project changes are documented here. This file is maintained chronologically; newest entries go first.
 
+## 2026-12-27 — Doop v2 redesign (branch feat/redesign-v2)
+- Redesigned About, Inspection, Product Certification, Management System Certification and Training pages (EN/AR) in `apps/web`.
+- Training page: syntax checked only; build, lint and visual review pending.
+- Still open: Industries page and Home page matching against the v2 design.
+
 ## 2026-12-11 — Project foundation documentation
 - Added a repository-specific `CLAUDE.md` with execution principles, domain constraints, quality gates and delivery instructions.
 - Added `docs/PROJECT_BLUEPRINT.md` as the initial project scope and acceptance-criteria scaffold.
