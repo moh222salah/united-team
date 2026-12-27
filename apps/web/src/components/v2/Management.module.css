@@ -1,5 +1,5 @@
 .hero{text-align:center}.center{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}.hero h1{font-size:clamp(44px,7vw,84px)}.center p:first-of-type::before{margin-inline:auto}
-.cyc{display:inline-block;height:1.15em;overflow:hidden;vertical-align:bottom}.cyc>span{display:block;animation:cyc 10s cubic-bezier(.7,0,.2,1) infinite}.cyc b{display:block;height:1.15em}
+.cyc{display:inline-block;height:1.15em;overflow:hidden;vertical-align:top}.cyc>span{display:block;animation:cyc 10s cubic-bezier(.7,0,.2,1) infinite}.cyc b{display:block;height:1.15em}
 @keyframes cyc{0%,18%{transform:none}25%,43%{transform:translateY(-1.15em)}50%,68%{transform:translateY(-2.3em)}75%,93%{transform:translateY(-3.45em)}100%{transform:translateY(-4.6em)}}
 .pills{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:16px}.pills span{padding:12px 22px;border:1px solid #ffffff4d;font-size:14px;font-weight:700}
 .over{display:grid;grid-template-columns:280px 1fr;gap:80px;align-items:start}.over>div:first-child{border-top:2px solid #036;padding-top:20px}
@@ -16,3 +16,10 @@
 .enquiry{display:grid;grid-template-columns:1fr 460px;gap:80px;align-items:center}.card{padding:40px;background:#fff;color:#2e2e2e;border-top:4px solid #008080}.card ul{list-style:none;padding:0}.card li{padding-block:14px;border-top:1px solid #dde3ea}.card li::before{content:"✓";color:#008080;margin-inline-end:12px;font-weight:800}.card a{display:inline-block;padding:16px 26px}
 @media(max-width:960px){.over,.tabs,.enquiry{grid-template-columns:1fr;gap:32px}.stair{grid-template-columns:1fr 1fr;min-height:0}.stair li{margin-bottom:0!important}}
 @media(prefers-reduced-motion:reduce){.cyc>span,.tabs figure{animation:none}}
+
+.hero::before{content:"";position:absolute;z-index:1;pointer-events:none;top:50%;left:50%;width:640px;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:1px solid #ffffff1f;outline:1px solid #ffffff14;outline-offset:110px;animation:ring 8s ease-in-out infinite}
+@keyframes ring{50%{scale:1.08}}
+.tabs button[aria-pressed=true]{position:relative}.tabs button[aria-pressed=true]::after{content:"";position:absolute;bottom:0;inset-inline-start:0;height:2px;width:100%;background:#008080;animation:prog 6s linear}
+.tabs:hover button::after,.tabs:focus-within button::after{animation:none!important}
+@keyframes prog{from{width:0}}
+@media(prefers-reduced-motion:reduce){.hero::before,.tabs button::after{animation:none!important}}

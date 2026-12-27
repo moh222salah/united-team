@@ -24,3 +24,14 @@
 @media(max-width:520px){.tiles,.steps{grid-template-columns:1fr}}
 .track{display:flex;width:max-content;direction:ltr;white-space:nowrap;animation:run 44s linear infinite}.track span{flex:none;padding-inline-end:56px}
 @keyframes run{to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){.track{animation:none}}
+
+.fill{display:block;view-timeline:--fill block}
+.grid::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(#ffffff12 1px,#0000 1px) 0 0/100% 48px,linear-gradient(90deg,#ffffff12 1px,#0000 1px) 0 0/48px 100%}
+.cue{position:absolute;bottom:0;left:50%;width:2px;height:40px;background:#33a1a1;transform-origin:top;animation:cue 2s ease-in-out infinite}
+.report div{animation:pass .5s both}.report div:nth-of-type(2){animation-delay:.4s}.report div:nth-of-type(3){animation-delay:.8s}.report div:nth-of-type(4){animation-delay:1.2s}
+.report small:last-child::after{content:"|";margin-inline-start:4px;animation:blink 1s steps(1) infinite}
+.head p{color:#ffffffbf;max-width:420px}
+@keyframes cue{0%{transform:scaleY(0)}60%,100%{transform:scaleY(1)}}@keyframes pass{from{opacity:0;translate:0 10px}}@keyframes blink{50%{opacity:0}}
+@media(prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){.fill>span{animation:ink linear both;animation-timeline:--fill;animation-range:cover calc(15% + var(--n)*30%) cover calc(22% + var(--n)*30%)}}}
+@keyframes ink{from{color:#00336640}50%{color:#008080}}
+@media(prefers-reduced-motion:reduce){.cue,.report div,.report small::after{animation:none}}
