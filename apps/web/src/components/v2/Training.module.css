@@ -18,3 +18,8 @@
 @media(max-width:960px){.hero,.cards{grid-template-columns:1fr}.levels,.send ol{grid-template-columns:1fr 1fr}.levels article{min-height:260px!important}.send li{padding-inline:12px!important}}
 @media(max-width:520px){.levels,.send ol{grid-template-columns:1fr}.collage{height:460px}}
 @media(prefers-reduced-motion:reduce){.collage figure,.cards em{animation:none}}
+
+.next{position:relative;overflow:hidden}.next::before{content:"";position:absolute;pointer-events:none;top:50%;left:50%;width:460px;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:1px solid #00808033;outline:1px solid #00808026;outline-offset:90px;animation:ring 8s ease-in-out infinite}
+.next>*{position:relative}
+@keyframes ring{50%{scale:1.08}}
+@media(prefers-reduced-motion:reduce){.next::before{animation:none}}

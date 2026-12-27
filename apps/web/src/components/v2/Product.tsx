@@ -1,3 +1,4 @@
+import Fill from "./Fill";
 import s from "./About.module.css";
 import i from "./Inspection.module.css";
 import c from "./Product.module.css";
@@ -53,7 +54,7 @@ export default function Product({ locale }: { locale: "en" | "ar" }) {
           <div className={i.actions}><a className={c.btn} href={quote}>{t.cta}</a><a href="#process">{t.see} ↓</a></div>
         </div>
         <div>
-          <div className={c.media}><Film poster={5953716} src="38855473/16516891_720_1280_30fps.mp4" /><small>{t.illus}</small></div>
+          <div className={c.media}><Film poster={5953716} src="38855473/16516891_720_1280_30fps.mp4" /><span className={s.scan} /><small>{t.illus}</small></div>
           <aside className={c.cert}>
             <b>{t.cert[0]}</b><mark>{t.cert[1]}</mark><strong dir="ltr">UTIC-PC-2026-0418</strong>
             <dl><div><dt>{t.cert[2]}</dt><dd>{t.cert[3]}</dd></div><div><dt>{t.cert[4]}</dt><dd>{t.cert[5]}</dd></div></dl>
@@ -62,13 +63,14 @@ export default function Product({ locale }: { locale: "en" | "ar" }) {
       </section>
       <div className={c.chips}>{[t.chips.slice(0, 7), t.chips.slice(7)].map((row, r) => <div key={r} className={i.track} style={r ? { animationDirection: "reverse" } : undefined}>{[...row, ...row].map((x, n) => <span key={n}>{x}</span>)}</div>)}</div>
       <section className={`${s.wrap} ${s.pad}`}>
-        <div className={c.center}><p className={s.eyebrow}>{t.overview}</p><h2 className={`${i.statement} ${s.reveal}`}>{t.statement}</h2><p>{t.about}</p></div>
+        <div className={c.center}><p className={s.eyebrow}>{t.overview}</p><h2 className={i.statement}><Fill text={t.statement} /></h2><p>{t.about}</p></div>
         <h3>{t.send}</h3><small>{t.note}</small>
         <ol className={c.needs}>{t.needs.map((x, n) => <li key={x} className={s.reveal}><b>0{n + 1}</b>{x}</li>)}</ol>
       </section>
       <section id="process" className={c.process}>
         <div className={c.intro}>
           <Film poster={34718930} src="37533331/15902763_1920_1080_24fps.mp4" />
+          <span className={s.scan} />
           <div><p className={s.eyebrow}>{t.proc}</p><h2>{t.seven[0]}<br /><i>{t.seven[1]}</i></h2><p>{t.indep}</p><small>{t.illus}</small></div>
         </div>
         <ol>{t.steps.map(([h, p], n) => <li key={h} className={s.reveal}><b>{n + 1}</b><div><h3>{h}</h3><p>{p}</p></div></li>)}</ol>

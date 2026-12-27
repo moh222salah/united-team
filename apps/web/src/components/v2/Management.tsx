@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import Fill from "./Fill";
 import s from "./About.module.css";
 import i from "./Inspection.module.css";
 import m from "./Management.module.css";
@@ -60,7 +61,7 @@ export default function Management({ locale }: { locale: "en" | "ar" }) {
       </section>
       <section className={`${s.wrap} ${s.pad} ${m.over}`}>
         <div><p className={s.eyebrow}>{t.overview}</p><h3>{t.recog}</h3></div>
-        <div><p className={`${m.big} ${s.reveal}`}>{t.intro}</p><blockquote className={s.reveal}>{t.quote}<cite>{t.by}</cite></blockquote></div>
+        <div><p className={m.big}><Fill text={t.intro} /></p><blockquote className={s.reveal}>{t.quote}<cite>{t.by}</cite></blockquote></div>
       </section>
       <section id="standards" className={`${s.wrap} ${s.pad}`}>
         <p className={s.eyebrow}>{t.standards}</p><h2>{t.four}</h2>

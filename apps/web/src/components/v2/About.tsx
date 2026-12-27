@@ -57,7 +57,7 @@ export default function About({ locale }: { locale: "en" | "ar" }) {
         <div><Label>{t.who}</Label><h2 className={s.big}>{t.rely[0]}<br />{t.rely[1]} <i>{t.rely[2]}</i></h2></div>
         <div className={s.reveal}><p>{t.p1}</p><p>{t.p2}</p></div>
       </section>
-      <section className={s.vm}>{t.vm.map(([h, p]) => <div key={h} className={s.reveal}><h2>{h}</h2><p>{p}</p></div>)}</section>
+      <section className={s.vm}>{t.vm.map(([h, p]) => <div key={h} className={s.reveal}><small>{h}</small><h2 aria-label={h}>{h}</h2><p>{p}</p></div>)}</section>
       <section className={`${s.wrap} ${s.pad}`}>
         <Label>{t.values}</Label><h2>{t.four}</h2><p>{t.letters}</p>
         <div className={s.values}>{t.utic.map(([h, p], i) => <div key={h}><span aria-hidden dir="ltr">{"UTIC"[i]}</span><h3>{h}</h3><p>{p}</p></div>)}</div>
