@@ -6,8 +6,9 @@ import About from "@/components/v2/About";
 import Inspection from "@/components/v2/Inspection";
 import Product from "@/components/v2/Product";
 import Management from "@/components/v2/Management";
+import Training from "@/components/v2/Training";
 
-const redesigned = { about: About, inspection: Inspection, "product-certification": Product, "management-systems": Management };
+const redesigned = { about: About, inspection: Inspection, "product-certification": Product, "management-systems": Management, training: Training };
 
 type Props = { params: Promise<{ locale: string; slug?: string[] }> };
 
