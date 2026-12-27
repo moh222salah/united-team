@@ -20,3 +20,5 @@ Everything on this list is real business content that only the owner can supply.
 - Numbers, years, addresses, coordinates, certifications, client names and results are never estimated to fill a layout.
 
 Also to be reviewed by the owner: the Privacy, Terms, Accreditations and Insights page wording, which has no approved design.
+
+C-03 note (2026-12-27): owner confirmed the SASO licence document is held. Other claims under C-03 are unchanged.
