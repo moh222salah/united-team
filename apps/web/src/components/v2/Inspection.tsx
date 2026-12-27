@@ -1,4 +1,3 @@
-import Link from "next/link";
 import s from "./About.module.css";
 import i from "./Inspection.module.css";
 
@@ -53,11 +52,11 @@ export default function Inspection({ locale }: { locale: "en" | "ar" }) {
         <Film poster={9805551} src="38272668/16250401_1920_1080_30fps.mp4" /><span className={s.scan} />
         <div className={`${s.wrap} ${i.split}`}>
           <div>
-            <small><Link href={`/${locale}`}>{t.crumb[0]}</Link> / {t.crumb[1]} / {t.crumb[2]}</small>
+            <small><a href={`/${locale}`}>{t.crumb[0]}</a> / {t.crumb[1]} / {t.crumb[2]}</small>
             <p className={s.eyebrow}>{t.eyebrow}</p>
             <h1>{t.h1[0]}<br /><i>{t.h1[1]}</i></h1>
             <p>{t.lead}</p>
-            <div className={i.actions}><Link className={i.btn} href={quote}>{t.cta}</Link><a href="#scope">{t.see} ↓</a></div>
+            <div className={i.actions}><a className={i.btn} href={quote}>{t.cta}</a><a href="#scope">{t.see} ↓</a></div>
             <small>{t.illus}</small>
           </div>
           <aside className={i.report}>
@@ -82,7 +81,7 @@ export default function Inspection({ locale }: { locale: "en" | "ar" }) {
           </article>
         ))}</div>
       </section>
-      <section className={`${s.alt} ${s.pad}`}><div className={`${s.wrap} ${i.tiles}`}>{t.also.map(([h, p], n) => <Link key={h} href={quote} className={s.reveal}><b>{String(n + 5).padStart(2, "0")}</b><h3>{h}</h3><p>{p}</p></Link>)}</div></section>
+      <section className={`${s.alt} ${s.pad}`}><div className={`${s.wrap} ${i.tiles}`}>{t.also.map(([h, p], n) => <a key={h} href={quote} className={s.reveal}><b>{String(n + 5).padStart(2, "0")}</b><h3>{h}</h3><p>{p}</p></a>)}</div></section>
       <section className={i.band}>
         <Film poster={36778676} src="32243438/13751412_1920_1080_50fps.mp4" />
         <div className={s.wrap}><h2>{t.find[0]}<br /><i>{t.find[1]}</i></h2><p>{t.ndt}</p><small>{t.illus}</small></div>
@@ -94,7 +93,7 @@ export default function Inspection({ locale }: { locale: "en" | "ar" }) {
       </section>
       <section className={i.band}>
         <img className={i.bg} src={px(33998571)} alt="" loading="lazy" />
-        <div className={s.wrap}><h2>{t.book[0]}<br /><i>{t.book[1]}</i></h2><div className={i.actions}><Link className={i.btn} href={quote}>{t.cta}</Link><a href="mailto:quality@utic-sa.com">quality@utic-sa.com</a></div></div>
+        <div className={s.wrap}><h2>{t.book[0]}<br /><i>{t.book[1]}</i></h2><div className={i.actions}><a className={i.btn} href={quote}>{t.cta}</a><a href="mailto:quality@utic-sa.com">quality@utic-sa.com</a></div></div>
       </section>
     </div>
   );

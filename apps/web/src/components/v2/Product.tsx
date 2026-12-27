@@ -1,4 +1,3 @@
-import Link from "next/link";
 import s from "./About.module.css";
 import i from "./Inspection.module.css";
 import c from "./Product.module.css";
@@ -47,11 +46,11 @@ export default function Product({ locale }: { locale: "en" | "ar" }) {
     <div className={s.page}>
       <section className={`${s.wrap} ${c.hero}`}>
         <div>
-          <small><Link href={`/${locale}`}>{t.crumb[0]}</Link> / {t.crumb[1]} / {t.crumb[2]}</small>
+          <small><a href={`/${locale}`}>{t.crumb[0]}</a> / {t.crumb[1]} / {t.crumb[2]}</small>
           <p className={s.eyebrow}>{t.eyebrow}</p>
           <h1>{t.h1[0]}<br /><i>{t.h1[1]}</i></h1>
           <p>{t.lead}</p>
-          <div className={i.actions}><Link className={c.btn} href={quote}>{t.cta}</Link><a href="#process">{t.see} ↓</a></div>
+          <div className={i.actions}><a className={c.btn} href={quote}>{t.cta}</a><a href="#process">{t.see} ↓</a></div>
         </div>
         <div>
           <div className={c.media}><Film poster={5953716} src="38855473/16516891_720_1280_30fps.mp4" /><small>{t.illus}</small></div>
@@ -77,7 +76,7 @@ export default function Product({ locale }: { locale: "en" | "ar" }) {
       <section className={`${s.alt} ${s.pad}`}>
         <div className={s.wrap}>
           <p className={s.eyebrow}>{t.sectors}</p><h2>{t.five}</h2><p>{t.incl}</p>
-          <div className={c.bento}>{t.bento.map(([h, p], n) => <Link key={h} href={quote}><img src={px([13281427, 3735732, 6717035, 7568421, 34054464][n])} alt="" loading="lazy" /><span><b>0{n + 1}</b><h3>{h}</h3><em>{p}</em></span></Link>)}</div>
+          <div className={c.bento}>{t.bento.map(([h, p], n) => <a key={h} href={quote}><img src={px([13281427, 3735732, 6717035, 7568421, 34054464][n])} alt="" loading="lazy" /><span><b>0{n + 1}</b><h3>{h}</h3><em>{p}</em></span></a>)}</div>
         </div>
       </section>
       <section className={`${c.rules} ${s.pad}`}>
@@ -87,7 +86,7 @@ export default function Product({ locale }: { locale: "en" | "ar" }) {
       </section>
       <section className={i.band}>
         <img className={i.bg} src={px(5953716)} alt="" loading="lazy" />
-        <div className={s.wrap}><h2>{t.start[0]}<br /><i>{t.start[1]}</i></h2><div className={i.actions}><Link className={i.btn} href={quote}>{t.cta}</Link><a href="mailto:quality@utic-sa.com">quality@utic-sa.com</a></div></div>
+        <div className={s.wrap}><h2>{t.start[0]}<br /><i>{t.start[1]}</i></h2><div className={i.actions}><a className={i.btn} href={quote}>{t.cta}</a><a href="mailto:quality@utic-sa.com">quality@utic-sa.com</a></div></div>
       </section>
     </div>
   );
