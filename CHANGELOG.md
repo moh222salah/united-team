@@ -2,6 +2,12 @@
 
 All notable project changes are documented here. This file is maintained chronologically; newest entries go first.
 
+## 2026-12-27 — Contact and Verify redesign
+- Redesigned Request a Quotation and Verify a Certificate (EN/AR) in the v2 visual language (no v2 Doop frame exists for these two). Forms still use app.js and the same API fields.
+- Removed inputs that were never sent: file attachment (quote), certificate holder and type (verify).
+- v2 pages now use full-page links so app.js re-binds the menu and forms on each page.
+- Fixed an app.js error on the redesigned Inspection page.
+
 ## 2026-12-27 — Doop v2 redesign (branch feat/redesign-v2)
 - Redesigned About, Inspection, Product Certification, Management System Certification and Training pages (EN/AR) in `apps/web`.
 - Training page: lint and build VERIFIED by CI; visual review pending.

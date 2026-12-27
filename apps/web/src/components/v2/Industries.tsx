@@ -1,4 +1,3 @@
-import Link from "next/link";
 import s from "./About.module.css";
 import i from "./Inspection.module.css";
 import c from "./Industries.module.css";
@@ -74,11 +73,11 @@ export default function Industries({ locale }: { locale: "en" | "ar" }) {
         <video className={i.bg} autoPlay muted loop playsInline poster={px(34718930)} src={video("32386521/13814794_1920_1080_100fps")} />
         <div className={`${s.wrap} ${i.split}`}>
           <div>
-            <small><Link href={`/${locale}`}>{t.crumb[0]}</Link> / {t.crumb[1]}</small>
+            <small><a href={`/${locale}`}>{t.crumb[0]}</a> / {t.crumb[1]}</small>
             <p className={s.eyebrow}>{t.eyebrow}</p>
             <h1>{t.h1[0]}<br /><i>{t.h1[1]}</i></h1>
             <p>{t.lead}</p>
-            <div className={i.actions}><Link className={i.btn} href={quote}>{t.cta}</Link><a href="#sectors">{t.explore} ↓</a></div>
+            <div className={i.actions}><a className={i.btn} href={quote}>{t.cta}</a><a href="#sectors">{t.explore} ↓</a></div>
             <small>{t.illus}</small>
           </div>
           <aside className={`${i.report} ${c.scope}`}>
@@ -100,7 +99,7 @@ export default function Industries({ locale }: { locale: "en" | "ar" }) {
                 <div className={c.more}>
                   <p>{text}</p>
                   <ul>{tags.map((x) => <li key={x}>{x}</li>)}</ul>
-                  <Link href={`/${locale}/product-certification`}>{t.certLink} {locale === "ar" ? "←" : "→"}</Link>
+                  <a href={`/${locale}/product-certification`}>{t.certLink} {locale === "ar" ? "←" : "→"}</a>
                 </div>
               </div>
             </article>
@@ -120,9 +119,9 @@ export default function Industries({ locale }: { locale: "en" | "ar" }) {
         <div className={s.two}><div><p className={s.eyebrow}>{t.who}</p><h2>{t.whoTitle}</h2></div><p>{t.whoText}</p></div>
         <div className={c.clients}>
           {t.clients.map(([name, text], n) => (
-            <Link key={name} className={s.reveal} href={`/${locale}/${CLIENT_PAGES[n]}`}>
+            <a key={name} className={s.reveal} href={`/${locale}/${CLIENT_PAGES[n]}`}>
               <b>0{n + 1}</b><span><strong>{name}</strong>{text}</span><em aria-hidden="true">{locale === "ar" ? "←" : "→"}</em>
-            </Link>
+            </a>
           ))}
         </div>
       </section>
@@ -131,7 +130,7 @@ export default function Industries({ locale }: { locale: "en" | "ar" }) {
         <div className={s.wrap}>
           <p className={s.eyebrow}>{t.other}</p>
           <h2>{t.ask[0]}<br /><i>{t.ask[1]}</i></h2>
-          <div className={i.actions}><Link className={i.btn} href={quote}>{t.cta}</Link><a href="mailto:quality@utic-sa.com">quality@utic-sa.com</a></div>
+          <div className={i.actions}><a className={i.btn} href={quote}>{t.cta}</a><a href="mailto:quality@utic-sa.com">quality@utic-sa.com</a></div>
         </div>
       </section>
     </div>

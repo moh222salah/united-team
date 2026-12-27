@@ -1,4 +1,3 @@
-import Link from "next/link";
 import s from "./About.module.css";
 import i from "./Inspection.module.css";
 import c from "./Training.module.css";
@@ -41,11 +40,11 @@ export default function Training({ locale }: { locale: "en" | "ar" }) {
       <section className={c.dots}>
         <div className={`${s.wrap} ${c.hero}`}>
           <div>
-            <small><Link href={`/${locale}`}>{t.crumb[0]}</Link> / {t.crumb[1]} / {t.crumb[2]}</small>
+            <small><a href={`/${locale}`}>{t.crumb[0]}</a> / {t.crumb[1]} / {t.crumb[2]}</small>
             <p className={s.eyebrow}>{t.eyebrow}</p>
             <h1>{t.title}<i>.</i></h1>
             <p>{t.lead}</p>
-            <div className={i.actions}><Link className={c.btn} href={quote}>{t.cta}</Link><a href="#courses">{t.browse} ↓</a></div>
+            <div className={i.actions}><a className={c.btn} href={quote}>{t.cta}</a><a href="#courses">{t.browse} ↓</a></div>
           </div>
           <div className={c.collage}>
             <figure><video autoPlay muted loop playsInline poster={px(39204813)} src="https://videos.pexels.com/video-files/9034418/9034418-hd_1280_720_24fps.mp4" /></figure>
@@ -73,7 +72,7 @@ export default function Training({ locale }: { locale: "en" | "ar" }) {
       </section>
       <section className={c.next}>
         <p className={s.eyebrow}>{t.more}</p><h2>{t.plan[0]}<br /><i>{t.plan[1]}</i></h2><p>{t.tell}</p>
-        <div className={i.actions}><Link className={c.btn} href={quote}>{t.cta}</Link><a href="mailto:quality@utic-sa.com">quality@utic-sa.com</a></div>
+        <div className={i.actions}><a className={c.btn} href={quote}>{t.cta}</a><a href="mailto:quality@utic-sa.com">quality@utic-sa.com</a></div>
       </section>
     </div>
   );

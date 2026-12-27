@@ -1,4 +1,3 @@
-import Link from "next/link";
 import s from "./About.module.css";
 
 const T = {
@@ -44,7 +43,7 @@ export default function About({ locale }: { locale: "en" | "ar" }) {
     <div className={s.page}>
       <section className={s.hero}>
         <div className={s.wrap}>
-          <div className={s.row}><span><Link href={`/${locale}`}>{t.home}</Link> / {t.about}</span><b className={s.tag}>{t.tag}</b></div>
+          <div className={s.row}><span><a href={`/${locale}`}>{t.home}</a> / {t.about}</span><b className={s.tag}>{t.tag}</b></div>
           <h1>{t.h1[0]}<br />{t.h1[1]}<i>.</i></h1>
           <div className={s.two}><strong>{t.sub}</strong><p>{t.lead}</p></div>
         </div>
@@ -66,7 +65,7 @@ export default function About({ locale }: { locale: "en" | "ar" }) {
       <section className={`${s.alt} ${s.pad}`}>
         <div className={s.wrap}>
           <Label>{t.policies}</Label><h2>{t.stay}</h2>
-          <div className={s.pol}>{t.pol.map(([h, p, a], i) => <Link key={h} href={`/${locale}${links[i]}`} className={s.reveal}><h3>{h}</h3><p>{p}</p><b>{a}</b></Link>)}</div>
+          <div className={s.pol}>{t.pol.map(([h, p, a], i) => <a key={h} href={`/${locale}${links[i]}`} className={s.reveal}><h3>{h}</h3><p>{p}</p><b>{a}</b></a>)}</div>
         </div>
       </section>
       <section className={`${s.wrap} ${s.pad}`}>
@@ -75,7 +74,7 @@ export default function About({ locale }: { locale: "en" | "ar" }) {
       </section>
       <section className={s.cta}>
         <div className={s.marq} aria-hidden>{[0, 1, 2, 3].map((i) => <span key={i}>{t.cta}</span>)}</div>
-        <div className={`${s.wrap} ${s.row}`}><p>{t.ctaText}</p><Link href={`/${locale}/request-quotation`}>{t.cta}</Link></div>
+        <div className={`${s.wrap} ${s.row}`}><p>{t.ctaText}</p><a href={`/${locale}/request-quotation`}>{t.cta}</a></div>
       </section>
     </div>
   );

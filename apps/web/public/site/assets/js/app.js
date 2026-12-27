@@ -50,8 +50,8 @@
     $$(".st, .fs").forEach(function (el, i) { el.classList.add("rise"); el.style.transitionDelay = (i % 7) * 90 + "ms"; io.observe(el); });
   }
 
-  if ($("[data-page=inspection]")) {
-    var items = $$("main .sc"), grid = items[0].parentNode;
+  if ($("[data-page=inspection]") && $("main .sc")) {
+    var items = $$("main .sc"), grid = items.length && items[0].parentNode;
     var input = document.createElement("input");
     input.type = "search";
     input.className = "fd-input filter";

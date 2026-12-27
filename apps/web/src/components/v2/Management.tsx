@@ -1,5 +1,4 @@
 "use client";
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import s from "./About.module.css";
 import i from "./Inspection.module.css";
@@ -50,12 +49,12 @@ export default function Management({ locale }: { locale: "en" | "ar" }) {
         <video className={i.bg} autoPlay muted loop playsInline poster={px(8729931)} src="https://videos.pexels.com/video-files/8454311/8454311-hd_2048_1080_25fps.mp4" />
         <span className={s.scan} />
         <div className={`${s.wrap} ${m.center}`}>
-          <small><Link href={`/${locale}`}>{t.crumb[0]}</Link> / {t.crumb[1]} / {t.crumb[2]}</small>
+          <small><a href={`/${locale}`}>{t.crumb[0]}</a> / {t.crumb[1]} / {t.crumb[2]}</small>
           <p className={s.eyebrow}>{t.eyebrow}</p>
           <h1>{t.h1}<br /><i dir="ltr">ISO <span className={m.cyc}><span>{[...ISO, ISO[0]].map((x, n) => <b key={n}>{x}</b>)}</span></span></i></h1>
           <p>{t.lead}</p>
           <div className={m.pills}>{ISO.map((x, n) => <span key={x}><bdi>ISO {x}</bdi> · {t.std[n][0]}</span>)}</div>
-          <div className={i.actions}><Link className={i.btn} href={quote}>{t.cta}</Link><a href="#standards">{t.see} ↓</a></div>
+          <div className={i.actions}><a className={i.btn} href={quote}>{t.cta}</a><a href="#standards">{t.see} ↓</a></div>
           <small>{t.illus}</small>
         </div>
       </section>
@@ -85,7 +84,7 @@ export default function Management({ locale }: { locale: "en" | "ar" }) {
         <img className={i.bg} src={px(8729931)} alt="" loading="lazy" />
         <div className={`${s.wrap} ${m.enquiry}`}>
           <div><h2>{t.ask[0]}<br /><i>{t.ask[1]}</i></h2><a href="mailto:quality@utic-sa.com">quality@utic-sa.com</a></div>
-          <div className={m.card}><b>{t.send}</b><ul>{t.list.map((x) => <li key={x}>{x}</li>)}</ul><Link className={i.btn} href={quote}>{t.cta}</Link></div>
+          <div className={m.card}><b>{t.send}</b><ul>{t.list.map((x) => <li key={x}>{x}</li>)}</ul><a className={i.btn} href={quote}>{t.cta}</a></div>
         </div>
       </section>
     </div>
