@@ -104,36 +104,6 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: "calibration-testing",
-    code: "04",
-    std: "ISO/IEC 17025",
-    title: { en: "Calibration & Testing", ar: "المعايرة والاختبار" },
-    summary: {
-      en: "Accuracy, reliability and compliance through calibration and testing in accordance with ISO/IEC 17025.",
-      ar: "دقة وموثوقية ومطابقة عبر خدمات المعايرة والاختبار وفق ISO/IEC 17025.",
-    },
-    points: [
-      { en: "Accurate measurements you can trust", ar: "قياسات دقيقة يمكن الوثوق بها" },
-      { en: "Traceable results and clear certificates", ar: "نتائج قابلة للتتبّع وشهادات واضحة" },
-    ],
-    subs: [],
-  },
-  {
-    slug: "proficiency-testing",
-    code: "05",
-    std: "ISO/IEC 17043",
-    title: { en: "Proficiency Testing", ar: "اختبارات الكفاءة" },
-    summary: {
-      en: "Competence and comparison testing support for technical performance.",
-      ar: "دعم اختبارات الكفاءة والمقارنة لقياس الأداء الفني.",
-    },
-    points: [
-      { en: "Inter-laboratory comparison programmes", ar: "برامج مقارنة بين المختبرات" },
-      { en: "Objective view of technical performance", ar: "رؤية موضوعية للأداء الفني" },
-    ],
-    subs: [],
-  },
-  {
     slug: "training",
     code: "06",
     std: "Training",
