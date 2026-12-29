@@ -21,8 +21,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: { default: title, template: `%s | ${site.short}` },
     description:
       locale === "ar"
-        ? "خدمات الفحص والتفتيش واعتماد المنتجات وشهادات ISO والمعايرة والتدريب وفق أعلى المعايير الدولية."
-        : "Inspection, product certification, ISO certification, calibration, testing and training to the highest international standards.",
+        ? "خدمات الفحص والتفتيش واعتماد المنتجات وشهادات ISO والتدريب وفق أعلى المعايير الدولية."
+        : "Inspection, product certification, ISO certification and training to the highest international standards.",
     alternates: { canonical: `/${locale}`, languages: { ar: "/ar", en: "/en" } },
     openGraph: { title, description: locale === "ar" ? "ضمان مستقل وثقة فنية." : "Independent assurance. Technical confidence.", siteName: site.short, locale: locale === "ar" ? "ar_SA" : "en_US", type: "website" },
   };

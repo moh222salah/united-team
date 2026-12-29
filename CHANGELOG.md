@@ -2,6 +2,10 @@
 
 All notable project changes are documented here. This file is maintained chronologically; newest entries go first.
 
+## 2026-12-29 — Hide services that are not yet available
+- Removed Calibration & Testing and Proficiency Testing from the services list (header and footer menus of the Next.js pages that use the old layout) and from that layout's meta description.
+- Their old URLs still redirect to Inspection.
+
 ## 2026-12-27 — Contact and Verify redesign
 - Redesigned Request a Quotation and Verify a Certificate (EN/AR) in the v2 visual language (no v2 Doop frame exists for these two). Forms still use app.js and the same API fields.
 - Removed inputs that were never sent: file attachment (quote), certificate holder and type (verify).
