@@ -10,8 +10,9 @@ import Training from "@/components/v2/Training";
 import Industries from "@/components/v2/Industries";
 import Contact from "@/components/v2/Contact";
 import Verify from "@/components/v2/Verify";
+import Complaints from "@/components/v2/Complaints";
 
-const redesigned = { about: About, inspection: Inspection, "product-certification": Product, "management-systems": Management, training: Training, industries: Industries, contact: Contact, verify: Verify };
+const redesigned = { about: About, inspection: Inspection, "product-certification": Product, "management-systems": Management, training: Training, industries: Industries, contact: Contact, verify: Verify, complaints: Complaints };
 
 type Props = { params: Promise<{ locale: string; slug?: string[] }> };
 

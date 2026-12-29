@@ -16,6 +16,7 @@
 .panels img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.panels article>div{position:absolute;inset:auto 0 0;padding:80px 28px 40px;background:linear-gradient(#0000,#002444 45%)}
 .panels h3{color:#fff!important}.panels p{color:#ffffffd1;margin:12px 0 0}.panels b,.tiles b{color:#33a1a1}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.tiles a{padding:32px 28px;background:#fff;border:1px solid #dde3ea;color:inherit;transition:background .4s,translate .4s}.tiles h3{font-size:18px!important;margin-block:16px 10px!important}
+.tiles a:last-child{grid-column:1/-1}
 .tiles a:hover,.tiles a:last-child{background:#036}.tiles a:hover{translate:0 -6px}.tiles a:hover h3,.tiles a:hover p,.tiles a:last-child h3,.tiles a:last-child p{color:#fff}
 .band{min-height:520px;display:flex;align-items:flex-end;padding-block:72px}.band h2{font-size:clamp(36px,6vw,72px);line-height:1.15}
 .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;list-style:none;padding:0;margin-top:48px;text-align:center}.steps b{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 20px;border-radius:50%;background:#fff;border:2px solid #008080;color:#036}
